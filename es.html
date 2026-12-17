@@ -21,15 +21,15 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://khumsapp.ir/es.html">
 <meta property="og:locale" content="es_ES">
-<meta property="og:image" content="https://khumsapp.ir/icons/icon-es.png?v=5.8">
+<meta property="og:image" content="https://khumsapp.ir/icons/icon-es.png?v=6.1">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://khumsapp.ir/icons/icon-es.png?v=5.8">
-<link id="appManifest" rel="manifest" href="manifest-es.json?v=5.8">
-<link id="appShortcutIcon" rel="shortcut icon" type="image/png" href="icons/icon-192-es.png?v=5.8">
-<link id="appFavicon" rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-es.png?v=5.8">
-<link id="appAppleIcon" rel="apple-touch-icon" sizes="512x512" href="icons/icon-es.png?v=5.8">
+<meta name="twitter:image" content="https://khumsapp.ir/icons/icon-es.png?v=6.1">
+<link id="appManifest" rel="manifest" href="manifest-es.json?v=6.1">
+<link id="appShortcutIcon" rel="shortcut icon" type="image/png" href="icons/icon-192-es.png?v=6.1">
+<link id="appFavicon" rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-es.png?v=6.1">
+<link id="appAppleIcon" rel="apple-touch-icon" sizes="512x512" href="icons/icon-es.png?v=6.1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -50,7 +50,7 @@
   "description": "محاسبه‌گر هوشمند، چندمرجعی و آفلاین خمس، بانک قابل جستجوی مسائل خمس و دفترچه سوابق سالانه مطابق فتاوای حضرات آیات عظام شهید خامنه‌ای، سیستانی و مکارم شیرازی."
 }
 </script>
-<link rel="stylesheet" href="style.css?v=5.8">
+<link rel="stylesheet" href="style.css?v=6.1">
 </head>
 <body>
 <div class="container">
@@ -152,7 +152,7 @@
     <div id="step-1" class="card step-panel">
       <div class="card-header">
         <h2 data-i18n="step1Title"></h2>
-        <button type="button" class="ref-btn" data-ref="owner" title="Ref">؟</button>
+        <button type="button" class="ref-btn" data-step-refs="owner,khums_year,ihtiyat_guide" data-step-title="step1Title" title="Ref">؟</button>
       </div>
 
       <div class="step1-currency-bar">
@@ -187,7 +187,7 @@
         <div class="field">
           <div class="field-label-row">
             <label for="ownerType" data-i18n="ownerTypeLabel"></label>
-            <button type="button" class="ref-btn" data-ref="owner">؟</button>
+            <button type="button" class="ref-btn" data-field-ref="owner_type" data-parent-ref="owner">؟</button>
           </div>
           <select id="ownerType" data-bind="ownerType">
             <option value="self" data-i18n="ownerSelf"></option>
@@ -199,7 +199,7 @@
         <div class="field hidden" id="minorTaqleedWrap">
           <div class="field-label-row">
             <label for="minorExemptTaqleed" data-i18n="minorTaqleedLabel"></label>
-            <button type="button" class="ref-btn" data-ref="owner">؟</button>
+            <button type="button" class="ref-btn" data-field-ref="minor_taqleed" data-parent-ref="owner">؟</button>
           </div>
           <select id="minorExemptTaqleed" data-bind="minorExemptTaqleed">
             <option value="no" data-i18n="no"></option>
@@ -214,7 +214,7 @@
         <div class="field">
           <div class="field-label-row">
             <label for="empType" data-i18n="empTypeLabel"></label>
-            <button type="button" class="ref-btn" data-ref="khums_year">؟</button>
+            <button type="button" class="ref-btn" data-field-ref="emp_type" data-parent-ref="khums_year">؟</button>
           </div>
           <select id="empType" data-bind="empType">
             <option value="single" data-i18n-marja="empSingle"></option>
@@ -227,7 +227,7 @@
         <div class="field">
           <div class="field-label-row">
             <label for="khumsHistory" data-i18n="khumsHistLabel"></label>
-            <button type="button" class="ref-btn" data-ref="suspicious">؟</button>
+            <button type="button" class="ref-btn" data-field-ref="khums_hist" data-parent-ref="suspicious">؟</button>
           </div>
           <select id="khumsHistory" data-bind="khumsHistory">
             <option value="regular" data-i18n="histRegular"></option>
@@ -260,7 +260,7 @@
       <div class="field">
         <div class="field-label-row">
           <label for="prevBase" data-i18n="prevBaseLabel"></label>
-          <button type="button" class="ref-btn" data-ref="inflation_gain">؟</button>
+          <button type="button" class="ref-btn" data-field-ref="prev_base" data-parent-ref="inflation_gain">؟</button>
         </div>
         <input type="text" inputmode="decimal" id="prevBase" data-bind="prevBase" data-money="1" placeholder="0">
         <div class="num-words" data-words-for="prevBase"></div>
@@ -281,7 +281,7 @@
     <div id="step-2" class="card step-panel hidden">
       <div class="card-header">
         <h2 data-i18n="step2Title"></h2>
-        <button type="button" class="ref-btn" data-ref="maunah_subsidy">؟</button>
+        <button type="button" class="ref-btn" data-step-refs="maunah_subsidy,exemptions,maunah_sale" data-step-title="step2Title">؟</button>
       </div>
       <div id="exemptInfoNoteBox" class="banner banner-info" style="margin-top:0; margin-bottom:14px;" data-i18n="exemptInfoNote"></div>
 
@@ -289,15 +289,16 @@
         <div class="field">
           <div class="field-label-row">
             <label for="cashBank" data-i18n="cashBankLabel"></label>
-            <button type="button" class="ref-btn" data-ref="exemptions">؟</button>
+            <button type="button" class="ref-btn" data-field-ref="cash_bank" data-parent-ref="exemptions">؟</button>
           </div>
           <input type="text" inputmode="decimal" id="cashBank" data-bind="cashBank" data-money="1" placeholder="0">
+          <span class="hint" data-i18n="cashBankHint"></span>
           <div class="num-words" data-words-for="cashBank"></div>
         </div>
         <div class="field" id="subsidySistaniWrap">
           <div class="field-label-row">
             <label for="subsidyUnwithdrawn" data-i18n="subsidyLabel"></label>
-            <button type="button" class="ref-btn" data-ref="maunah_subsidy">؟</button>
+            <button type="button" class="ref-btn" data-field-ref="subsidy_unwithdrawn" data-parent-ref="maunah_subsidy">؟</button>
           </div>
           <input type="text" inputmode="decimal" id="subsidyUnwithdrawn" data-bind="subsidyUnwithdrawn" data-money="1" placeholder="0">
           <div class="num-words" data-words-for="subsidyUnwithdrawn"></div>
@@ -309,7 +310,7 @@
         <div class="field">
           <div class="field-label-row">
             <label for="consumables" data-i18n-marja="consumablesLabel"></label>
-            <button type="button" class="ref-btn" data-ref="maunah_subsidy">؟</button>
+            <button type="button" class="ref-btn" data-field-ref="consumables" data-parent-ref="maunah_subsidy">؟</button>
           </div>
           <input type="text" inputmode="decimal" id="consumables" data-bind="consumables" data-money="1" placeholder="0">
           <div class="num-words" data-words-for="consumables"></div>
@@ -317,7 +318,7 @@
         <div class="field">
           <div class="field-label-row">
             <label for="unusedItems" data-i18n-marja="unusedItemsLabel"></label>
-            <button type="button" class="ref-btn" data-ref="maunah_subsidy">؟</button>
+            <button type="button" class="ref-btn" data-field-ref="unused_items" data-parent-ref="maunah_subsidy">؟</button>
           </div>
           <input type="text" inputmode="decimal" id="unusedItems" data-bind="unusedItems" data-money="1" placeholder="0">
           <div class="num-words" data-words-for="unusedItems"></div>
@@ -325,7 +326,7 @@
         <div class="field" id="hajjTaxableWrap">
           <div class="field-label-row">
             <label for="hajjDeposit" data-i18n-marja="hajjLabel"></label>
-            <button type="button" class="ref-btn" data-ref="maunah_subsidy">؟</button>
+            <button type="button" class="ref-btn" data-field-ref="hajj_deposit" data-parent-ref="maunah_subsidy">؟</button>
           </div>
           <input type="text" inputmode="decimal" id="hajjDeposit" data-bind="hajjDeposit" data-money="1" placeholder="0">
           <div class="num-words" data-words-for="hajjDeposit"></div>
@@ -338,7 +339,7 @@
           <div class="field">
             <div class="field-label-row">
               <label for="khExemptGifts" data-i18n="khExemptGiftsLabel"></label>
-              <button type="button" class="ref-btn" data-ref="exemptions">؟</button>
+              <button type="button" class="ref-btn" data-field-ref="kh_exempt_gifts" data-parent-ref="exemptions">؟</button>
             </div>
             <input type="text" inputmode="decimal" id="khExemptGifts" data-bind="khExemptGifts" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="khExemptGifts"></div>
@@ -346,7 +347,7 @@
           <div class="field">
             <div class="field-label-row">
               <label for="khSanavat" data-i18n="khSanavatLabel"></label>
-              <button type="button" class="ref-btn" data-ref="exemptions">؟</button>
+              <button type="button" class="ref-btn" data-field-ref="kh_sanavat" data-parent-ref="exemptions">؟</button>
             </div>
             <input type="text" inputmode="decimal" id="khSanavat" data-bind="khSanavat" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="khSanavat"></div>
@@ -356,7 +357,7 @@
           <div class="field">
             <div class="field-label-row">
               <label for="khRaddMazalim" data-i18n="khRaddMazalimLabel"></label>
-              <button type="button" class="ref-btn" data-ref="maunah_subsidy">؟</button>
+              <button type="button" class="ref-btn" data-field-ref="kh_radd_mazalim" data-parent-ref="maunah_subsidy">؟</button>
             </div>
             <input type="text" inputmode="decimal" id="khRaddMazalim" data-bind="khRaddMazalim" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="khRaddMazalim"></div>
@@ -364,7 +365,7 @@
           <div class="field">
             <div class="field-label-row">
               <label for="khHalfSubsidy" data-i18n="khHalfSubsidyLabel"></label>
-              <button type="button" class="ref-btn" data-ref="exemptions">؟</button>
+              <button type="button" class="ref-btn" data-field-ref="kh_half_subsidy" data-parent-ref="exemptions">؟</button>
             </div>
             <input type="text" inputmode="decimal" id="khHalfSubsidy" data-bind="khHalfSubsidy" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="khHalfSubsidy"></div>
@@ -378,7 +379,7 @@
           <div class="field">
             <div class="field-label-row">
               <label for="mkSubsidy" data-i18n="mkSubsidyLabel"></label>
-              <button type="button" class="ref-btn" data-ref="maunah_subsidy">؟</button>
+              <button type="button" class="ref-btn" data-field-ref="mk_subsidy" data-parent-ref="maunah_subsidy">؟</button>
             </div>
             <input type="text" inputmode="decimal" id="mkSubsidy" data-bind="mkSubsidy" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="mkSubsidy"></div>
@@ -396,7 +397,7 @@
           <div class="field">
             <div class="field-label-row">
               <label for="mkJusticeShares" data-i18n="mkJusticeSharesLabel"></label>
-              <button type="button" class="ref-btn" data-ref="maunah_subsidy">؟</button>
+              <button type="button" class="ref-btn" data-field-ref="mk_justice" data-parent-ref="maunah_subsidy">؟</button>
             </div>
             <input type="text" inputmode="decimal" id="mkJusticeShares" data-bind="mkJusticeShares" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="mkJusticeShares"></div>
@@ -410,7 +411,7 @@
           <div class="field">
             <div class="field-label-row">
               <label for="mkGiftsPrizes" data-i18n="mkGiftsPrizesLabel"></label>
-              <button type="button" class="ref-btn" data-ref="exemptions">؟</button>
+              <button type="button" class="ref-btn" data-field-ref="mk_gifts" data-parent-ref="exemptions">؟</button>
             </div>
             <input type="text" inputmode="decimal" id="mkGiftsPrizes" data-bind="mkGiftsPrizes" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="mkGiftsPrizes"></div>
@@ -424,7 +425,7 @@
           <div class="field">
             <div class="field-label-row">
               <label for="mkRetirement" data-i18n="mkRetirementLabel"></label>
-              <button type="button" class="ref-btn" data-ref="exemptions">؟</button>
+              <button type="button" class="ref-btn" data-field-ref="mk_retirement" data-parent-ref="exemptions">؟</button>
             </div>
             <input type="text" inputmode="decimal" id="mkRetirement" data-bind="mkRetirement" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="mkRetirement"></div>
@@ -434,7 +435,7 @@
           <div class="field">
             <div class="field-label-row">
               <label for="mkLifeInsProfit" data-i18n="mkLifeInsProfitLabel"></label>
-              <button type="button" class="ref-btn" data-ref="bank_stocks">؟</button>
+              <button type="button" class="ref-btn" data-field-ref="mk_life_ins" data-parent-ref="bank_stocks">؟</button>
             </div>
             <input type="text" inputmode="decimal" id="mkLifeInsProfit" data-bind="mkLifeInsProfit" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="mkLifeInsProfit"></div>
@@ -442,7 +443,7 @@
           <div class="field">
             <div class="field-label-row">
               <label for="mkHajjExempt" data-i18n="mkHajjExemptLabel"></label>
-              <button type="button" class="ref-btn" data-ref="maunah_subsidy">؟</button>
+              <button type="button" class="ref-btn" data-field-ref="mk_hajj_exempt" data-parent-ref="maunah_subsidy">؟</button>
             </div>
             <input type="text" inputmode="decimal" id="mkHajjExempt" data-bind="mkHajjExempt" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="mkHajjExempt"></div>
@@ -455,7 +456,7 @@
         <div class="field">
           <div class="field-label-row">
             <label for="unexpectedInherit" data-i18n-marja="unexpectedInheritLabel"></label>
-            <button type="button" class="ref-btn" data-ref="exemptions">؟</button>
+            <button type="button" class="ref-btn" data-field-ref="unexpected_inherit" data-parent-ref="exemptions">؟</button>
           </div>
           <input type="text" inputmode="decimal" id="unexpectedInherit" data-bind="unexpectedInherit" data-money="1" placeholder="0">
           <div class="num-words" data-words-for="unexpectedInherit"></div>
@@ -469,7 +470,7 @@
         <div class="field" id="poorSadaqahWrap">
           <div class="field-label-row">
             <label for="poorSadaqah" data-i18n="poorSadaqahLabel"></label>
-            <button type="button" class="ref-btn" data-ref="exemptions">؟</button>
+            <button type="button" class="ref-btn" data-field-ref="poor_sadaqah" data-parent-ref="exemptions">؟</button>
           </div>
           <input type="text" inputmode="decimal" id="poorSadaqah" data-bind="poorSadaqah" data-money="1" placeholder="0">
           <div class="num-words" data-words-for="poorSadaqah"></div>
@@ -486,7 +487,7 @@
         <div class="field">
           <div class="field-label-row">
             <label for="organSale" data-i18n="organSaleLabel"></label>
-            <button type="button" class="ref-btn" data-ref="exemptions">؟</button>
+            <button type="button" class="ref-btn" data-field-ref="organ_sale" data-parent-ref="exemptions">؟</button>
           </div>
           <input type="text" inputmode="decimal" id="organSale" data-bind="organSale" data-money="1" placeholder="0">
           <div class="num-words" data-words-for="organSale"></div>
@@ -500,7 +501,7 @@
         <div class="field">
           <div class="field-label-row">
             <label for="maunahSold" data-i18n="maunahSoldLabel"></label>
-            <button type="button" class="ref-btn" data-ref="maunah_sale">؟</button>
+            <button type="button" class="ref-btn" data-field-ref="maunah_sold" data-parent-ref="maunah_sale">؟</button>
           </div>
           <input type="text" inputmode="decimal" id="maunahSold" data-bind="maunahSold" data-money="1" placeholder="0">
           <div class="num-words" data-words-for="maunahSold"></div>
@@ -514,7 +515,7 @@
         <div class="field">
           <div class="field-label-row">
             <label for="maunahUnused" data-i18n="maunahUnusedLabel"></label>
-            <button type="button" class="ref-btn" data-ref="maunah_sale">؟</button>
+            <button type="button" class="ref-btn" data-field-ref="maunah_unused" data-parent-ref="maunah_sale">؟</button>
           </div>
           <input type="text" inputmode="decimal" id="maunahUnused" data-bind="maunahUnused" data-money="1" placeholder="0">
           <div class="num-words" data-words-for="maunahUnused"></div>
@@ -532,10 +533,13 @@
     <div id="step-3" class="card step-panel hidden">
       <div class="card-header">
         <h2 data-i18n="step3Title"></h2>
-        <button type="button" class="ref-btn" data-ref="inflation_gain">؟</button>
+        <button type="button" class="ref-btn" data-step-refs="inflation_gain,bank_stocks,crypto_forex,commission_597" data-step-title="step3Title">؟</button>
       </div>
 
-      <div id="makaremInflationNotice" class="banner banner-info hidden" style="margin-top:0;margin-bottom:14px;" data-i18n="inflationMakaremNotice"></div>
+      <div id="makaremInflationNotice" class="banner banner-info hidden" style="margin-top:0;margin-bottom:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <span data-i18n="inflationMakaremNotice"></span>
+        <button type="button" class="ref-btn" data-ref="inflation_gain" style="flex-shrink:0;">؟</button>
+      </div>
       <div id="inflationCardWrap" class="sub-card">
         <div class="sub-card-head">
           <h4 id="inflationCardTitle" data-i18n="inflationModeTitle"></h4>
@@ -550,12 +554,18 @@
         </div>
         <div id="inflationDetailsWrap" class="grid-2 hidden">
           <div class="field">
-            <label for="inflationRate" data-i18n="inflationRateLabel"></label>
+            <div class="field-label-row">
+              <label for="inflationRate" data-i18n="inflationRateLabel"></label>
+              <button type="button" class="ref-btn" data-field-ref="inflation_rate" data-parent-ref="inflation_gain,bank_stocks,crypto_forex,commission_597">؟</button>
+            </div>
             <input type="text" inputmode="decimal" id="inflationRate" data-bind="inflationRate" placeholder="40">
             <span class="hint" data-i18n-marja="inflationRateHint"></span>
           </div>
           <div class="field" id="inflationIhtiyatWrap">
-            <label data-i18n-marja="inflationIhtiyatLabel"></label>
+            <div class="field-label-row">
+              <label data-i18n-marja="inflationIhtiyatLabel"></label>
+              <button type="button" class="ref-btn" data-field-ref="inflation_ihtiyat" data-parent-ref="inflation_gain,bank_stocks,crypto_forex,commission_597">؟</button>
+            </div>
             <div class="ihtiyat-box">
               <select data-ihtiyat="inflation">
                 <option value="ihtiyat" data-i18n="ihtiyatOpt1"></option>
@@ -579,29 +589,41 @@
 
       <div class="sub-card">
         <div class="sub-card-head">
-          <h4 data-i18n="bankStockProfitTitle"></h4>
+          <h4 data-i18n-marja="bankStockProfitTitle"></h4>
           <button type="button" class="ref-btn" data-ref="bank_stocks">؟</button>
         </div>
         <div class="grid-2">
           <div class="field">
-            <label for="bankProfitDef" data-i18n-marja="bankProfitDefLabel"></label>
+            <div class="field-label-row">
+              <label for="bankProfitDef" data-i18n-marja="bankProfitDefLabel"></label>
+              <button type="button" class="ref-btn" data-field-ref="bank_profit_def" data-parent-ref="inflation_gain,bank_stocks,crypto_forex,commission_597">؟</button>
+            </div>
             <input type="text" inputmode="decimal" id="bankProfitDef" data-bind="bankProfitDef" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="bankProfitDef"></div>
           </div>
           <div class="field" id="bankProfitTempWrap">
-            <label for="bankProfitTemp" data-i18n="bankProfitTempLabel"></label>
+            <div class="field-label-row">
+              <label for="bankProfitTemp" data-i18n="bankProfitTempLabel"></label>
+              <button type="button" class="ref-btn" data-field-ref="bank_profit_temp" data-parent-ref="inflation_gain,bank_stocks,crypto_forex,commission_597">؟</button>
+            </div>
             <input type="text" inputmode="decimal" id="bankProfitTemp" data-bind="bankProfitTemp" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="bankProfitTemp"></div>
           </div>
         </div>
         <div class="grid-2 advanced-only" id="sistaniBankExtraRow">
           <div class="field" id="bankNoWakalahWrap">
-            <label for="bankNoWakalah" data-i18n="bankNoWakalahLabel"></label>
+            <div class="field-label-row">
+              <label for="bankNoWakalah" data-i18n="bankNoWakalahLabel"></label>
+              <button type="button" class="ref-btn" data-field-ref="bank_no_wakalah" data-parent-ref="inflation_gain,bank_stocks,crypto_forex,commission_597">؟</button>
+            </div>
             <input type="text" inputmode="decimal" id="bankNoWakalah" data-bind="bankNoWakalah" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="bankNoWakalah"></div>
           </div>
           <div class="field" id="stockDelayedWrap">
-            <label for="stockDelayedVal" data-i18n="stockDelayedLabel"></label>
+            <div class="field-label-row">
+              <label for="stockDelayedVal" data-i18n="stockDelayedLabel"></label>
+              <button type="button" class="ref-btn" data-field-ref="stock_delayed" data-parent-ref="inflation_gain,bank_stocks,crypto_forex,commission_597">؟</button>
+            </div>
             <input type="text" inputmode="decimal" id="stockDelayedVal" data-bind="stockDelayedVal" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="stockDelayedVal"></div>
             <select id="stockDelayedMode" data-bind="stockDelayedMode" style="margin-top:6px;">
@@ -613,7 +635,7 @@
         <div class="field advanced-only" id="basicCapitalExemptWrap">
           <div class="field-label-row">
             <label for="basicCapitalExempt" data-i18n-marja="basicCapitalExemptLabel"></label>
-            <button type="button" class="ref-btn" data-ref="inflation_gain">؟</button>
+            <button type="button" class="ref-btn" data-field-ref="basic_capital" data-parent-ref="inflation_gain,bank_stocks,crypto_forex,commission_597">؟</button>
           </div>
           <input type="text" inputmode="decimal" id="basicCapitalExempt" data-bind="basicCapitalExempt" data-money="1" placeholder="0">
           <div class="num-words" data-words-for="basicCapitalExempt"></div>
@@ -634,7 +656,10 @@
           </label>
           <div class="grid-2">
             <div class="field">
-              <label for="cryptoVal" data-i18n="cryptoValueLabel"></label>
+              <div class="field-label-row">
+                <label for="cryptoVal" data-i18n="cryptoValueLabel"></label>
+                <button type="button" class="ref-btn" data-field-ref="crypto_val" data-parent-ref="inflation_gain,bank_stocks,crypto_forex,commission_597">؟</button>
+              </div>
               <input type="text" inputmode="decimal" id="cryptoVal" data-bind="cryptoVal" data-money="1" placeholder="0">
               <div class="num-words" data-words-for="cryptoVal"></div>
             </div>
@@ -656,7 +681,7 @@
     <div id="step-4" class="card step-panel hidden">
       <div class="card-header">
         <h2 data-i18n="step4Title"></h2>
-        <button type="button" class="ref-btn" data-ref="debts_kasr">؟</button>
+        <button type="button" class="ref-btn" data-step-refs="jabr,debts_kasr,receivables_rahn" data-step-title="step4Title">؟</button>
       </div>
 
       <div class="sub-card">
@@ -667,17 +692,26 @@
         <div id="jabrMarjaNotice" class="banner banner-info hidden" style="margin-top:0;margin-bottom:10px;"></div>
         <div class="grid-3">
           <div class="field">
-            <label for="jabrLoss" data-i18n-marja="jabrLossLabel"></label>
+            <div class="field-label-row">
+              <label for="jabrLoss" data-i18n-marja="jabrLossLabel"></label>
+              <button type="button" class="ref-btn" data-field-ref="jabr_loss" data-parent-ref="jabr,debts_kasr,receivables_rahn">؟</button>
+            </div>
             <input type="text" inputmode="decimal" id="jabrLoss" data-bind="jabrLoss" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="jabrLoss"></div>
           </div>
           <div class="field" id="jabrSpentWrap">
-            <label for="jabrSpent" data-i18n-marja="jabrSpentLabel"></label>
+            <div class="field-label-row">
+              <label for="jabrSpent" data-i18n-marja="jabrSpentLabel"></label>
+              <button type="button" class="ref-btn" data-field-ref="jabr_spent" data-parent-ref="jabr,debts_kasr,receivables_rahn">؟</button>
+            </div>
             <input type="text" inputmode="decimal" id="jabrSpent" data-bind="jabrSpent" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="jabrSpent"></div>
           </div>
           <div class="field advanced-only" id="jabrCrossWrap">
-            <label for="jabrCross" data-i18n="jabrCrossLabel"></label>
+            <div class="field-label-row">
+              <label for="jabrCross" data-i18n="jabrCrossLabel"></label>
+              <button type="button" class="ref-btn" data-field-ref="jabr_cross" data-parent-ref="jabr,debts_kasr,receivables_rahn">؟</button>
+            </div>
             <input type="text" inputmode="decimal" id="jabrCross" data-bind="jabrCross" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="jabrCross"></div>
             <div class="ihtiyat-box">
@@ -717,24 +751,36 @@
         </div>
         <div class="grid-2">
           <div class="field">
-            <label for="recCollectible" data-i18n-marja="recCollectibleLabel"></label>
+            <div class="field-label-row">
+              <label for="recCollectible" data-i18n-marja="recCollectibleLabel"></label>
+              <button type="button" class="ref-btn" data-field-ref="rec_collectible" data-parent-ref="jabr,debts_kasr,receivables_rahn">؟</button>
+            </div>
             <input type="text" inputmode="decimal" id="recCollectible" data-bind="recCollectible" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="recCollectible"></div>
           </div>
           <div class="field">
-            <label id="rahnAmountLbl" for="rahnAmount" data-i18n="rahnLabel"></label>
+            <div class="field-label-row">
+              <label id="rahnAmountLbl" for="rahnAmount" data-i18n="rahnLabel"></label>
+              <button type="button" class="ref-btn" data-field-ref="rahn_amount" data-parent-ref="jabr,debts_kasr,receivables_rahn">؟</button>
+            </div>
             <input type="text" inputmode="decimal" id="rahnAmount" data-bind="rahnAmount" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="rahnAmount"></div>
           </div>
         </div>
         <div id="rahnEssentialWrap" class="field hidden">
-          <label for="rahnEssentialExempt" data-i18n="rahnEssentialLabel"></label>
+          <div class="field-label-row">
+            <label for="rahnEssentialExempt" data-i18n="rahnEssentialLabel"></label>
+            <button type="button" class="ref-btn" data-field-ref="rahn_essential" data-parent-ref="jabr,debts_kasr,receivables_rahn">؟</button>
+          </div>
           <input type="text" inputmode="decimal" id="rahnEssentialExempt" data-bind="rahnEssentialExempt" data-money="1" placeholder="0">
           <div class="num-words" data-words-for="rahnEssentialExempt"></div>
         </div>
         <div class="grid-3">
           <div class="field">
-            <label for="recDelayed" data-i18n-marja="recDelayedLabel"></label>
+            <div class="field-label-row">
+              <label for="recDelayed" data-i18n-marja="recDelayedLabel"></label>
+              <button type="button" class="ref-btn" data-field-ref="rec_delayed" data-parent-ref="jabr,debts_kasr,receivables_rahn">؟</button>
+            </div>
             <input type="text" inputmode="decimal" id="recDelayed" data-bind="recDelayed" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="recDelayed"></div>
           </div>
@@ -753,12 +799,18 @@
         </div>
         <div class="grid-2 advanced-only">
           <div class="field" id="famPastWrap">
-            <label for="famPast" data-i18n-marja="famPastLabel"></label>
+            <div class="field-label-row">
+              <label for="famPast" data-i18n-marja="famPastLabel"></label>
+              <button type="button" class="ref-btn" data-field-ref="fam_past" data-parent-ref="jabr,debts_kasr,receivables_rahn">؟</button>
+            </div>
             <input type="text" inputmode="decimal" id="famPast" data-bind="famPast" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="famPast"></div>
           </div>
           <div class="field">
-            <label id="famCurrLbl" for="famCurr" data-i18n-marja="famCurrLabel"></label>
+            <div class="field-label-row">
+              <label id="famCurrLbl" for="famCurr" data-i18n-marja="famCurrLabel"></label>
+              <button type="button" class="ref-btn" data-field-ref="fam_curr" data-parent-ref="jabr,debts_kasr,receivables_rahn">؟</button>
+            </div>
             <input type="text" inputmode="decimal" id="famCurr" data-bind="famCurr" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="famCurr"></div>
           </div>
@@ -770,10 +822,7 @@
     <div id="step-5" class="card step-panel hidden">
       <div class="card-header">
         <h2 data-i18n="step5Title"></h2>
-        <div style="display:flex;gap:6px;">
-          <button type="button" class="ref-btn" data-ref="suspicious">؟</button>
-          <button type="button" class="ref-btn" data-ref="seven_cats">؟</button>
-        </div>
+        <button type="button" class="ref-btn" data-step-refs="suspicious,seven_cats" data-step-title="step5Title">؟</button>
       </div>
 
       <label class="toggle-row">
@@ -801,7 +850,10 @@
           <button type="button" class="ref-btn" data-ref="seven_cats">؟</button>
         </div>
         <div class="field">
-          <label for="halalHaram" data-i18n-marja="halalHaramLabel"></label>
+          <div class="field-label-row">
+            <label for="halalHaram" data-i18n-marja="halalHaramLabel"></label>
+            <button type="button" class="ref-btn" data-field-ref="halal_haram" data-parent-ref="suspicious,seven_cats">؟</button>
+          </div>
           <input type="text" inputmode="decimal" id="halalHaram" data-bind="halalHaram" data-money="1" placeholder="0">
           <div class="num-words" data-words-for="halalHaram"></div>
           <label id="halalHaramAlsoIncomeWrap" style="display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:600;cursor:pointer;">
@@ -817,24 +869,36 @@
         </div>
         <div class="grid-2">
           <div class="field">
-            <label for="goldMithqalPrice" data-i18n="goldMithqalPriceLabel"></label>
+            <div class="field-label-row">
+              <label for="goldMithqalPrice" data-i18n="goldMithqalPriceLabel"></label>
+              <button type="button" class="ref-btn" data-field-ref="nisab_gold" data-parent-ref="suspicious,seven_cats">؟</button>
+            </div>
             <input type="text" inputmode="decimal" id="goldMithqalPrice" data-bind="goldMithqalPrice" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="goldMithqalPrice"></div>
           </div>
           <div class="field">
-            <label for="silverMithqalPrice" data-i18n="silverMithqalPriceLabel"></label>
+            <div class="field-label-row">
+              <label for="silverMithqalPrice" data-i18n="silverMithqalPriceLabel"></label>
+              <button type="button" class="ref-btn" data-field-ref="nisab_silver" data-parent-ref="suspicious,seven_cats">؟</button>
+            </div>
             <input type="text" inputmode="decimal" id="silverMithqalPrice" data-bind="silverMithqalPrice" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="silverMithqalPrice"></div>
           </div>
         </div>
         <div class="grid-2">
           <div class="field">
-            <label id="mineValLbl" for="mineVal" data-i18n-marja="mineValLabel"></label>
+            <div class="field-label-row">
+              <label id="mineValLbl" for="mineVal" data-i18n-marja="mineValLabel"></label>
+              <button type="button" class="ref-btn" data-field-ref="mine_val" data-parent-ref="suspicious,seven_cats">؟</button>
+            </div>
             <input type="text" inputmode="decimal" id="mineVal" data-bind="mineVal" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="mineVal"></div>
           </div>
           <div class="field" id="mineGypsumWrap">
-            <label for="mineGypsum" data-i18n="mineGypsumLabel"></label>
+            <div class="field-label-row">
+              <label for="mineGypsum" data-i18n="mineGypsumLabel"></label>
+              <button type="button" class="ref-btn" data-field-ref="mine_gypsum" data-parent-ref="suspicious,seven_cats">؟</button>
+            </div>
             <input type="text" inputmode="decimal" id="mineGypsum" data-bind="mineGypsum" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="mineGypsum"></div>
             <div class="ihtiyat-box">
@@ -847,17 +911,26 @@
         </div>
         <div class="grid-3">
           <div class="field">
-            <label for="treasureVal" data-i18n-marja="treasureValLabel"></label>
+            <div class="field-label-row">
+              <label for="treasureVal" data-i18n-marja="treasureValLabel"></label>
+              <button type="button" class="ref-btn" data-field-ref="treasure_val" data-parent-ref="suspicious,seven_cats">؟</button>
+            </div>
             <input type="text" inputmode="decimal" id="treasureVal" data-bind="treasureVal" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="treasureVal"></div>
           </div>
           <div class="field">
-            <label for="divingVal" data-i18n-marja="divingValLabel"></label>
+            <div class="field-label-row">
+              <label for="divingVal" data-i18n-marja="divingValLabel"></label>
+              <button type="button" class="ref-btn" data-field-ref="diving_val" data-parent-ref="suspicious,seven_cats">؟</button>
+            </div>
             <input type="text" inputmode="decimal" id="divingVal" data-bind="divingVal" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="divingVal"></div>
           </div>
           <div class="field" id="divingToolWrap">
-            <label for="divingTool" data-i18n-marja="divingToolLabel"></label>
+            <div class="field-label-row">
+              <label for="divingTool" data-i18n-marja="divingToolLabel"></label>
+              <button type="button" class="ref-btn" data-field-ref="diving_tool" data-parent-ref="suspicious,seven_cats">؟</button>
+            </div>
             <input type="text" inputmode="decimal" id="divingTool" data-bind="divingTool" data-money="1" placeholder="0">
             <div class="num-words" data-words-for="divingTool"></div>
             <div class="ihtiyat-box">
@@ -924,7 +997,7 @@
         <div class="sub-card">
           <div class="sub-card-head">
             <h4 data-i18n="summaryImam"></h4>
-            <button type="button" class="ref-btn" data-ref="distribution">؟</button>
+            <button type="button" class="ref-btn" data-field-ref="share_imam" data-parent-ref="distribution">؟</button>
           </div>
           <div style="font-size:1.25rem;font-weight:800;color:var(--primary);margin-bottom:6px;" class="num-val" id="repImam">0</div>
           <span id="repImamRuleBadge" class="dist-rule-badge" data-i18n-marja="summaryImamRuleBadge"></span>
@@ -933,7 +1006,7 @@
         <div class="sub-card">
           <div class="sub-card-head">
             <h4 data-i18n="summarySadat"></h4>
-            <button type="button" class="ref-btn" data-ref="distribution">؟</button>
+            <button type="button" class="ref-btn" data-field-ref="share_sadat" data-parent-ref="distribution">؟</button>
           </div>
           <div style="font-size:1.25rem;font-weight:800;color:var(--primary);margin-bottom:6px;" class="num-val" id="repSadat">0</div>
           <span id="repSadatRuleBadge" class="dist-rule-badge" data-i18n-marja="summarySadatRuleBadge"></span>
@@ -1348,7 +1421,7 @@
       <div class="messenger-grid four-col">
         <a class="messenger-card" data-channel="eitaa" href="https://eitaa.com/khumsapp" target="_blank" rel="noopener noreferrer">
           <span class="messenger-icon logo-img" aria-hidden="true">
-            <img src="icons/msg-eitaa.png?v=5.8" alt="ایتا" width="38" height="38" loading="lazy">
+            <img src="icons/msg-eitaa.png?v=6.1" alt="ایتا" width="38" height="38" loading="lazy">
           </span>
           <span class="messenger-meta">
             <span data-i18n="chEitaa"></span>
@@ -1357,7 +1430,7 @@
         </a>
         <a class="messenger-card" data-channel="bale" href="https://ble.ir/khumsapp" target="_blank" rel="noopener noreferrer">
           <span class="messenger-icon logo-img" aria-hidden="true">
-            <img src="icons/msg-bale.png?v=5.8" alt="بله" width="38" height="38" loading="lazy">
+            <img src="icons/msg-bale.png?v=6.1" alt="بله" width="38" height="38" loading="lazy">
           </span>
           <span class="messenger-meta">
             <span data-i18n="chBale"></span>
@@ -1366,7 +1439,7 @@
         </a>
         <a class="messenger-card" data-channel="rubika" href="https://rubika.ir/khumsapp" target="_blank" rel="noopener noreferrer">
           <span class="messenger-icon logo-img" aria-hidden="true">
-            <img src="icons/msg-rubika.png?v=5.8" alt="روبیکا" width="38" height="38" loading="lazy">
+            <img src="icons/msg-rubika.png?v=6.1" alt="روبیکا" width="38" height="38" loading="lazy">
           </span>
           <span class="messenger-meta">
             <span data-i18n="chRubika"></span>
@@ -1478,7 +1551,7 @@
       <div class="messenger-grid">
         <a class="messenger-card" data-channel="eitaa" href="https://eitaa.com/khumsapp" target="_blank" rel="noopener noreferrer">
           <span class="messenger-icon logo-img" aria-hidden="true">
-            <img src="icons/msg-eitaa.png?v=5.8" alt="ایتا" width="38" height="38" loading="lazy">
+            <img src="icons/msg-eitaa.png?v=6.1" alt="ایتا" width="38" height="38" loading="lazy">
           </span>
           <span class="messenger-meta">
             <span data-i18n="chEitaa"></span>
@@ -1487,7 +1560,7 @@
         </a>
         <a class="messenger-card" data-channel="bale" href="https://ble.ir/khumsapp" target="_blank" rel="noopener noreferrer">
           <span class="messenger-icon logo-img" aria-hidden="true">
-            <img src="icons/msg-bale.png?v=5.8" alt="بله" width="38" height="38" loading="lazy">
+            <img src="icons/msg-bale.png?v=6.1" alt="بله" width="38" height="38" loading="lazy">
           </span>
           <span class="messenger-meta">
             <span data-i18n="chBale"></span>
@@ -1496,7 +1569,7 @@
         </a>
         <a class="messenger-card" data-channel="rubika" href="https://rubika.ir/khumsapp" target="_blank" rel="noopener noreferrer">
           <span class="messenger-icon logo-img" aria-hidden="true">
-            <img src="icons/msg-rubika.png?v=5.8" alt="روبیکا" width="38" height="38" loading="lazy">
+            <img src="icons/msg-rubika.png?v=6.1" alt="روبیکا" width="38" height="38" loading="lazy">
           </span>
           <span class="messenger-meta">
             <span data-i18n="chRubika"></span>
@@ -1523,17 +1596,17 @@
 
 <div id="toast" class="toast"></div>
 
-<script src="locales/fa.js?v=5.8"></script>
-<script src="locales/ar.js?v=5.8"></script>
-<script src="locales/ur.js?v=5.8"></script>
-<script src="locales/en.js?v=5.8"></script>
-<script src="locales/es.js?v=5.8"></script>
-<script src="locales/hi.js?v=5.8"></script>
-<script src="rules/marja-config.js?v=5.8"></script>
-<script src="khums-bank.js?v=5.8"></script>
-<script src="banks/bank-khamenei.js?v=5.8"></script>
-<script src="banks/bank-makarem.js?v=5.8"></script>
+<script src="locales/fa.js?v=6.1"></script>
+<script src="locales/ar.js?v=6.1"></script>
+<script src="locales/ur.js?v=6.1"></script>
+<script src="locales/en.js?v=6.1"></script>
+<script src="locales/es.js?v=6.1"></script>
+<script src="locales/hi.js?v=6.1"></script>
+<script src="rules/marja-config.js?v=6.1"></script>
+<script src="khums-bank.js?v=6.1"></script>
+<script src="banks/bank-khamenei.js?v=6.1"></script>
+<script src="banks/bank-makarem.js?v=6.1"></script>
 <script>window.PAGE_DEFAULT_LANG = "es";</script>
-<script src="app.js?v=5.8"></script>
+<script src="app.js?v=6.1"></script>
 </body>
 </html>

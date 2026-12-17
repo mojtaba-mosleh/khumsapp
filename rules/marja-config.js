@@ -1,4 +1,4 @@
-// Multi-Marja Strict Rule-Driven Configuration (v5.7 6-Language Web: FA, AR, UR, EN, ES, HI)
+// Multi-Marja Strict Rule-Driven Configuration (v6.1 6-Language Web: FA, AR, UR, EN, ES, HI)
 window.MARJA_ORDER = ['khamenei', 'sistani', 'makarem'];
 window.MARJA_CONFIG = {
   "khamenei": {
@@ -170,7 +170,7 @@ window.MARJA_CONFIG = {
       "commissionFee": true,
       "bankTempAndNoWakalah": false,
       "stockDelayedChoice": false,
-      "basicCapitalMode": "makarem_essential",
+      "basicCapitalMode": "none",
       "recDelayedCashChoice": false,
       "suspiciousMode": "simple_list",
       "halalHaramDoubleCheck": false,

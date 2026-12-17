@@ -15,7 +15,7 @@ const MESSENGER_CHANNELS = {
   rubika: 'https://rubika.ir/khumsapp',
   telegram: 'https://t.me/khumsapp'
 };
-const APP_ASSET_VERSION = '5.8';
+const APP_ASSET_VERSION = '6.1';
 
 (function () {
   'use strict';
@@ -278,13 +278,12 @@ const APP_ASSET_VERSION = '5.8';
 
   function tMarja(baseKey, marjaId) {
     const m = marjaId || getMarjaId();
-    if (m !== 'sistani') {
-      const special = baseKey + '_' + m;
-      const all = window.I18N || {};
-      const pack = all[state.lang] || all.fa || {};
-      if (special in pack) return pack[special];
-      if (all.fa && special in all.fa) return all.fa[special];
-    }
+    const special = baseKey + '_' + m;
+    const all = window.I18N || {};
+    const pack = all[state.lang] || all.fa || {};
+    if (special in pack && pack[special] !== '') return pack[special];
+    if (baseKey in pack && pack[baseKey] !== '') return pack[baseKey];
+    if (all.fa && special in all.fa && all.fa[special] !== '') return all.fa[special];
     return t(baseKey);
   }
 
@@ -1483,7 +1482,7 @@ const APP_ASSET_VERSION = '5.8';
       const yr = sanitizeFilenamePart(f.yearName || '');
       if (yr) parts.push(yr);
     }
-    return parts.join(' - ');
+    return parts.join('-');
   }
 
   function printWithTitle(tempTitle, afterRestoreCb) {
@@ -1498,7 +1497,7 @@ const APP_ASSET_VERSION = '5.8';
     };
     window.addEventListener('afterprint', restore, { once: true });
     window.print();
-    setTimeout(restore, 600);
+    setTimeout(restore, 1500);
   }
 
   function hasEnteredFinancialData(prof) {
@@ -1519,8 +1518,11 @@ const APP_ASSET_VERSION = '5.8';
       'famPast', 'famCurr', 'halalHaram', 'goldMithqalPrice', 'silverMithqalPrice',
       'mineVal', 'mineGypsum', 'treasureVal', 'divingVal', 'divingTool'
     ];
+    const F = getMarjaCfg(p).features;
     for (let i = 0; i < numericFields.length; i++) {
-      if (num(f[numericFields[i]]) > 0) return true;
+      const k = numericFields[i];
+      if (k === 'basicCapitalExempt' && F.basicCapitalMode === 'none') continue;
+      if (num(f[k]) > 0) return true;
     }
     return false;
   }
@@ -2599,6 +2601,92 @@ const APP_ASSET_VERSION = '5.8';
     requestAnimationFrame(() => { modalBody.scrollTop = 0; });
   }
 
+  function openStepOverviewModal(keysCsv, stepTitleKey) {
+    const keys = String(keysCsv || '').split(',').map(s => s.trim()).filter(Boolean);
+    if (!keys.length) return;
+    if (keys.length === 1) { openRefModal(keys[0]); return; }
+    const allGroups = getActiveRulingGroups();
+    const bankAll = getActiveKhumsBank();
+    const lang = state.lang;
+    const badgeMap = { fatwa: 'badgeFatwa', ihtiyat: 'badgeIhtiyat', tawaqquf: 'badgeTawaqquf', mustahab: 'badgeMustahab', mixed: 'badgeMixed' };
+
+    document.getElementById('refModalTitle').textContent = stepTitleKey ? t(stepTitleKey) : t('btnShowAllStepIssues');
+    let html = '';
+    if (lang !== 'fa') {
+      html += `<div class="banner banner-info" style="margin-top:0;margin-bottom:12px;">${escHtml(t('translationNotice'))}</div>`;
+    }
+    const seenIssues = new Set();
+    keys.forEach(gk => {
+      const r = allGroups[gk];
+      if (!r) return;
+      const badgeCls = r.type === 'tawaqquf' ? 'badge-tawaqquf' : (r.type === 'ihtiyat' || r.type === 'mixed' ? 'badge-ihtiyat' : 'badge-fatwa');
+      html += `<div class="sub-card" style="margin-bottom:12px;">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">
+          <h4 style="color:var(--primary);margin:0;">${escHtml(r.title[lang] || r.title.fa)}</h4>
+          <span class="badge ${badgeCls}">${escHtml(t(badgeMap[r.type] || 'badgeFatwa'))}</span>
+        </div>
+        <div style="font-weight:700;color:var(--text-muted);font-size:0.8rem;margin-bottom:6px;">${escHtml(r.citation[lang] || r.citation.fa)}</div>
+        <p style="font-size:0.87rem;line-height:1.8;">${escHtml(r.summary[lang] || r.summary.fa)}</p>
+      </div>`;
+      (r.issues || []).forEach(id => seenIssues.add(id));
+    });
+    if (seenIssues.size > 0) {
+      html += `<h4 style="margin:14px 0 8px;color:var(--primary);">${escHtml(t('modalVerbatimTitle'))}</h4>`;
+      seenIssues.forEach(id => {
+        const iss = bankAll.find(x => x.id === id);
+        if (!iss) return;
+        const txt = iss.text[lang] || iss.text.fa;
+        const numLbl = iss.num[lang] || iss.num.fa;
+        html += `<details class="issue-acc"><summary>${escHtml(numLbl)}</summary><div class="issue-txt">${escHtml(txt)}</div></details>`;
+      });
+    }
+    const modalBody = document.getElementById('refModalBody');
+    modalBody.innerHTML = html;
+    document.getElementById('refModal').classList.add('open');
+    modalBody.scrollTop = 0;
+    requestAnimationFrame(() => { modalBody.scrollTop = 0; });
+  }
+
+  function openSpecificFieldRefModal(fieldRefKey, stepGroupKey) {
+    const m = getMarjaId();
+    const allGroups = getActiveRulingGroups();
+    const stepKeys = String(stepGroupKey || '').split(',').map(s => s.trim()).filter(Boolean);
+    const groupObj = stepKeys.length ? (allGroups[stepKeys[0]] || null) : null;
+    const titleKey = 'fref_' + fieldRefKey + '_t';
+    const descKey = 'fref_' + fieldRefKey + '_d';
+    const hasCustom = (function () {
+      const all = window.I18N || {};
+      const pack = all[state.lang] || all.fa || {};
+      const mk = descKey + '_' + m;
+      return (mk in pack && pack[mk]) || (descKey in pack && pack[descKey]) || (all.fa && ((mk in all.fa && all.fa[mk]) || (descKey in all.fa && all.fa[descKey])));
+    })();
+    if (!hasCustom) {
+      if (groupObj) openRefModal(stepGroupKey);
+      return;
+    }
+    document.getElementById('refModalTitle').textContent = tMarja(titleKey, m);
+    let html = '';
+    if (state.lang !== 'fa') {
+      html += `<div class="banner banner-info" style="margin-top:0;margin-bottom:12px;">${escHtml(t('translationNotice'))}</div>`;
+    }
+    html += `<div class="sub-card" style="background:var(--primary-soft);border-color:var(--primary);">
+      <p style="white-space:pre-line;line-height:1.9;font-size:0.9rem;">${escHtml(tMarja(descKey, m))}</p>
+    </div>`;
+    if (groupObj) {
+      const btnAttr = stepKeys.length > 1
+        ? `data-step-refs="${escHtml(stepGroupKey)}"`
+        : `data-ref="${escHtml(stepKeys[0])}"`;
+      html += `<div style="text-align:center;margin-top:14px;">
+        <button type="button" class="btn btn-sm btn-gold" ${btnAttr}>${escHtml(t('btnShowAllStepIssues'))}</button>
+      </div>`;
+    }
+    const modalBody = document.getElementById('refModalBody');
+    modalBody.innerHTML = html;
+    document.getElementById('refModal').classList.add('open');
+    modalBody.scrollTop = 0;
+    requestAnimationFrame(() => { modalBody.scrollTop = 0; });
+  }
+
   function openFieldHelpModal(helpKey) {
     const titleKey = 'help_' + helpKey + '_t';
     const descKey = 'help_' + helpKey + '_d';
@@ -2949,6 +3037,12 @@ const APP_ASSET_VERSION = '5.8';
 
     // Delegated Clicks
     document.addEventListener('click', async e => {
+      const stepRefsBtn = e.target.closest('[data-step-refs]');
+      if (stepRefsBtn) { openStepOverviewModal(stepRefsBtn.getAttribute('data-step-refs'), stepRefsBtn.getAttribute('data-step-title') || ''); return; }
+
+      const fRefBtn = e.target.closest('[data-field-ref]');
+      if (fRefBtn) { openSpecificFieldRefModal(fRefBtn.getAttribute('data-field-ref'), fRefBtn.getAttribute('data-parent-ref') || ''); return; }
+
       const helpBtn = e.target.closest('[data-field-help]');
       if (helpBtn) { openFieldHelpModal(helpBtn.getAttribute('data-field-help')); return; }
 
