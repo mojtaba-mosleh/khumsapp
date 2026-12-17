@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="خمس">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#063429"/>
+      <stop offset="52%" stop-color="#0c5947"/>
+      <stop offset="100%" stop-color="#0e725b"/>
+    </linearGradient>
+    <radialGradient id="glowGrad" cx="50%" cy="42%" r="54%">
+      <stop offset="0%" stop-color="#199375" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#063429" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0b8"/>
+      <stop offset="35%" stop-color="#e7c35a"/>
+      <stop offset="70%" stop-color="#c69524"/>
+      <stop offset="100%" stop-color="#f7dc84"/>
+    </linearGradient>
+    <linearGradient id="goldSoft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fbe6a2"/>
+      <stop offset="100%" stop-color="#c99728"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#031c16" flood-opacity="0.48"/>
+    </filter>
+  </defs>
+
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bgGrad)"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#glowGrad)"/>
+
+  <g opacity="0.22" stroke="url(#goldGrad)" stroke-width="5" fill="none">
+    <rect x="106" y="106" width="300" height="300" rx="28"/>
+    <rect x="106" y="106" width="300" height="300" rx="28" transform="rotate(45 256 256)"/>
+  </g>
+
+  <rect x="40" y="40" width="432" height="432" rx="92" fill="none" stroke="url(#goldGrad)" stroke-width="7"/>
+  <rect x="56" y="56" width="400" height="400" rx="78" fill="none" stroke="url(#goldSoft)" stroke-width="2" opacity="0.65"/>
+
+  <g fill="url(#goldGrad)">
+    <polygon points="256,74 266,86 256,98 246,86"/>
+    <circle cx="222" cy="86" r="4" opacity="0.8"/>
+    <circle cx="290" cy="86" r="4" opacity="0.8"/>
+    <polygon points="256,414 266,426 256,438 246,426"/>
+    <circle cx="222" cy="426" r="4" opacity="0.8"/>
+    <circle cx="290" cy="426" r="4" opacity="0.8"/>
+  </g>
+
+  <circle cx="256" cy="256" r="144" fill="#063126" fill-opacity="0.52" stroke="url(#goldGrad)" stroke-width="3.5" opacity="0.9"/>
+
+  <text x="256" y="294"
+        text-anchor="middle"
+        direction="rtl"
+        unicode-bidi="bidi-override"
+        font-family="'Noto Naskh Arabic', 'Vazirmatn', 'Amiri', 'B Nazanin', 'Tahoma', serif"
+        font-size="146"
+        font-weight="800"
+        fill="url(#goldGrad)"
+        filter="url(#softShadow)">خمس</text>
+
+  <line x1="176" y1="342" x2="336" y2="342" stroke="url(#goldGrad)" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+</svg>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /feedback-setup/
+
+Sitemap: https://YOUR-DOMAIN.ir/sitemap.xml

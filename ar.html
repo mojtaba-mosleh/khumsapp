@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المنظومة الشاملة لحساب الخمس (الخامنئي، السيستاني ومكارم الشيرازي)</title>
+<meta name="description" content="حاسبة الخمس الذكية المتعددة المراجع وموسوعة مسائل الخمس ودفتر السنوات الخمسية وفق فتاوى آية الله الشهيد الخامنئي وآية الله السيستاني وآية الله مكارم الشيرازي.">
+<meta name="keywords" content="محاسبه خمس, خمس آیت الله شهید خامنه ای, خمس آیت الله سیستانی, خمس آیت الله مکارم شیرازی, بانک مسائل خمس, سال خمسی, خمس طلا و سکه, خمس بورس, خمس تورم">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0c5947">
+<link rel="canonical" href="https://YOUR-DOMAIN.ir/ar.html">
+  <link rel="alternate" hreflang="fa" href="https://YOUR-DOMAIN.ir/">
+  <link rel="alternate" hreflang="ar" href="https://YOUR-DOMAIN.ir/ar.html">
+  <link rel="alternate" hreflang="ur" href="https://YOUR-DOMAIN.ir/ur.html">
+  <link rel="alternate" hreflang="en" href="https://YOUR-DOMAIN.ir/en.html">
+  <link rel="alternate" hreflang="es" href="https://YOUR-DOMAIN.ir/es.html">
+  <link rel="alternate" hreflang="hi" href="https://YOUR-DOMAIN.ir/hi.html">
+  <link rel="alternate" hreflang="x-default" href="https://YOUR-DOMAIN.ir/">
+<meta property="og:title" content="المنظومة الشاملة لحساب الخمس (الخامنئي، السيستاني ومكارم الشيرازي)">
+<meta property="og:description" content="حاسبة الخمس الذكية المتعددة المراجع وموسوعة مسائل الخمس ودفتر السنوات الخمسية وفق فتاوى آية الله الشهيد الخامنئي وآية الله السيستاني وآية الله مكارم الشيرازي.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://YOUR-DOMAIN.ir/">
+<meta property="og:locale" content="fa_IR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "سامانه جامع محاسبه خمس و دفترچه حسابرسی سال‌های خمسی",
+  "url": "https://YOUR-DOMAIN.ir/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "inLanguage": ["fa", "ar", "ur", "en", "es", "hi"],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IRR"
+  },
+  "description": "محاسبه‌گر هوشمند، چندمرجعی و آفلاین خمس، بانک قابل جستجوی مسائل خمس و دفترچه سوابق سالانه مطابق فتاوای حضرات آیات عظام شهید خامنه‌ای، سیستانی و مکارم شیرازی."
+}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <header class="app-header">
+    <div class="header-top-row">
+      <div class="header-titles">
+        <h1 data-i18n="appTitle">سامانه جامع محاسبه خمس و دفترچه حسابرسی سال‌های خمسی</h1>
+        <p id="appSubtitleEl" data-i18n="appSubtitle">مطابق با فتاوای حضرات آیات عظام شهید خامنه‌ای، سیستانی و مکارم شیرازی</p>
+      </div>
+      <div class="header-controls no-print">
+        <button type="button" id="themeToggleBtn" class="icon-btn" title="حالت شب و روز" aria-label="Toggle Theme">
+          <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <div class="lang-wrap">
+          <button type="button" id="langToggleBtn" class="icon-btn" title="تغییر زبان" aria-label="Change Language">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </button>
+          <div id="langMenu" class="lang-menu">
+            <button type="button" data-lang="fa"><span>فارسی</span><span>FA</span></button>
+            <button type="button" data-lang="ar"><span>العربية</span><span>AR</span></button>
+            <button type="button" data-lang="ur"><span>اردو</span><span>UR</span></button>
+            <button type="button" data-lang="en"><span>English</span><span>EN</span></button>
+            <button type="button" data-lang="es"><span>Español</span><span>ES</span></button>
+            <button type="button" data-lang="hi"><span>हिन्दी</span><span>HI</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="salawat-banner">
+    <span class="salawat-single" data-i18n="headerSalawatSingle">به نیت سلامتی و تعجیل در فرج حضرت ولیّ‌عصر (عج)، صلواتی هدیه فرمایید — اَللّهُمَّ صَلِّ عَلی مُحَمَّدٍ وَ آلِ مُحَمَّدٍ وَ عَجِّلْ فَرَجَهُمْ</span>
+  </div>
+
+  <div class="marja-bar no-print" role="region" aria-label="Marja Selector">
+    <span class="marja-bar-label" data-i18n="marjaSelectorLabel"></span>
+    <div class="marja-pills" id="marjaPills">
+      <button type="button" class="marja-pill active" data-marja="khamenei">حضرت آیت‌الله شهید خامنه‌ای</button>
+      <button type="button" class="marja-pill" data-marja="sistani">حضرت آیت‌الله العظمی سیستانی</button>
+      <button type="button" class="marja-pill" data-marja="makarem">حضرت آیت‌الله العظمی مکارم شیرازی</button>
+    </div>
+  </div>
+
+  <div id="translationBanner" class="banner banner-info hidden" data-i18n="translationNotice"></div>
+
+  <nav id="mainTabsNav" class="main-tabs no-print">
+    <button type="button" class="tab-btn active" data-tab="calc" data-i18n="tabCalc"></button>
+    <button type="button" id="tabBtnGold" class="tab-btn" data-tab="gold" data-i18n="tabGold"></button>
+    <button type="button" class="tab-btn" data-tab="bank" data-i18n="tabBank"></button>
+    <button type="button" class="tab-btn" data-tab="ledger" data-i18n="tabLedger"></button>
+    <button type="button" class="tab-btn" data-tab="feedback" data-i18n="tabFeedback"></button>
+  </nav>
+
+  <!-- ==================== TAB 1: CALCULATOR ==================== -->
+  <section id="tab-calc" class="tab-panel">
+    <div id="editModeBar" class="edit-mode-bar hidden no-print">
+      <div>
+        <strong data-i18n="editModeBannerPrefix"></strong>
+        <strong id="editModeYearLabel" style="margin:0 4px;"></strong> —
+        <span data-i18n="editModeBannerSuffix"></span>
+      </div>
+      <button type="button" id="btnCancelEditLedger" class="btn btn-sm btn-danger" data-i18n="btnCancelEditLedger"></button>
+    </div>
+
+    <div class="live-bar">
+      <div class="live-metric">
+        <div class="lbl" data-i18n="liveNetLabel"></div>
+        <div class="val" id="liveNetVal">0</div>
+      </div>
+      <div class="live-metric highlight">
+        <div class="lbl" data-i18n="liveKhumsLabel"></div>
+        <div class="val" id="liveKhumsVal">0</div>
+      </div>
+      <div class="live-metric highlight hidden" id="liveCryptoUsdMetric">
+        <div class="lbl" data-i18n="cryptoUsdKhums20"></div>
+        <div class="val" id="liveCryptoUsdVal">0 USD</div>
+      </div>
+    </div>
+
+    <div class="mode-bar no-print">
+      <span style="font-size:0.84rem;font-weight:700;color:var(--text-muted);" data-i18n="modeLabel"></span>
+      <div class="mode-pills">
+        <button type="button" class="mode-pill" data-mode="simple" data-i18n="modeSimple"></button>
+        <button type="button" class="mode-pill active" data-mode="full" data-i18n="modeFull"></button>
+      </div>
+    </div>
+    <div id="simpleModeBanner" class="banner banner-info hidden no-print" data-i18n="modeSimpleBadge"></div>
+
+    <div class="stepper no-print">
+      <button type="button" class="step-pill active" data-step="1" data-i18n="step1"></button>
+      <button type="button" class="step-pill" data-step="2" data-i18n="step2"></button>
+      <button type="button" class="step-pill" data-step="3" data-i18n="step3"></button>
+      <button type="button" class="step-pill" data-step="4" data-i18n="step4"></button>
+      <button type="button" class="step-pill advanced-only" data-step="5" data-i18n="step5"></button>
+      <button type="button" class="step-pill" data-step="6" data-i18n="step6"></button>
+    </div>
+
+    <!-- STEP 1 -->
+    <div id="step-1" class="card step-panel">
+      <div class="card-header">
+        <h2 data-i18n="step1Title"></h2>
+        <button type="button" class="ref-btn" data-ref="owner" title="Ref">؟</button>
+      </div>
+
+      <div class="step1-currency-bar">
+        <div class="step1-currency-field">
+          <label for="currencySelect" data-i18n="currencyFieldLabel"></label>
+          <select id="currencySelect" class="currency-select" aria-label="Currency">
+            <option value="IRR">IRR</option>
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="IQD">IQD</option>
+            <option value="GBP">GBP</option>
+            <option value="AED">AED</option>
+            <option value="PKR">PKR</option>
+            <option value="INR">INR</option>
+          </select>
+        </div>
+        <div id="tomanBox" class="toman-box">
+          <label>
+            <input type="checkbox" id="useTomanCheck">
+            <span data-i18n="useTomanLabel"></span>
+          </label>
+          <span class="hint" data-i18n="useTomanHint"></span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="fullName" data-i18n="fullNameLabel"></label>
+        <input type="text" id="fullName" data-bind="fullName" data-i18n-ph="fullNamePh">
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <div class="field-label-row">
+            <label for="ownerType" data-i18n="ownerTypeLabel"></label>
+            <button type="button" class="ref-btn" data-ref="owner">؟</button>
+          </div>
+          <select id="ownerType" data-bind="ownerType">
+            <option value="self" data-i18n="ownerSelf"></option>
+            <option value="minor" data-i18n="ownerMinor"></option>
+            <option value="majnun" data-i18n="ownerMajnun"></option>
+            <option value="safih" data-i18n="ownerSafih"></option>
+          </select>
+        </div>
+        <div class="field hidden" id="minorTaqleedWrap">
+          <div class="field-label-row">
+            <label for="minorExemptTaqleed" data-i18n="minorTaqleedLabel"></label>
+            <button type="button" class="ref-btn" data-ref="owner">؟</button>
+          </div>
+          <select id="minorExemptTaqleed" data-bind="minorExemptTaqleed">
+            <option value="no" data-i18n="no"></option>
+            <option value="yes" data-i18n="yes"></option>
+          </select>
+        </div>
+      </div>
+      <div id="minorExemptBanner" class="banner banner-success hidden" style="margin-bottom:14px;" data-i18n="minorExemptAlert"></div>
+      <div id="ownerMarjaHint" class="banner banner-info hidden" style="margin-top:0;margin-bottom:14px;"></div>
+
+      <div class="grid-2">
+        <div class="field">
+          <div class="field-label-row">
+            <label for="empType" data-i18n="empTypeLabel"></label>
+            <button type="button" class="ref-btn" data-ref="khums_year">؟</button>
+          </div>
+          <select id="empType" data-bind="empType">
+            <option value="single" data-i18n-marja="empSingle"></option>
+            <option value="multi" data-i18n-marja="empMulti"></option>
+            <option value="non" data-i18n-marja="empNon"></option>
+            <option value="retired" data-i18n-marja="empRetired"></option>
+          </select>
+          <span id="empMarjaHint" class="hint hidden"></span>
+        </div>
+        <div class="field">
+          <div class="field-label-row">
+            <label for="khumsHistory" data-i18n="khumsHistLabel"></label>
+            <button type="button" class="ref-btn" data-ref="suspicious">؟</button>
+          </div>
+          <select id="khumsHistory" data-bind="khumsHistory">
+            <option value="regular" data-i18n="histRegular"></option>
+            <option value="first" data-i18n="histFirst"></option>
+            <option value="delayed" data-i18n-marja="histDelayed"></option>
+          </select>
+          <span id="delayedHint" class="hint hidden" data-i18n-marja="histDelayedHint"></span>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label for="yearName" data-i18n="yearNameLabel"></label>
+          <input type="text" id="yearName" data-bind="yearName" placeholder="1405">
+        </div>
+        <div class="field">
+          <label for="calType" data-i18n-marja="calTypeLabel"></label>
+          <select id="calType" data-bind="calType">
+            <option value="shamsi" data-i18n="calShamsi"></option>
+            <option value="qamari" data-i18n="calQamari"></option>
+            <option id="optCalMiladi" value="miladi" data-i18n="calMiladi"></option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="khumsDate" data-i18n="khumsDateLabel"></label>
+          <input type="text" id="khumsDate" data-bind="khumsDate" placeholder="1405/01/01">
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label-row">
+          <label for="prevBase" data-i18n="prevBaseLabel"></label>
+          <button type="button" class="ref-btn" data-ref="inflation_gain">؟</button>
+        </div>
+        <input type="text" inputmode="decimal" id="prevBase" data-bind="prevBase" data-money="1" placeholder="0">
+        <div class="num-words" data-words-for="prevBase"></div>
+        <span class="hint" data-i18n="prevBaseHint"></span>
+      </div>
+
+      <div class="sub-card" style="background: var(--gold-soft); border-color: var(--gold);">
+        <div class="sub-card-head">
+          <h4 id="ihtiyatInfoTitleEl" data-i18n="ihtiyatInfoTitle"></h4>
+          <button type="button" class="ref-btn" data-ref="ihtiyat_guide">؟</button>
+        </div>
+        <p id="ihtiyatInfoTextEl" style="font-size:0.84rem; margin-bottom:10px;" data-i18n="ihtiyatInfoText"></p>
+        <button type="button" id="btnResetAllIhtiyat" class="btn btn-sm btn-gold" data-i18n="btnResetIhtiyat"></button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div id="step-2" class="card step-panel hidden">
+      <div class="card-header">
+        <h2 data-i18n="step2Title"></h2>
+        <button type="button" class="ref-btn" data-ref="maunah_subsidy">؟</button>
+      </div>
+      <div id="exemptInfoNoteBox" class="banner banner-info" style="margin-top:0; margin-bottom:14px;" data-i18n="exemptInfoNote"></div>
+
+      <div class="grid-2">
+        <div class="field">
+          <div class="field-label-row">
+            <label for="cashBank" data-i18n="cashBankLabel"></label>
+            <button type="button" class="ref-btn" data-ref="exemptions">؟</button>
+          </div>
+          <input type="text" inputmode="decimal" id="cashBank" data-bind="cashBank" data-money="1" placeholder="0">
+          <div class="num-words" data-words-for="cashBank"></div>
+        </div>
+        <div class="field" id="subsidySistaniWrap">
+          <div class="field-label-row">
+            <label for="subsidyUnwithdrawn" data-i18n="subsidyLabel"></label>
+            <button type="button" class="ref-btn" data-ref="maunah_subsidy">؟</button>
+          </div>
+          <input type="text" inputmode="decimal" id="subsidyUnwithdrawn" data-bind="subsidyUnwithdrawn" data-money="1" placeholder="0">
+          <div class="num-words" data-words-for="subsidyUnwithdrawn"></div>
+          <span class="hint" data-i18n="subsidyHint"></span>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <div class="field-label-row">
+            <label for="consumables" data-i18n-marja="consumablesLabel"></label>
+            <button type="button" class="ref-btn" data-ref="maunah_subsidy">؟</button>
+          </div>
+          <input type="text" inputmode="decimal" id="consumables" data-bind="consumables" data-money="1" placeholder="0">
+          <div class="num-words" data-words-for="consumables"></div>
+        </div>
+        <div class="field">
+          <div class="field-label-row">
+            <label for="unusedItems" data-i18n-marja="unusedItemsLabel"></label>
+            <button type="button" class="ref-btn" data-ref="maunah_subsidy">؟</button>
+          </div>
+          <input type="text" inputmode="decimal" id="unusedItems" data-bind="unusedItems" data-money="1" placeholder="0">
+          <div class="num-words" data-words-for="unusedItems"></div>
+        </div>
+        <div class="field" id="hajjTaxableWrap">
+          <div class="field-label-row">
+            <label for="hajjDeposit" data-i18n-marja="hajjLabel"></label>
+            <button type="button" class="ref-btn" data-ref="maunah_subsidy">؟</button>
+          </div>
+          <input type="text" inputmode="decimal" id="hajjDeposit" data-bind="hajjDeposit" data-money="1" placeholder="0">
+          <div class="num-words" data-words-for="hajjDeposit"></div>
+        </div>
+      </div>
+
+      <!-- Khamenei-specific Step 2 Fields -->
+      <div id="khameneiStep2Wrap" class="hidden">
+        <div class="grid-2">
+          <div class="field">
+            <div class="field-label-row">
+              <label for="khExemptGifts" data-i18n="khExemptGiftsLabel"></label>
+              <button type="button" class="ref-btn" data-ref="exemptions">؟</button>
+            </div>
+            <input type="text" inputmode="decimal" id="khExemptGifts" data-bind="khExemptGifts" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="khExemptGifts"></div>
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label for="khSanavat" data-i18n="khSanavatLabel"></label>
+              <button type="button" class="ref-btn" data-ref="exemptions">؟</button>
+            </div>
+            <input type="text" inputmode="decimal" id="khSanavat" data-bind="khSanavat" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="khSanavat"></div>
+          </div>
+        </div>
+        <div class="grid-2 advanced-only">
+          <div class="field">
+            <div class="field-label-row">
+              <label for="khRaddMazalim" data-i18n="khRaddMazalimLabel"></label>
+              <button type="button" class="ref-btn" data-ref="maunah_subsidy">؟</button>
+            </div>
+            <input type="text" inputmode="decimal" id="khRaddMazalim" data-bind="khRaddMazalim" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="khRaddMazalim"></div>
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label for="khHalfSubsidy" data-i18n="khHalfSubsidyLabel"></label>
+              <button type="button" class="ref-btn" data-ref="exemptions">؟</button>
+            </div>
+            <input type="text" inputmode="decimal" id="khHalfSubsidy" data-bind="khHalfSubsidy" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="khHalfSubsidy"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Makarem-specific Step 2 Fields -->
+      <div id="makaremStep2Wrap" class="hidden">
+        <div class="grid-2">
+          <div class="field">
+            <div class="field-label-row">
+              <label for="mkSubsidy" data-i18n="mkSubsidyLabel"></label>
+              <button type="button" class="ref-btn" data-ref="maunah_subsidy">؟</button>
+            </div>
+            <input type="text" inputmode="decimal" id="mkSubsidy" data-bind="mkSubsidy" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="mkSubsidy"></div>
+            <label class="inline-check-box" style="margin-top:6px;margin-bottom:4px;">
+              <input type="checkbox" id="mkSubsidyForgiven" data-bind-check="mkSubsidyForgiven">
+              <span data-i18n="mkSubsidyForgivenCheck"></span>
+            </label>
+            <div class="ihtiyat-box" id="mkSubsidyIhtiyatWrap">
+              <select data-ihtiyat="mkSubsidy">
+                <option value="ihtiyat" data-i18n="ihtiyatOpt1"></option>
+                <option value="alam" data-i18n-marja="ihtiyatOpt2"></option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label for="mkJusticeShares" data-i18n="mkJusticeSharesLabel"></label>
+              <button type="button" class="ref-btn" data-ref="maunah_subsidy">؟</button>
+            </div>
+            <input type="text" inputmode="decimal" id="mkJusticeShares" data-bind="mkJusticeShares" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="mkJusticeShares"></div>
+            <label class="inline-check-box" style="margin-top:6px;margin-bottom:4px;">
+              <input type="checkbox" id="mkJusticeForgiven" data-bind-check="mkJusticeForgiven">
+              <span data-i18n="mkJusticeForgivenCheck"></span>
+            </label>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <div class="field-label-row">
+              <label for="mkGiftsPrizes" data-i18n="mkGiftsPrizesLabel"></label>
+              <button type="button" class="ref-btn" data-ref="exemptions">؟</button>
+            </div>
+            <input type="text" inputmode="decimal" id="mkGiftsPrizes" data-bind="mkGiftsPrizes" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="mkGiftsPrizes"></div>
+            <div class="ihtiyat-box">
+              <select data-ihtiyat="mkGiftsPrizes">
+                <option value="ihtiyat" data-i18n="ihtiyatOpt1"></option>
+                <option value="alam" data-i18n-marja="ihtiyatOpt2"></option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label for="mkRetirement" data-i18n="mkRetirementLabel"></label>
+              <button type="button" class="ref-btn" data-ref="exemptions">؟</button>
+            </div>
+            <input type="text" inputmode="decimal" id="mkRetirement" data-bind="mkRetirement" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="mkRetirement"></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <div class="field-label-row">
+              <label for="mkLifeInsProfit" data-i18n="mkLifeInsProfitLabel"></label>
+              <button type="button" class="ref-btn" data-ref="bank_stocks">؟</button>
+            </div>
+            <input type="text" inputmode="decimal" id="mkLifeInsProfit" data-bind="mkLifeInsProfit" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="mkLifeInsProfit"></div>
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label for="mkHajjExempt" data-i18n="mkHajjExemptLabel"></label>
+              <button type="button" class="ref-btn" data-ref="maunah_subsidy">؟</button>
+            </div>
+            <input type="text" inputmode="decimal" id="mkHajjExempt" data-bind="mkHajjExempt" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="mkHajjExempt"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unexpected Inherit (Shared for Sistani & Makarem) + Sistani-only Step 2 Precautions -->
+      <div id="unexpectedInheritRow" class="grid-2 advanced-only">
+        <div class="field">
+          <div class="field-label-row">
+            <label for="unexpectedInherit" data-i18n-marja="unexpectedInheritLabel"></label>
+            <button type="button" class="ref-btn" data-ref="exemptions">؟</button>
+          </div>
+          <input type="text" inputmode="decimal" id="unexpectedInherit" data-bind="unexpectedInherit" data-money="1" placeholder="0">
+          <div class="num-words" data-words-for="unexpectedInherit"></div>
+          <div class="ihtiyat-box">
+            <select data-ihtiyat="unexpectedInherit">
+              <option value="ihtiyat" data-i18n="ihtiyatOpt1"></option>
+              <option value="alam" data-i18n-marja="ihtiyatOpt2"></option>
+            </select>
+          </div>
+        </div>
+        <div class="field" id="poorSadaqahWrap">
+          <div class="field-label-row">
+            <label for="poorSadaqah" data-i18n="poorSadaqahLabel"></label>
+            <button type="button" class="ref-btn" data-ref="exemptions">؟</button>
+          </div>
+          <input type="text" inputmode="decimal" id="poorSadaqah" data-bind="poorSadaqah" data-money="1" placeholder="0">
+          <div class="num-words" data-words-for="poorSadaqah"></div>
+          <div class="ihtiyat-box">
+            <select data-ihtiyat="poorSadaqah">
+              <option value="ihtiyat" data-i18n="ihtiyatOpt1"></option>
+              <option value="alam" data-i18n-marja="ihtiyatOpt2"></option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="sistaniStep2Grid3" class="grid-3 advanced-only">
+        <div class="field">
+          <div class="field-label-row">
+            <label for="organSale" data-i18n="organSaleLabel"></label>
+            <button type="button" class="ref-btn" data-ref="exemptions">؟</button>
+          </div>
+          <input type="text" inputmode="decimal" id="organSale" data-bind="organSale" data-money="1" placeholder="0">
+          <div class="num-words" data-words-for="organSale"></div>
+          <div class="ihtiyat-box">
+            <select data-ihtiyat="organSale">
+              <option value="ihtiyat" data-i18n="ihtiyatOpt1"></option>
+              <option value="alam" data-i18n-marja="ihtiyatOpt2"></option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label-row">
+            <label for="maunahSold" data-i18n="maunahSoldLabel"></label>
+            <button type="button" class="ref-btn" data-ref="maunah_sale">؟</button>
+          </div>
+          <input type="text" inputmode="decimal" id="maunahSold" data-bind="maunahSold" data-money="1" placeholder="0">
+          <div class="num-words" data-words-for="maunahSold"></div>
+          <div class="ihtiyat-box">
+            <select data-ihtiyat="maunahSold">
+              <option value="ihtiyat" data-i18n="ihtiyatOpt1"></option>
+              <option value="alam" data-i18n-marja="ihtiyatOpt2"></option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label-row">
+            <label for="maunahUnused" data-i18n="maunahUnusedLabel"></label>
+            <button type="button" class="ref-btn" data-ref="maunah_sale">؟</button>
+          </div>
+          <input type="text" inputmode="decimal" id="maunahUnused" data-bind="maunahUnused" data-money="1" placeholder="0">
+          <div class="num-words" data-words-for="maunahUnused"></div>
+          <div class="ihtiyat-box">
+            <select data-ihtiyat="maunahUnused">
+              <option value="ihtiyat" data-i18n="ihtiyatOpt1"></option>
+              <option value="alam" data-i18n-marja="ihtiyatOpt2"></option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div id="step-3" class="card step-panel hidden">
+      <div class="card-header">
+        <h2 data-i18n="step3Title"></h2>
+        <button type="button" class="ref-btn" data-ref="inflation_gain">؟</button>
+      </div>
+
+      <div id="makaremInflationNotice" class="banner banner-info hidden" style="margin-top:0;margin-bottom:14px;" data-i18n="inflationMakaremNotice"></div>
+      <div id="inflationCardWrap" class="sub-card">
+        <div class="sub-card-head">
+          <h4 id="inflationCardTitle" data-i18n="inflationModeTitle"></h4>
+          <button type="button" class="ref-btn" data-ref="inflation_gain">؟</button>
+        </div>
+        <div id="inflationFatwaNotice" class="banner banner-success hidden" style="margin-top:0;margin-bottom:10px;" data-i18n="inflationFatwaNotice_khamenei"></div>
+        <div class="field">
+          <select id="inflationMode" data-bind="inflationMode">
+            <option value="off" data-i18n="inflationModeOff"></option>
+            <option value="on" data-i18n-marja="inflationModeOn"></option>
+          </select>
+        </div>
+        <div id="inflationDetailsWrap" class="grid-2 hidden">
+          <div class="field">
+            <label for="inflationRate" data-i18n="inflationRateLabel"></label>
+            <input type="text" inputmode="decimal" id="inflationRate" data-bind="inflationRate" placeholder="40">
+            <span class="hint" data-i18n-marja="inflationRateHint"></span>
+          </div>
+          <div class="field" id="inflationIhtiyatWrap">
+            <label data-i18n-marja="inflationIhtiyatLabel"></label>
+            <div class="ihtiyat-box">
+              <select data-ihtiyat="inflation">
+                <option value="ihtiyat" data-i18n="ihtiyatOpt1"></option>
+                <option value="alam" data-i18n-marja="ihtiyatOpt2"></option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-card">
+        <div class="sub-card-head">
+          <h4 data-i18n="assetsListTitle"></h4>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" class="ref-btn" data-ref="inflation_gain">؟</button>
+            <button type="button" id="btnAddAsset" class="btn btn-sm btn-primary" data-i18n="btnAddAsset"></button>
+          </div>
+        </div>
+        <div id="assetsContainer"></div>
+      </div>
+
+      <div class="sub-card">
+        <div class="sub-card-head">
+          <h4 data-i18n="bankStockProfitTitle"></h4>
+          <button type="button" class="ref-btn" data-ref="bank_stocks">؟</button>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="bankProfitDef" data-i18n-marja="bankProfitDefLabel"></label>
+            <input type="text" inputmode="decimal" id="bankProfitDef" data-bind="bankProfitDef" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="bankProfitDef"></div>
+          </div>
+          <div class="field" id="bankProfitTempWrap">
+            <label for="bankProfitTemp" data-i18n="bankProfitTempLabel"></label>
+            <input type="text" inputmode="decimal" id="bankProfitTemp" data-bind="bankProfitTemp" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="bankProfitTemp"></div>
+          </div>
+        </div>
+        <div class="grid-2 advanced-only" id="sistaniBankExtraRow">
+          <div class="field" id="bankNoWakalahWrap">
+            <label for="bankNoWakalah" data-i18n="bankNoWakalahLabel"></label>
+            <input type="text" inputmode="decimal" id="bankNoWakalah" data-bind="bankNoWakalah" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="bankNoWakalah"></div>
+          </div>
+          <div class="field" id="stockDelayedWrap">
+            <label for="stockDelayedVal" data-i18n="stockDelayedLabel"></label>
+            <input type="text" inputmode="decimal" id="stockDelayedVal" data-bind="stockDelayedVal" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="stockDelayedVal"></div>
+            <select id="stockDelayedMode" data-bind="stockDelayedMode" style="margin-top:6px;">
+              <option value="wait" data-i18n="stockDelayOptWait"></option>
+              <option value="now" data-i18n="stockDelayOptNow"></option>
+            </select>
+          </div>
+        </div>
+        <div class="field advanced-only" id="basicCapitalExemptWrap">
+          <div class="field-label-row">
+            <label for="basicCapitalExempt" data-i18n-marja="basicCapitalExemptLabel"></label>
+            <button type="button" class="ref-btn" data-ref="inflation_gain">؟</button>
+          </div>
+          <input type="text" inputmode="decimal" id="basicCapitalExempt" data-bind="basicCapitalExempt" data-money="1" placeholder="0">
+          <div class="num-words" data-words-for="basicCapitalExempt"></div>
+          <span class="hint" data-i18n-marja="basicCapitalHint"></span>
+        </div>
+      </div>
+
+      <div id="cryptoForexCard" class="sub-card advanced-only" style="border-color: var(--amber-border); background: var(--amber-bg);">
+        <div class="sub-card-head">
+          <h4 id="cryptoCardTitle" data-i18n="cryptoForexTitle"></h4>
+          <button type="button" class="ref-btn" data-ref="crypto_forex">؟</button>
+        </div>
+        <p id="cryptoCardNotice" style="font-size:0.83rem; margin-bottom:10px; white-space:pre-line;" data-i18n="cryptoForexNotice"></p>
+        <div id="cryptoInputsWrap">
+          <label class="inline-check-box">
+            <input type="checkbox" id="cryptoInUsd" data-bind-check="cryptoInUsd">
+            <span data-i18n="cryptoInUsdLabel"></span>
+          </label>
+          <div class="grid-2">
+            <div class="field">
+              <label for="cryptoVal" data-i18n="cryptoValueLabel"></label>
+              <input type="text" inputmode="decimal" id="cryptoVal" data-bind="cryptoVal" data-money="1" placeholder="0">
+              <div class="num-words" data-words-for="cryptoVal"></div>
+            </div>
+            <div class="field">
+              <label>&nbsp;</label>
+              <div class="ihtiyat-box">
+                <select id="cryptoDecisionSelect" data-ihtiyat="crypto">
+                  <option id="cryptoOpt1" value="tawaqquf" data-i18n="tawaqqufOpt1"></option>
+                  <option id="cryptoOpt2" value="alam_permit" data-i18n="tawaqqufOpt2"></option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div id="step-4" class="card step-panel hidden">
+      <div class="card-header">
+        <h2 data-i18n="step4Title"></h2>
+        <button type="button" class="ref-btn" data-ref="debts_kasr">؟</button>
+      </div>
+
+      <div class="sub-card">
+        <div class="sub-card-head">
+          <h4 data-i18n-marja="jabrTitle"></h4>
+          <button type="button" class="ref-btn" data-ref="jabr">؟</button>
+        </div>
+        <div id="jabrMarjaNotice" class="banner banner-info hidden" style="margin-top:0;margin-bottom:10px;"></div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="jabrLoss" data-i18n-marja="jabrLossLabel"></label>
+            <input type="text" inputmode="decimal" id="jabrLoss" data-bind="jabrLoss" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="jabrLoss"></div>
+          </div>
+          <div class="field" id="jabrSpentWrap">
+            <label for="jabrSpent" data-i18n-marja="jabrSpentLabel"></label>
+            <input type="text" inputmode="decimal" id="jabrSpent" data-bind="jabrSpent" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="jabrSpent"></div>
+          </div>
+          <div class="field advanced-only" id="jabrCrossWrap">
+            <label for="jabrCross" data-i18n="jabrCrossLabel"></label>
+            <input type="text" inputmode="decimal" id="jabrCross" data-bind="jabrCross" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="jabrCross"></div>
+            <div class="ihtiyat-box">
+              <select data-ihtiyat="jabrCross">
+                <option value="ihtiyat" data-i18n="ihtiyatJabrOpt1"></option>
+                <option value="alam" data-i18n-marja="ihtiyatJabrOpt2"></option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-card">
+        <div class="sub-card-head">
+          <h4 data-i18n-marja="debtsTitle"></h4>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" class="ref-btn" data-ref="debts_kasr">؟</button>
+            <button type="button" id="btnAddDebt" class="btn btn-sm btn-primary" data-i18n="btnAddDebt"></button>
+          </div>
+        </div>
+        <div id="debtMarjaNotice" class="banner banner-info hidden" style="margin-top:0;margin-bottom:10px;"></div>
+        <div id="debtsContainer"></div>
+        <div id="step4DebtSummary" class="debt-summary-box hidden">
+          <strong style="color:var(--primary);display:block;margin-bottom:6px;" data-i18n="debtSummaryTitle"></strong>
+          <div class="debt-sum-grid">
+            <div><span data-i18n="debtSummaryDeduct"></span> <strong class="num-val" id="s4DeductTotal">0</strong></div>
+            <div><span data-i18n="debtSummaryKhumsSave"></span> <strong class="num-val" style="color:var(--primary);" id="s4KhumsSave">0</strong></div>
+            <div id="s4NonMaunahWrap" class="hidden"><span data-i18n-marja="debtSummaryNonMaunah"></span> <strong class="num-val" style="color:var(--gold);" id="s4NonMaunahTotal">0</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-card">
+        <div class="sub-card-head">
+          <h4 data-i18n-marja="receivablesTitle"></h4>
+          <button type="button" class="ref-btn" data-ref="receivables_rahn">؟</button>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="recCollectible" data-i18n-marja="recCollectibleLabel"></label>
+            <input type="text" inputmode="decimal" id="recCollectible" data-bind="recCollectible" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="recCollectible"></div>
+          </div>
+          <div class="field">
+            <label id="rahnAmountLbl" for="rahnAmount" data-i18n="rahnLabel"></label>
+            <input type="text" inputmode="decimal" id="rahnAmount" data-bind="rahnAmount" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="rahnAmount"></div>
+          </div>
+        </div>
+        <div id="rahnEssentialWrap" class="field hidden">
+          <label for="rahnEssentialExempt" data-i18n="rahnEssentialLabel"></label>
+          <input type="text" inputmode="decimal" id="rahnEssentialExempt" data-bind="rahnEssentialExempt" data-money="1" placeholder="0">
+          <div class="num-words" data-words-for="rahnEssentialExempt"></div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="recDelayed" data-i18n-marja="recDelayedLabel"></label>
+            <input type="text" inputmode="decimal" id="recDelayed" data-bind="recDelayed" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="recDelayed"></div>
+          </div>
+          <div class="field" id="recDelayedModeWrap">
+            <label for="recDelayedMode" data-i18n="recDelayedModeLabel"></label>
+            <select id="recDelayedMode" data-bind="recDelayedMode">
+              <option value="wait" data-i18n="recOptWait"></option>
+              <option value="cash" data-i18n="recOptCash"></option>
+            </select>
+          </div>
+          <div class="field hidden" id="recCashWrap">
+            <label for="recDelayedCashVal" data-i18n="recDelayedCashValLabel"></label>
+            <input type="text" inputmode="decimal" id="recDelayedCashVal" data-bind="recDelayedCashVal" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="recDelayedCashVal"></div>
+          </div>
+        </div>
+        <div class="grid-2 advanced-only">
+          <div class="field" id="famPastWrap">
+            <label for="famPast" data-i18n-marja="famPastLabel"></label>
+            <input type="text" inputmode="decimal" id="famPast" data-bind="famPast" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="famPast"></div>
+          </div>
+          <div class="field">
+            <label id="famCurrLbl" for="famCurr" data-i18n-marja="famCurrLabel"></label>
+            <input type="text" inputmode="decimal" id="famCurr" data-bind="famCurr" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="famCurr"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div id="step-5" class="card step-panel hidden">
+      <div class="card-header">
+        <h2 data-i18n="step5Title"></h2>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="ref-btn" data-ref="suspicious">؟</button>
+          <button type="button" class="ref-btn" data-ref="seven_cats">؟</button>
+        </div>
+      </div>
+
+      <label class="toggle-row">
+        <input type="checkbox" id="enableSuspicious" data-bind-check="enableSuspicious">
+        <span data-i18n-marja="toggleSuspicious"></span>
+      </label>
+      <div id="suspiciousSection" class="sub-card hidden">
+        <div class="sub-card-head">
+          <p style="font-size:0.83rem;color:var(--amber-text);" data-i18n-marja="suspiciousNotice"></p>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="ref-btn" data-ref="suspicious">؟</button>
+            <button type="button" id="btnAddSusp" class="btn btn-sm btn-primary" data-i18n="btnAddSusp"></button>
+          </div>
+        </div>
+        <div id="suspContainer"></div>
+      </div>
+
+      <label class="toggle-row">
+        <input type="checkbox" id="enableSeven" data-bind-check="enableSeven">
+        <span data-i18n="toggleSeven"></span>
+      </label>
+      <div id="sevenSection" class="sub-card hidden">
+        <div class="sub-card-head">
+          <h4 data-i18n="toggleSeven"></h4>
+          <button type="button" class="ref-btn" data-ref="seven_cats">؟</button>
+        </div>
+        <div class="field">
+          <label for="halalHaram" data-i18n-marja="halalHaramLabel"></label>
+          <input type="text" inputmode="decimal" id="halalHaram" data-bind="halalHaram" data-money="1" placeholder="0">
+          <div class="num-words" data-words-for="halalHaram"></div>
+          <label id="halalHaramAlsoIncomeWrap" style="display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:600;cursor:pointer;">
+            <input type="checkbox" id="halalHaramAlsoIncome" data-bind-check="halalHaramAlsoIncome">
+            <span data-i18n="halalHaramAlsoIncome"></span>
+          </label>
+          <div class="ihtiyat-box hidden" id="hhIhtiyatWrap">
+            <select data-ihtiyat="halalHaramDouble">
+              <option value="ihtiyat" data-i18n="ihtiyatOpt1"></option>
+              <option value="alam" data-i18n-marja="ihtiyatOpt2"></option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="goldMithqalPrice" data-i18n="goldMithqalPriceLabel"></label>
+            <input type="text" inputmode="decimal" id="goldMithqalPrice" data-bind="goldMithqalPrice" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="goldMithqalPrice"></div>
+          </div>
+          <div class="field">
+            <label for="silverMithqalPrice" data-i18n="silverMithqalPriceLabel"></label>
+            <input type="text" inputmode="decimal" id="silverMithqalPrice" data-bind="silverMithqalPrice" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="silverMithqalPrice"></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label id="mineValLbl" for="mineVal" data-i18n-marja="mineValLabel"></label>
+            <input type="text" inputmode="decimal" id="mineVal" data-bind="mineVal" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="mineVal"></div>
+          </div>
+          <div class="field" id="mineGypsumWrap">
+            <label for="mineGypsum" data-i18n="mineGypsumLabel"></label>
+            <input type="text" inputmode="decimal" id="mineGypsum" data-bind="mineGypsum" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="mineGypsum"></div>
+            <div class="ihtiyat-box">
+              <select data-ihtiyat="mineGypsum">
+                <option value="ihtiyat" data-i18n="ihtiyatOpt1"></option>
+                <option value="alam" data-i18n-marja="ihtiyatOpt2"></option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="treasureVal" data-i18n-marja="treasureValLabel"></label>
+            <input type="text" inputmode="decimal" id="treasureVal" data-bind="treasureVal" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="treasureVal"></div>
+          </div>
+          <div class="field">
+            <label for="divingVal" data-i18n-marja="divingValLabel"></label>
+            <input type="text" inputmode="decimal" id="divingVal" data-bind="divingVal" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="divingVal"></div>
+          </div>
+          <div class="field" id="divingToolWrap">
+            <label for="divingTool" data-i18n-marja="divingToolLabel"></label>
+            <input type="text" inputmode="decimal" id="divingTool" data-bind="divingTool" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="divingTool"></div>
+            <div class="ihtiyat-box">
+              <select data-ihtiyat="divingTool">
+                <option value="ihtiyat" data-i18n="ihtiyatOpt1"></option>
+                <option value="alam" data-i18n-marja="ihtiyatOpt2"></option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 6 -->
+    <div id="step-6" class="card step-panel hidden">
+      <div class="card-header">
+        <h2 class="screen-only" data-i18n="step6Title"></h2>
+        <h2 class="print-only" data-i18n="reportPrintTitle"></h2>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="ref-btn" data-ref="dastgardan_quarter">؟</button>
+          <button type="button" class="ref-btn" data-ref="distribution">؟</button>
+        </div>
+      </div>
+
+      <div class="print-meta-bar print-only">
+        <span><span data-i18n="printMarjaLabel"></span> <strong id="printMarjaName"></strong></span>
+        <span><span data-i18n="printDateLabel"></span> <strong id="printTodayDate"></strong></span>
+        <span><span data-i18n="printYearLabel"></span> <strong id="printKhumsYear"></strong></span>
+        <span id="printFullNameWrap" class="hidden"><span data-i18n="printFullNameLabel"></span> <strong id="printFullName"></strong></span>
+        <span><span data-i18n="printProfileLabel"></span> <strong id="printProfileName"></strong></span>
+      </div>
+
+      <div id="reportExemptBanner" class="banner banner-success hidden" style="margin-bottom:14px;" data-i18n="minorExemptAlert"></div>
+
+      <div class="summary-grid">
+        <div class="sum-box">
+          <div class="title" data-i18n="summaryNet"></div>
+          <div class="amount" id="repNet">0</div>
+        </div>
+        <div class="sum-box main">
+          <div class="title" data-i18n="summaryKhums20"></div>
+          <div class="amount" id="repKhums20">0</div>
+          <div class="desc" data-i18n-marja="summaryKhums20Note"></div>
+        </div>
+        <div id="repQuarter25Box" class="sum-box gold">
+          <div class="title" data-i18n="summaryQuarter25"></div>
+          <div class="amount" id="repQuarter25">0</div>
+          <div class="desc" data-i18n-marja="summaryQuarter25Note"></div>
+        </div>
+      </div>
+
+      <div id="reportChartsGrid" class="charts-grid hidden">
+        <div id="reportAssetsChartCard" class="sub-card hidden">
+          <div class="sub-card-head"><h4 data-i18n="chartAssetsTitle"></h4></div>
+          <div class="chart-wrap" id="reportAssetsDonutChart"></div>
+        </div>
+        <div id="reportChartCard" class="sub-card hidden">
+          <div class="sub-card-head"><h4 data-i18n="chartTitle"></h4></div>
+          <div class="chart-wrap" id="reportDonutChart"></div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <h4 data-i18n="summaryImam"></h4>
+            <button type="button" class="ref-btn" data-ref="distribution">؟</button>
+          </div>
+          <div style="font-size:1.25rem;font-weight:800;color:var(--primary);margin-bottom:6px;" class="num-val" id="repImam">0</div>
+          <span id="repImamRuleBadge" class="dist-rule-badge" data-i18n-marja="summaryImamRuleBadge"></span>
+          <p id="repImamDesc" style="font-size:0.82rem;color:var(--text-muted);line-height:1.75;" data-i18n-marja="summaryImamDesc"></p>
+        </div>
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <h4 data-i18n="summarySadat"></h4>
+            <button type="button" class="ref-btn" data-ref="distribution">؟</button>
+          </div>
+          <div style="font-size:1.25rem;font-weight:800;color:var(--primary);margin-bottom:6px;" class="num-val" id="repSadat">0</div>
+          <span id="repSadatRuleBadge" class="dist-rule-badge" data-i18n-marja="summarySadatRuleBadge"></span>
+          <p id="repSadatDesc" style="font-size:0.82rem;color:var(--text-muted);line-height:1.75;" data-i18n-marja="summarySadatDesc"></p>
+        </div>
+      </div>
+
+      <div id="repCryptoUsdCard" class="sub-card hidden" style="border:1.5px solid var(--gold);background:var(--gold-soft);margin-bottom:16px;">
+        <div class="sub-card-head">
+          <h4 style="color:var(--amber-text);" data-i18n="cryptoUsdCardTitle"></h4>
+          <button type="button" class="ref-btn" data-ref="crypto_forex">؟</button>
+        </div>
+        <div class="summary-grid" style="margin-bottom:10px;">
+          <div class="sum-box" style="background:var(--surface);">
+            <div class="title" data-i18n="cryptoUsdTaxable"></div>
+            <div class="amount" id="repCryptoUsdTaxable">0 USD</div>
+          </div>
+          <div class="sum-box main" style="background:var(--surface);">
+            <div class="title" data-i18n="cryptoUsdKhums20"></div>
+            <div class="amount" id="repCryptoUsdKhums20">0 USD</div>
+          </div>
+          <div class="sum-box gold" style="background:var(--surface);">
+            <div class="title" data-i18n="cryptoUsdQuarter25"></div>
+            <div class="amount" id="repCryptoUsdQuarter25">0 USD</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div style="background:var(--surface);padding:10px 14px;border-radius:10px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:0.84rem;font-weight:700;" data-i18n="cryptoUsdImam"></span>
+            <strong class="num-val" style="color:var(--primary);font-size:1.05rem;" id="repCryptoUsdImam">0 USD</strong>
+          </div>
+          <div style="background:var(--surface);padding:10px 14px;border-radius:10px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:0.84rem;font-weight:700;" data-i18n="cryptoUsdSadat"></span>
+            <strong class="num-val" style="color:var(--primary);font-size:1.05rem;" id="repCryptoUsdSadat">0 USD</strong>
+          </div>
+        </div>
+      </div>
+
+      <div id="extraObligationsWrap"></div>
+
+      <div class="sub-card">
+        <div class="sub-card-head"><h4 data-i18n="tableTitle"></h4></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thItem"></th>
+                <th data-i18n="thBase"></th>
+                <th data-i18n="thKhums"></th>
+                <th data-i18n="thStatus"></th>
+                <th class="no-print" data-i18n="thRef"></th>
+              </tr>
+            </thead>
+            <tbody id="reportTableBody"></tbody>
+            <tfoot id="reportTableFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <div id="groupedSummaryCard" class="sub-card hidden">
+        <div class="sub-card-head"><h4 data-i18n="groupedTableTitle"></h4></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thCategory"></th>
+                <th data-i18n="thItemsCount"></th>
+                <th data-i18n="thCatTotal"></th>
+                <th data-i18n="thCatKhums"></th>
+              </tr>
+            </thead>
+            <tbody id="groupedTableBody"></tbody>
+            <tfoot id="groupedTableFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <div class="sub-card no-print">
+        <div class="sub-card-head">
+          <h4 data-i18n="dastgardanBoxTitle"></h4>
+          <button type="button" class="ref-btn" data-ref="dastgardan_quarter">؟</button>
+        </div>
+        <div class="step6-profile-row">
+          <label for="saveTargetProfileSelect" data-i18n="saveTargetProfileLabel"></label>
+          <select id="saveTargetProfileSelect" aria-label="Target Profile"></select>
+          <div class="step6-profile-actions">
+            <button type="button" id="btnStep6NewProfile" class="btn btn-sm btn-primary" data-i18n="btnNewProfileShort"></button>
+            <button type="button" id="btnStep6RenameProfile" class="btn btn-sm" data-i18n="btnRenameProfileShort"></button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="savePayMethod" data-i18n="savePayMethodLabel"></label>
+            <select id="savePayMethod" data-bind="payMethod">
+              <option value="cash20" data-i18n="payCash20"></option>
+              <option value="dast20" data-i18n-marja="payDast20"></option>
+              <option id="optSaveQuarter25" value="quarter25" data-i18n-marja="payQuarter25"></option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="saveNotes" data-i18n="saveNotesLabel"></label>
+            <input type="text" id="saveNotes" data-bind="notes" data-i18n-ph="saveNotesPh">
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;">
+          <button type="button" id="btnSaveToLedger" class="btn btn-primary" data-i18n="btnSaveToLedger"></button>
+          <button type="button" id="btnPrintReport" class="btn btn-gold" data-i18n="btnPrintReport"></button>
+          <button type="button" id="btnExportReportCsv" class="btn" data-i18n="btnExportReportCsv"></button>
+          <button type="button" id="btnExportJsonRep" class="btn" data-i18n="btnExportJson"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-nav no-print">
+      <button type="button" id="btnPrevStep" class="btn" data-i18n="btnPrev"></button>
+      <button type="button" id="btnResetForm" class="btn btn-danger btn-sm" data-i18n="btnResetStep"></button>
+      <button type="button" id="btnNextStep" class="btn btn-primary" data-i18n="btnNext"></button>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: GOLD & FX MODULE ==================== -->
+  <section id="tab-gold" class="tab-panel hidden">
+    <div class="card">
+      <div class="card-header">
+        <h2 data-i18n="goldModuleTitle"></h2>
+        <button type="button" class="ref-btn" data-ref="gold_fx">؟</button>
+      </div>
+      <div class="banner banner-info" style="margin-top:0;margin-bottom:12px;" data-i18n="goldInflationBanner"></div>
+
+      <details class="issue-acc" open style="margin-bottom:14px;">
+        <summary data-i18n="goldHowItWorksTitle"></summary>
+        <div class="issue-txt" style="font-size:0.84rem;" data-i18n="goldHowItWorksText"></div>
+      </details>
+
+      <div class="grid-2">
+        <div class="field">
+          <div class="field-label-row">
+            <label for="goldJobType" data-i18n="goldJobTypeLabel"></label>
+            <button type="button" class="ref-btn" data-field-help="gold_job" title="Help">؟</button>
+          </div>
+          <select id="goldJobType" data-gold-bind="jobType">
+            <option value="jeweler" data-i18n="goldJobJeweler"></option>
+            <option value="other" data-i18n="goldJobOther"></option>
+          </select>
+        </div>
+        <div class="field">
+          <div class="field-label-row">
+            <label for="goldUnit" data-i18n="goldUnitLabel"></label>
+            <button type="button" class="ref-btn" data-field-help="gold_unit" title="Help">؟</button>
+          </div>
+          <select id="goldUnit" data-gold-bind="unit">
+            <option value="gold18" data-i18n="unitGold18"></option>
+            <option value="mithqal" data-i18n="unitGoldMithqal"></option>
+            <option value="ounce" data-i18n="unitOunce"></option>
+            <option value="usd" data-i18n="unitUSD"></option>
+            <option value="eur" data-i18n="unitEUR"></option>
+          </select>
+        </div>
+      </div>
+
+      <div id="goldMusalahahBox" class="sub-card hidden" style="background:var(--gold-soft);border-color:var(--gold);">
+        <div class="sub-card-head">
+          <h4 data-i18n="goldMusalahahTitle"></h4>
+          <button type="button" class="ref-btn" data-ref="gold_fx">؟</button>
+        </div>
+        <p style="font-size:0.84rem;white-space:pre-line;line-height:1.8;" data-i18n="goldMusalahahSteps"></p>
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <div class="field-label-row">
+            <label for="goldRateNow" data-i18n="goldRateNowLabel"></label>
+            <button type="button" class="ref-btn" data-field-help="gold_rate" title="Help">؟</button>
+          </div>
+          <input type="text" inputmode="decimal" id="goldRateNow" data-gold-bind="rateNow" data-money="1" placeholder="0">
+          <div class="num-words" data-words-for="goldRateNow"></div>
+        </div>
+        <div class="field">
+          <div class="field-label-row">
+            <label for="goldPrevUnits" data-i18n="goldPrevUnitsLabel"></label>
+            <button type="button" class="ref-btn" data-field-help="gold_prev" title="Help">؟</button>
+          </div>
+          <input type="text" inputmode="decimal" id="goldPrevUnits" data-gold-bind="prevUnits" placeholder="0">
+        </div>
+        <div class="field">
+          <div class="field-label-row">
+            <label for="goldCurrCapital" data-i18n="goldCurrCapitalLabel"></label>
+            <button type="button" class="ref-btn" data-field-help="gold_curr" title="Help">؟</button>
+          </div>
+          <input type="text" inputmode="decimal" id="goldCurrCapital" data-gold-bind="currCapital" data-money="1" placeholder="0">
+          <div class="num-words" data-words-for="goldCurrCapital"></div>
+        </div>
+      </div>
+
+      <details class="issue-acc" style="margin-bottom:14px;">
+        <summary data-i18n="goldHelperBtn"></summary>
+        <div class="issue-txt">
+          <div class="grid-2">
+            <div class="field">
+              <label for="goldPrevMoney" data-i18n="goldPrevMoneyLabel"></label>
+              <input type="text" inputmode="decimal" id="goldPrevMoney" data-money="1" placeholder="0">
+            </div>
+            <div class="field">
+              <label for="goldPrevRate" data-i18n="goldPrevRateLabel"></label>
+              <input type="text" inputmode="decimal" id="goldPrevRate" data-money="1" placeholder="0">
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="summary-grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));">
+        <div class="sum-box">
+          <div class="title" data-i18n="goldCurrUnitsRes"></div>
+          <div class="amount" id="goldResCurrUnits">0</div>
+        </div>
+        <div class="sum-box">
+          <div class="title" data-i18n="goldGrowthUnitsRes"></div>
+          <div class="amount" id="goldResGrowth">0</div>
+        </div>
+        <div class="sum-box main">
+          <div class="title" data-i18n="goldKhumsUnitsRes"></div>
+          <div class="amount" id="goldResKhumsUnits">0</div>
+        </div>
+        <div class="sum-box gold">
+          <div class="title" data-i18n="goldKhumsMoneyRes"></div>
+          <div class="amount" id="goldResKhumsMoney">0</div>
+        </div>
+      </div>
+      <div id="goldLossBanner" class="banner banner-info hidden" style="margin-bottom:12px;" data-i18n="goldLossNote"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <button type="button" id="btnTransferGold" class="btn btn-primary" data-i18n="btnTransferGold"></button>
+        <button type="button" id="btnSaveGoldToLedger" class="btn btn-gold" data-i18n="btnSaveGoldToLedger"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: SEARCHABLE KHUMS ISSUES BANK ==================== -->
+  <section id="tab-bank" class="tab-panel hidden">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 data-i18n="bankTitle"></h2>
+          <p id="bankSubtitleEl" style="font-size:0.84rem;color:var(--text-muted);margin-top:3px;" data-i18n="bankSubtitle"></p>
+        </div>
+      </div>
+      <div id="bankTransBanner" class="banner banner-info hidden" style="margin-top:0;margin-bottom:14px;" data-i18n="translationNotice"></div>
+
+      <div class="bank-controls">
+        <div class="field bank-search-wrap" style="margin-bottom:0;">
+          <span class="bank-search-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input type="search" id="bankSearchInput" autocomplete="off" data-i18n-ph="bankSearchPh">
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <select id="bankCatFilter" autocomplete="off">
+            <option value="all" data-i18n="bankCatAll"></option>
+            <option value="cat_ihtiyat" data-i18n-marja="cat_ihtiyat"></option>
+            <option value="cat_owner" data-i18n="cat_owner"></option>
+            <option value="cat_year" data-i18n="cat_year"></option>
+            <option value="cat_income" data-i18n="cat_income"></option>
+            <option value="cat_maunah" data-i18n="cat_maunah"></option>
+            <option value="cat_capital" data-i18n="cat_capital"></option>
+            <option value="cat_gold" data-i18n-marja="cat_gold"></option>
+            <option value="cat_bank" data-i18n="cat_bank"></option>
+            <option value="cat_jabr" data-i18n="cat_jabr"></option>
+            <option value="cat_debt" data-i18n="cat_debt"></option>
+            <option value="cat_susp" data-i18n="cat_susp"></option>
+            <option value="cat_seven" data-i18n="cat_seven"></option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <select id="bankTypeFilter" autocomplete="off">
+            <option value="all" data-i18n="bankTypeAll"></option>
+            <option value="fatwa" data-i18n="badgeFatwa"></option>
+            <option value="ihtiyat" data-i18n="badgeIhtiyat"></option>
+            <option id="optBankTypeTawaqquf" value="tawaqquf" data-i18n="badgeTawaqquf"></option>
+          </select>
+        </div>
+      </div>
+
+      <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:12px;">
+        <span data-i18n="bankCountLabel"></span> <strong id="bankCount">0</strong>
+      </p>
+      <div id="bankList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: LEDGER ==================== -->
+  <section id="tab-ledger" class="tab-panel hidden">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 data-i18n="ledgerTitle"></h2>
+          <p style="font-size:0.83rem;color:var(--text-muted);margin-top:3px;" data-i18n="ledgerSubtitle"></p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;" class="no-print">
+          <button type="button" id="btnNewProfile" class="btn btn-sm btn-primary" data-i18n="btnNewProfile"></button>
+          <button type="button" id="btnAddManualYear" class="btn btn-sm" data-i18n="btnAddManualYear"></button>
+          <button type="button" id="btnBackupJson" class="btn btn-sm" data-i18n="btnBackupJson"></button>
+          <button type="button" id="btnRestoreJson" class="btn btn-sm" data-i18n="btnRestoreJson"></button>
+          <input type="file" id="restoreFileInput" accept=".json" class="hidden">
+          <button type="button" id="btnExportCsv" class="btn btn-sm" data-i18n="btnExportCsv"></button>
+          <button type="button" id="btnPrintLedger" class="btn btn-sm btn-gold" data-i18n="btnPrintLedger"></button>
+        </div>
+      </div>
+
+      <div id="manualYearForm" class="sub-card hidden no-print">
+        <h4 id="manualYearFormTitle" style="margin-bottom:10px;" data-i18n="manualYearTitle"></h4>
+        <div class="field">
+          <label for="manTargetProfile" data-i18n="manTargetProfileLabel"></label>
+          <select id="manTargetProfile"></select>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="manYearName" data-i18n="yearNameLabel"></label>
+            <input type="text" id="manYearName" placeholder="1404">
+          </div>
+          <div class="field">
+            <label for="manYearDate" data-i18n="khumsDateLabel"></label>
+            <input type="text" id="manYearDate" placeholder="1404/01/01">
+          </div>
+          <div class="field">
+            <label for="manPayMethod" data-i18n="savePayMethodLabel"></label>
+            <select id="manPayMethod">
+              <option value="cash20" data-i18n="payCash20"></option>
+              <option value="dast20" data-i18n-marja="payDast20"></option>
+              <option id="optManQuarter25" value="quarter25" data-i18n-marja="payQuarter25"></option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="manBase" data-i18n="ledgerBase"></label>
+            <input type="text" inputmode="decimal" id="manBase" data-money="1" placeholder="0">
+          </div>
+          <div class="field">
+            <label for="manPaid" data-i18n="manualYearPaidLabel"></label>
+            <input type="text" inputmode="decimal" id="manPaid" data-money="1" placeholder="0">
+          </div>
+          <div class="field">
+            <label for="manContDebt" data-i18n="manualYearContDebtLabel"></label>
+            <input type="text" inputmode="decimal" id="manContDebt" data-money="1" placeholder="0">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="manCryptoUsd" data-i18n="manCryptoUsdLabel"></label>
+            <input type="text" inputmode="decimal" id="manCryptoUsd" data-money="1" placeholder="0">
+          </div>
+          <div class="field">
+            <label for="manNotes" data-i18n="saveNotesLabel"></label>
+            <input type="text" id="manNotes">
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="btnSaveManualYear" class="btn btn-sm btn-primary" data-i18n="manualYearSave"></button>
+          <button type="button" id="btnCancelManualYear" class="btn btn-sm" data-i18n="manualYearCancel"></button>
+        </div>
+      </div>
+
+      <div id="ledgerList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: FEEDBACK & OPTIONAL SUPPORT ==================== -->
+  <section id="tab-feedback" class="tab-panel hidden">
+    <div id="supportCard" class="card support-card no-print">
+      <div class="card-header">
+        <div>
+          <h2 data-i18n="supportCardTitle"></h2>
+          <p style="font-size:0.84rem;color:var(--text-muted);margin-top:4px;line-height:1.75;" data-i18n="supportCardSubtitle"></p>
+        </div>
+      </div>
+
+      <div class="support-sharia-notice" data-i18n="supportShariaNotice"></div>
+
+      <p class="support-suggest-label" data-i18n="supportSuggestLabel"></p>
+      <div class="support-suggest-pills" id="supportSuggestPills">
+        <button type="button" class="support-suggest-pill" data-suggest-amt="50000" data-i18n="supSug50"></button>
+        <button type="button" class="support-suggest-pill" data-suggest-amt="100000" data-i18n="supSug100"></button>
+        <button type="button" class="support-suggest-pill" data-suggest-amt="200000" data-i18n="supSug200"></button>
+        <button type="button" class="support-suggest-pill" data-suggest-amt="500000" data-i18n="supSug500"></button>
+      </div>
+
+      <div class="support-custom-row">
+        <div class="field">
+          <label for="supportCustomAmount" data-i18n="supportCustomLabel"></label>
+          <input type="text" inputmode="numeric" id="supportCustomAmount" data-money="1" data-i18n-ph="supportCustomPh" autocomplete="off">
+          <div class="num-words" id="supportAmountWords"></div>
+        </div>
+        <button type="button" id="btnPaySupportWeb" class="btn btn-gold support-pay-btn" data-i18n="supportPayBtn"></button>
+      </div>
+
+      <div id="supportStatusBox" class="banner hidden" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 data-i18n="feedbackTitle"></h2>
+          <p style="font-size:0.84rem;color:var(--text-muted);margin-top:3px;" data-i18n="feedbackSubtitle"></p>
+        </div>
+      </div>
+      <form id="feedbackForm">
+        <div class="grid-2">
+          <div class="field">
+            <label for="fbCat" data-i18n="fbCatLabel"></label>
+            <select id="fbCat">
+              <option value="bug" data-i18n="fbCatBug"></option>
+              <option value="fiqh" data-i18n="fbCatFiqh"></option>
+              <option value="feature" data-i18n="fbCatFeature"></option>
+              <option value="ui" data-i18n="fbCatUI"></option>
+              <option value="other" data-i18n="fbCatOther"></option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fbSec" data-i18n="fbSectionLabel"></label>
+            <select id="fbSec">
+              <option value="general" data-i18n="fbSecGeneral"></option>
+              <option value="step1" data-i18n="fbSecStep1"></option>
+              <option value="step2" data-i18n="fbSecStep2"></option>
+              <option value="step3" data-i18n="fbSecStep3"></option>
+              <option value="step4" data-i18n="fbSecStep4"></option>
+              <option value="step5" data-i18n="fbSecStep5"></option>
+              <option value="step6" data-i18n="fbSecStep6"></option>
+              <option value="gold" data-i18n="fbSecGold"></option>
+              <option value="bank" data-i18n="tabBank"></option>
+              <option value="ledger" data-i18n="fbSecLedger"></option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="fbName" data-i18n="fbNameLabel"></label>
+            <input type="text" id="fbName">
+          </div>
+          <div class="field">
+            <label for="fbContact" data-i18n="fbContactLabel"></label>
+            <input type="text" id="fbContact">
+          </div>
+        </div>
+        <div class="field">
+          <label for="fbMsg" data-i18n="fbMsgLabel"></label>
+          <textarea id="fbMsg" rows="4" data-i18n-ph="fbMsgPh" required></textarea>
+        </div>
+        <button type="submit" id="fbSubmitBtn" class="btn btn-primary" data-i18n="fbSubmitBtn"></button>
+      </form>
+      <div id="fbStatusBox" class="banner hidden" style="margin-top:12px;"></div>
+
+      <div id="fbHistoryWrap" class="sub-card hidden" style="margin-top:18px;">
+        <h4 style="margin-bottom:10px;" data-i18n="fbHistoryTitle"></h4>
+        <div id="fbHistoryList"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    <p id="footerDisclaimerEl" data-i18n="disclaimerTop"></p>
+    <p id="footerTransNote" class="hidden" style="margin-top:8px;color:var(--info-text);" data-i18n="translationNotice"></p>
+    <div class="dedication-box">
+      <p class="dedication-single" data-i18n="dedicationSingle">ثواب طراحی و ارائه این سامانه تقدیم به روح مطهر اموات و درگذشتگان سازنده آن می‌گردد؛ لطفاً جهت شادی روحشان فاتحه و صلواتی هدیه فرمایید.</p>
+    </div>
+  </footer>
+</div>
+
+<div id="refModal" class="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="refModalTitle"></h3>
+      <button type="button" id="refModalCloseX" class="icon-btn" style="width:32px;height:32px;">✕</button>
+    </div>
+    <div class="modal-body" id="refModalBody"></div>
+    <div class="modal-foot">
+      <button type="button" id="refModalCloseBtn" class="btn btn-primary btn-sm" data-i18n="modalClose"></button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="locales/fa.js"></script>
+<script src="locales/ar.js"></script>
+<script src="locales/ur.js"></script>
+<script src="locales/en.js"></script>
+<script src="locales/es.js"></script>
+<script src="locales/hi.js"></script>
+<script src="rules/marja-config.js"></script>
+<script src="khums-bank.js"></script>
+<script src="banks/bank-khamenei.js"></script>
+<script src="banks/bank-makarem.js"></script>
+<script>window.PAGE_DEFAULT_LANG = "ar";</script>
+<script src="app.js"></script>
+</body>
+</html>
