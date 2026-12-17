@@ -1,0 +1,25 @@
+{
+  "name": "حاسبة الخمس",
+  "short_name": "حاسبة الخمس",
+  "description": "حاسبة الخمس الذكية ودفتر السنوات الخمسية",
+  "start_url": "./ar.html",
+  "display": "standalone",
+  "background_color": "#f7f6f1",
+  "theme_color": "#0c5947",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icons/icon-192-ar.png?v=5.8",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-ar.png?v=5.8",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

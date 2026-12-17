@@ -1,0 +1,25 @@
+{
+  "name": "محاسبه‌گر خمس",
+  "short_name": "محاسبه‌گر خمس",
+  "description": "محاسبه‌گر هوشمند خمس و دفترچه حسابرسی سالانه",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f6f1",
+  "theme_color": "#0c5947",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icons/icon-192-fa.png?v=5.8",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-fa.png?v=5.8",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

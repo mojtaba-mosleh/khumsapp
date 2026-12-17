@@ -1,0 +1,25 @@
+{
+  "name": "Khums Calculator",
+  "short_name": "Khums Calculator",
+  "description": "Smart Khums calculator and annual Khums ledger",
+  "start_url": "./en.html",
+  "display": "standalone",
+  "background_color": "#f7f6f1",
+  "theme_color": "#0c5947",
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "icons/icon-192-en.png?v=5.8",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-en.png?v=5.8",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

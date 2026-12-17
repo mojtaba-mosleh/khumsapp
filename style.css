@@ -1480,3 +1480,145 @@ tfoot tr.tfoot-net td {
   .profile-group.collapsed .profile-group-body { display: block !important; }
   .profile-group-chevron { display: none !important; }
 }
+
+/* ==================== v5.7 Intermediary Payment & 4 Messenger Channels (FA Only) ==================== */
+.btn-intermediary {
+  background: linear-gradient(135deg, #2563eb 0%, #4338ca 100%);
+  color: #ffffff;
+  border: 1.5px solid #1d4ed8;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+}
+.btn-intermediary:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #3730a3 100%);
+  color: #ffffff;
+  border-color: #1e3a8a;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.36);
+}
+[data-theme="dark"] .btn-intermediary {
+  background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+[data-theme="dark"] .btn-intermediary:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+  color: #ffffff;
+}
+
+.intermediary-cta-wrap {
+  margin: 0 0 18px 0;
+  padding: 14px 16px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(67, 56, 202, 0.11) 100%);
+  border: 1.5px solid #3b82f6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+[data-theme="dark"] .intermediary-cta-wrap {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.14) 0%, rgba(99, 102, 241, 0.18) 100%);
+  border-color: #60a5fa;
+}
+.intermediary-cta-btn {
+  width: 100%;
+  max-width: 580px;
+  justify-content: center;
+  padding: 13px 20px;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.messenger-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.messenger-grid.four-col {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 720px) {
+  .messenger-grid.four-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 420px) {
+  .messenger-grid,
+  .messenger-grid.four-col {
+    grid-template-columns: 1fr;
+  }
+}
+.messenger-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.9rem;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.messenger-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
+  border-color: var(--primary);
+}
+.messenger-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+.messenger-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+.messenger-icon.logo-img {
+  background: transparent;
+  border-radius: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+.messenger-icon.logo-img img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  display: block;
+}
+.messenger-icon.eitaa { background: linear-gradient(135deg, #f28c28, #e06a10); }
+.messenger-icon.bale { background: linear-gradient(135deg, #27c598, #149975); }
+.messenger-icon.rubika { background: linear-gradient(135deg, #8338b8, #5b1d8a); }
+.messenger-icon.telegram { background: linear-gradient(135deg, #2ca5e0, #1c88c4); }
+.messenger-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.35;
+}
+.messenger-handle {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  direction: ltr;
+}
+.channels-card {
+  border-top: 4px solid var(--primary);
+}
+.ledger-privacy-hint {
+  margin-top: 0;
+  margin-bottom: 14px;
+  font-size: 0.82rem;
+  line-height: 1.75;
+}

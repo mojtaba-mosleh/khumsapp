@@ -1,23 +1,23 @@
-// Multi-Marja Strict Rule-Driven Configuration (v5.5 6-Language Web: FA, AR, UR, EN, ES, HI)
+// Multi-Marja Strict Rule-Driven Configuration (v5.7 6-Language Web: FA, AR, UR, EN, ES, HI)
 window.MARJA_ORDER = ['khamenei', 'sistani', 'makarem'];
 window.MARJA_CONFIG = {
   "khamenei": {
     "id": "khamenei",
     "name": {
-      "fa": "حضرت آیت‌الله شهید خامنه‌ای",
-      "ar": "سماحة آية الله الشهيد الخامنئي",
-      "en": "Ayatollah Shahid Khamenei",
-      "ur": "حضرت آیت اللہ شہید خامنہ ای",
-      "es": "Ayatolá Mártir Jamenei",
-      "hi": "आयतुल्लाह शहीद ख़ामेनेई"
+      "fa": "حضرت آیت‌الله العظمی شهید خامنه‌ای",
+      "ar": "سماحة آية الله العظمى الشهيد الخامنئي",
+      "ur": "حضرت آیت اللہ العظمیٰ شہید خامنہ ای",
+      "en": "Grand Ayatollah Martyr Khamenei",
+      "es": "Gran Ayatolá Mártir Jamenei",
+      "hi": "ग्रैंड आयतुल्लाह शहीद ख़ामेनेई"
     },
     "shortName": {
-      "fa": "آیت‌الله شهید خامنه‌ای",
-      "ar": "آية الله الشهيد الخامنئي",
-      "en": "Ayatollah Khamenei",
-      "ur": "آیت اللہ شہید خامنہ ای",
-      "es": "Ayatolá Jamenei",
-      "hi": "आयतुल्लाह ख़ामेनेई"
+      "fa": "آیت‌الله العظمی شهید خامنه‌ای",
+      "ar": "آية الله العظمى الشهيد الخامنئي",
+      "ur": "آیت اللہ العظمیٰ شہید خامنہ ای",
+      "en": "Grand Ayatollah Khamenei",
+      "es": "Gran Ayatolá Jamenei",
+      "hi": "ग्रैंड आयतुल्लाह ख़ामेनेई"
     },
     "sourceBook": {
       "fa": "کتاب احکام خمس، رساله آموزشی و استفتائات",
@@ -150,7 +150,7 @@ window.MARJA_CONFIG = {
     "persianOnlyPhase1": false,
     "features": {
       "goldTab": false,
-      "miladiCalendar": false,
+      "miladiCalendar": true,
       "minorExemptTaqleed": false,
       "inflationMode": "none",
       "cryptoMode": "prohibited",

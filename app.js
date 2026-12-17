@@ -8,6 +8,14 @@ const FEEDBACK_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwrPjBqpTgg
 const WEB_SUPPORT_ZARINLINK_URL = '';
 // اتصال به زرین‌پال (حالت ۲ - درگاه مستقیم API با مبلغ دقیق): در صورت ثبت ZARINPAL_MERCHANT_ID در فایل google-apps-script.gs، مقدار زیر را true کنید
 const USE_ZARINPAL_APPS_SCRIPT_API = false;
+// کانال‌های ارتباطی و راهنمای پرداخت با واسطه (صرفاً در نسخه فارسی سایت نمایش داده می‌شوند)
+const MESSENGER_CHANNELS = {
+  eitaa: 'https://eitaa.com/khumsapp',
+  bale: 'https://ble.ir/khumsapp',
+  rubika: 'https://rubika.ir/khumsapp',
+  telegram: 'https://t.me/khumsapp'
+};
+const APP_ASSET_VERSION = '5.8';
 
 (function () {
   'use strict';
@@ -176,10 +184,13 @@ const USE_ZARINPAL_APPS_SCRIPT_API = false;
 
   let state = loadState();
   let editingRecordId = null;
+  let editingRecordSourceProfileId = null;
   let editingLedgerId = null;
   let editingLedgerSourceProfileId = null;
   let editingBackupForm = null;
   let editingBackupMarja = null;
+  let editingBackupCurrency = null;
+  let editingBackupUseToman = null;
   let selectedSaveProfileId = null;
   const collapsedProfileIds = new Set();
 
@@ -210,17 +221,27 @@ const USE_ZARINPAL_APPS_SCRIPT_API = false;
 
   (function applyInitialLanguageFromPageOrUrl() {
     const validLangs = ['fa', 'ar', 'ur', 'en', 'es', 'hi'];
+    const pageLang = (window.PAGE_DEFAULT_LANG || 'fa').toLowerCase();
     try {
       const params = new URLSearchParams(window.location.search);
       const qLang = (params.get('lang') || '').toLowerCase();
-      if (validLangs.includes(qLang)) { state.lang = qLang; return; }
+      if (validLangs.includes(qLang)) {
+        state.lang = qLang;
+        state.lastPageLang = pageLang;
+        return;
+      }
     } catch (e) {}
-    const pageLang = (window.PAGE_DEFAULT_LANG || '').toLowerCase();
-    if (validLangs.includes(pageLang) && pageLang !== 'fa') {
-      state.lang = pageLang;
-      return;
+    if (validLangs.includes(pageLang)) {
+      if (state.lastPageLang !== pageLang) {
+        state.lang = pageLang;
+        state.lastPageLang = pageLang;
+        return;
+      }
     }
-    if (!validLangs.includes(state.lang)) state.lang = pageLang && validLangs.includes(pageLang) ? pageLang : 'fa';
+    if (!validLangs.includes(state.lang)) {
+      state.lang = validLangs.includes(pageLang) ? pageLang : 'fa';
+    }
+    state.lastPageLang = pageLang;
   })();
 
   function saveState() {
@@ -320,15 +341,40 @@ const USE_ZARINPAL_APPS_SCRIPT_API = false;
   }
 
   function formatLiveMoneyInput(el) {
-    const raw = normalizeDigits(el.value).replace(/,/g, '');
+    const prevVal = el.value || '';
+    const selStart = (typeof el.selectionStart === 'number') ? el.selectionStart : prevVal.length;
+    const normBefore = normalizeDigits(prevVal.slice(0, selStart));
+    const tokensBefore = normBefore.replace(/[^0-9.]/g, '').length;
+
+    const raw = normalizeDigits(prevVal).replace(/,/g, '');
     const cleaned = raw.replace(/[^0-9.]/g, '');
     const dotIdx = cleaned.indexOf('.');
     let intPart = dotIdx >= 0 ? cleaned.slice(0, dotIdx) : cleaned;
     const decPart = dotIdx >= 0 ? cleaned.slice(dotIdx + 1).replace(/\./g, '') : '';
     if (!intPart && dotIdx < 0) { el.value = ''; return 0; }
-    const formattedInt = intPart ? Number(intPart).toLocaleString('en-US') : '0';
-    el.value = dotIdx >= 0 ? (formattedInt + '.' + decPart) : formattedInt;
-    return num(el.value);
+
+    // Strip leading zeros safely (while preserving '0' if all zeros)
+    const strippedInt = intPart.replace(/^0+(?=\d)/, '');
+    const removedLeadingZeros = intPart.length - strippedInt.length;
+    intPart = strippedInt;
+
+    // Format large integer strings safely with commas without Number precision loss
+    const formattedInt = intPart ? intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '0';
+    const nextVal = dotIdx >= 0 ? (formattedInt + '.' + decPart) : formattedInt;
+    el.value = nextVal;
+
+    // Restore exact caret position right after the same digit count
+    try {
+      const targetTokens = Math.max(0, tokensBefore - removedLeadingZeros);
+      let seen = 0, newPos = 0;
+      while (newPos < nextVal.length && seen < targetTokens) {
+        if (nextVal[newPos] !== ',') seen++;
+        newPos++;
+      }
+      if (document.activeElement === el) el.setSelectionRange(newPos, newPos);
+    } catch (e) {}
+
+    return num(nextVal);
   }
 
   function fmtMoney(v, code, useTomanFlag) {
@@ -355,7 +401,7 @@ const USE_ZARINPAL_APPS_SCRIPT_API = false;
 
   function supportsCommissionFee(cat, profile) {
     const F = getMarjaCfg(profile).features;
-    if (!F.stockCommission) return false;
+    if (!F.commissionFee) return false;
     return cat === 'stock' || (F.metalFundCat && cat === 'metalFund') || cat === 'gold';
   }
 
@@ -1407,11 +1453,95 @@ const USE_ZARINPAL_APPS_SCRIPT_API = false;
     document.getElementById('repSadatDesc').textContent = tMarja('summarySadatDesc', m);
   }
 
+  function updateLocalizedIcons(langCode) {
+    const lc = ['fa', 'ar', 'ur', 'en', 'es', 'hi'].includes(langCode) ? langCode : 'fa';
+    const vq = '?v=' + APP_ASSET_VERSION;
+    const sc = document.getElementById('appShortcutIcon');
+    if (sc) sc.href = 'icons/icon-192-' + lc + '.png' + vq;
+    const fav = document.getElementById('appFavicon');
+    if (fav) fav.href = 'icons/icon-192-' + lc + '.png' + vq;
+    const apple = document.getElementById('appAppleIcon');
+    if (apple) apple.href = 'icons/icon-' + lc + '.png' + vq;
+    const man = document.getElementById('appManifest');
+    if (man) man.href = 'manifest-' + lc + '.json' + vq;
+  }
+
+  function sanitizeFilenamePart(str) {
+    return String(str || '').replace(/[\\/:*?"<>|\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function buildExportBaseName(prof, isFullLedger) {
+    const p = prof || getProfile();
+    const f = (p && p.form) || {};
+    const parts = [sanitizeFilenamePart(t('appShortTitle')) || 'Khums Calculator'];
+    const personName = sanitizeFilenamePart(f.fullName || '');
+    if (personName) parts.push(personName);
+    if (isFullLedger) {
+      const lLbl = sanitizeFilenamePart(t('ledgerShortLabel'));
+      if (lLbl) parts.push(lLbl);
+    } else {
+      const yr = sanitizeFilenamePart(f.yearName || '');
+      if (yr) parts.push(yr);
+    }
+    return parts.join(' - ');
+  }
+
+  function printWithTitle(tempTitle, afterRestoreCb) {
+    const origTitle = document.title;
+    document.title = tempTitle || origTitle;
+    let restored = false;
+    const restore = () => {
+      if (restored) return;
+      restored = true;
+      document.title = origTitle;
+      if (typeof afterRestoreCb === 'function') afterRestoreCb();
+    };
+    window.addEventListener('afterprint', restore, { once: true });
+    window.print();
+    setTimeout(restore, 600);
+  }
+
+  function hasEnteredFinancialData(prof) {
+    if (editingLedgerId) return true;
+    const p = prof || getProfile();
+    const f = (p && p.form) || {};
+    if ((f.assets && f.assets.length > 0) || (f.debts && f.debts.length > 0) || (f.suspicious && f.suspicious.length > 0)) {
+      return true;
+    }
+    const numericFields = [
+      'prevBase', 'cashBank', 'subsidyUnwithdrawn', 'consumables', 'unusedItems', 'hajjDeposit',
+      'khExemptGifts', 'khSanavat', 'khRaddMazalim', 'khHalfSubsidy',
+      'mkSubsidy', 'mkJusticeShares', 'mkGiftsPrizes', 'mkRetirement', 'mkLifeInsProfit', 'mkHajjExempt',
+      'unexpectedInherit', 'poorSadaqah', 'organSale', 'maunahSold', 'maunahUnused',
+      'inflationRate', 'bankProfitDef', 'bankProfitTemp', 'bankNoWakalah', 'stockDelayedVal',
+      'basicCapitalExempt', 'cryptoVal', 'jabrLoss', 'jabrSpent', 'jabrCross',
+      'recCollectible', 'recDelayed', 'recDelayedCashVal', 'rahnAmount', 'rahnEssentialExempt',
+      'famPast', 'famCurr', 'halalHaram', 'goldMithqalPrice', 'silverMithqalPrice',
+      'mineVal', 'mineGypsum', 'treasureVal', 'divingVal', 'divingTool'
+    ];
+    for (let i = 0; i < numericFields.length; i++) {
+      if (num(f[numericFields[i]]) > 0) return true;
+    }
+    return false;
+  }
+
+  function openIntermediaryModal() {
+    if (state.lang !== 'fa') return;
+    const modal = document.getElementById('intermediaryModal');
+    if (modal) modal.classList.add('open');
+  }
+
+  function closeIntermediaryModal() {
+    const modal = document.getElementById('intermediaryModal');
+    if (modal) modal.classList.remove('open');
+  }
+
   function applyLangThemeMode() {
     const rtlLangs = ['fa', 'ar', 'ur'];
     document.documentElement.lang = state.lang;
     document.documentElement.dir = rtlLangs.includes(state.lang) ? 'rtl' : 'ltr';
     document.documentElement.setAttribute('data-theme', state.theme);
+    updateLocalizedIcons(state.lang);
 
     const isSimple = state.mode === 'simple';
     document.body.classList.toggle('mode-simple', isSimple);
@@ -1432,11 +1562,26 @@ const USE_ZARINPAL_APPS_SCRIPT_API = false;
     document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
     document.querySelectorAll('[data-i18n-title]').forEach(el => { el.setAttribute('title', t(el.getAttribute('data-i18n-title'))); });
 
-    // Translation notice ONLY in non-Persian languages
-    const showTrans = state.lang !== 'fa';
+    // Translation notice ONLY in non-Persian languages; Support & Intermediary/Channels ONLY in Persian
+    const isFa = state.lang === 'fa';
+    const showTrans = !isFa;
     document.getElementById('translationBanner').classList.toggle('hidden', !showTrans);
     document.getElementById('bankTransBanner').classList.toggle('hidden', !showTrans);
     document.getElementById('footerTransNote').classList.toggle('hidden', !showTrans);
+
+    const supCard = document.getElementById('supportCard');
+    if (supCard) supCard.classList.toggle('hidden', !isFa);
+    const chCard = document.getElementById('channelsCard');
+    if (chCard) chCard.classList.toggle('hidden', !isFa);
+    const s6IntWrap = document.getElementById('step6IntermediaryWrap');
+    if (s6IntWrap) s6IntWrap.classList.toggle('hidden', !isFa);
+    const ledTopInt = document.getElementById('btnLedgerTopIntermediary');
+    if (ledTopInt) ledTopInt.classList.toggle('hidden', !isFa);
+    if (!isFa) closeIntermediaryModal();
+    document.querySelectorAll('a[data-channel]').forEach(a => {
+      const ck = a.getAttribute('data-channel');
+      if (MESSENGER_CHANNELS[ck]) a.href = MESSENGER_CHANNELS[ck];
+    });
 
     // Currency dropdown (IRR only for Iran; Toman controlled via checkbox!)
     const p = getProfile();
@@ -2141,6 +2286,7 @@ const USE_ZARINPAL_APPS_SCRIPT_API = false;
                   <button type="button" class="btn btn-sm btn-primary" data-carry-ledger="${rec.id}" data-prof-id="${prof.id}">${escHtml(t('btnCarryForward'))}</button>
                   <button type="button" class="btn btn-sm" data-xlsx-ledger="${rec.id}" data-prof-id="${prof.id}">${escHtml(t('btnLedgerExportXlsx'))}</button>
                   <button type="button" class="btn btn-sm" data-pdf-ledger="${rec.id}" data-prof-id="${prof.id}">${escHtml(t('btnLedgerPrintPdf'))}</button>
+                  ${(state.lang === 'fa' && num(rec.khumsPaid) > 0) ? `<button type="button" class="btn btn-sm btn-intermediary" data-intermediary-open="1">${escHtml(t('btnIntermediaryShort'))}</button>` : ''}
                   <button type="button" class="btn btn-sm btn-gold" data-edit-ledger="${rec.id}" data-prof-id="${prof.id}">${escHtml(t('btnEditRecord'))}</button>
                   <button type="button" class="btn btn-sm btn-danger" data-del-ledger="${rec.id}" data-prof-id="${prof.id}">${escHtml(t('btnDeleteRecord'))}</button>
                 </div>
@@ -2240,18 +2386,12 @@ const USE_ZARINPAL_APPS_SCRIPT_API = false;
     document.querySelectorAll('.step-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'step-6'));
     refreshCalculations(vProf);
 
-    let restored = false;
-    const restoreView = () => {
-      if (restored) return;
-      restored = true;
+    printWithTitle(buildExportBaseName(vProf, false), () => {
       refreshCalculations();
       applyMarjaUI();
       switchTab(prevTab, false);
       switchStep(prevStep, false);
-    };
-    window.addEventListener('afterprint', restoreView, { once: true });
-    window.print();
-    setTimeout(restoreView, 400);
+    });
   }
 
   function moveRecordBetweenProfiles(recId, fromProfId, toProfId) {
@@ -2357,6 +2497,8 @@ const USE_ZARINPAL_APPS_SCRIPT_API = false;
       editingLedgerSourceProfileId = null;
       editingBackupForm = null;
       editingBackupMarja = null;
+      editingBackupCurrency = null;
+      editingBackupUseToman = null;
       selectedSaveProfileId = targetProf.id;
       collapsedProfileIds.delete(targetProf.id);
       saveState();
@@ -2387,9 +2529,13 @@ const USE_ZARINPAL_APPS_SCRIPT_API = false;
     editingLedgerSourceProfileId = null;
     editingBackupForm = null;
     editingBackupMarja = null;
+    editingBackupCurrency = null;
+    editingBackupUseToman = null;
     selectedSaveProfileId = ownerProf.id;
 
     if (rec.marja && ['sistani', 'khamenei', 'makarem'].includes(rec.marja)) activeP.marja = rec.marja;
+    if (rec.currency && CURRENCIES[rec.currency]) activeP.currency = rec.currency;
+    if (rec.useToman !== undefined) activeP.useToman = !!rec.useToman;
     const fresh = defaultForm();
     fresh.fullName = rec.fullName || activeP.form.fullName || '';
     fresh.ownerType = activeP.form.ownerType;
@@ -2406,10 +2552,8 @@ const USE_ZARINPAL_APPS_SCRIPT_API = false;
     fresh.notes = rec.notes || '';
     activeP.form = fresh;
     saveState();
-    renderProfiles();
-    syncFormFromProfile();
-    renderAssets(); renderDebts(); renderSuspicious();
-    refreshCalculations(); updateEditModeUI(); updateAllNumWords();
+    applyLangThemeMode();
+    updateEditModeUI();
     switchTab('calc', true); switchStep(1, true);
     showToast(t('toastCarriedForward'));
   }
@@ -2540,20 +2684,31 @@ const USE_ZARINPAL_APPS_SCRIPT_API = false;
       const newMarja = btn.getAttribute('data-marja');
       const p = getProfile();
       if (p.marja === newMarja) return;
-      if (!confirm(t('confirmChangeMarja'))) return;
+      const hasData = hasEnteredFinancialData(p);
+      if (hasData && !confirm(t('confirmChangeMarja'))) return;
+      const prevForm = p.form || defaultForm();
       p.marja = newMarja;
-      // Reset ALL calculations and form fields to zero (preserving currency & useToman!)
-      p.form = defaultForm();
+      const fresh = defaultForm();
+      if (!hasData) {
+        // Preserve Step 1 identity & year info when no financial amounts were entered
+        ['fullName', 'ownerType', 'minorExemptTaqleed', 'empType', 'khumsHistory', 'yearName', 'calType', 'khumsDate'].forEach(k => {
+          if (prevForm[k] !== undefined) fresh[k] = prevForm[k];
+        });
+      }
+      p.form = fresh;
       editingLedgerId = null;
       editingLedgerSourceProfileId = null;
       editingBackupForm = null;
       editingBackupMarja = null;
-      // All 3 Maraji' fully supported across FA, AR, and EN
+      editingBackupCurrency = null;
+      editingBackupUseToman = null;
       saveState();
       resetBankFiltersToDefault();
       applyLangThemeMode();
-      switchTab('calc', true);
-      switchStep(1, true);
+      if (hasData) {
+        switchTab('calc', true);
+        switchStep(1, true);
+      }
       showToast(t('toastMarjaChanged'));
     });
 
@@ -2819,6 +2974,8 @@ const USE_ZARINPAL_APPS_SCRIPT_API = false;
       const deleteProfBtn = e.target.closest('[data-delete-profile]');
       if (deleteProfBtn) { deleteProfileById(deleteProfBtn.getAttribute('data-delete-profile')); return; }
 
+      const intBtn = e.target.closest('[data-intermediary-open]');
+      if (intBtn) { openIntermediaryModal(); return; }
       const carryBtn = e.target.closest('[data-carry-ledger]');
       if (carryBtn) { carryForwardRecord(carryBtn.getAttribute('data-carry-ledger'), carryBtn.getAttribute('data-prof-id')); return; }
       const xlsxLedger = e.target.closest('[data-xlsx-ledger]');
@@ -2841,48 +2998,56 @@ const USE_ZARINPAL_APPS_SCRIPT_API = false;
         if (!found) return;
         const rec = found.record;
         const ownerProf = found.profile;
+
+        // If record has no full formSnapshot (e.g. manual year or gold-module record), edit directly in manualYearForm so zero figures are altered!
+        if (!rec.formSnapshot || typeof rec.formSnapshot !== 'object') {
+          editingRecordId = rec.id;
+          editingRecordSourceProfileId = ownerProf.id;
+          renderProfiles();
+          const manProfSel = document.getElementById('manTargetProfile');
+          if (manProfSel) manProfSel.value = ownerProf.id;
+          document.getElementById('manualYearFormTitle').textContent = t('editYearTitle');
+          document.getElementById('btnSaveManualYear').textContent = t('editYearSave');
+          document.getElementById('manYearName').value = rec.yearName || '';
+          document.getElementById('manYearDate').value = rec.khumsDate || '';
+          document.getElementById('manPayMethod').value = rec.payMethod || 'cash20';
+          document.getElementById('manBase').value = fmtInputMoney(rec.newBase);
+          document.getElementById('manPaid').value = fmtInputMoney(rec.khumsPaid);
+          document.getElementById('manContDebt').value = fmtInputMoney(rec.contDebtCarry);
+          document.getElementById('manCryptoUsd').value = fmtInputMoney(rec.cryptoUsdKhums);
+          document.getElementById('manNotes').value = rec.notes || '';
+          const formEl = document.getElementById('manualYearForm');
+          formEl.classList.remove('hidden');
+          formEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          return;
+        }
+
         const p = getProfile();
         if (!confirm(t('confirmEditLedger'))) return;
         if (!editingLedgerId) {
           editingBackupForm = JSON.parse(JSON.stringify(p.form));
           editingBackupMarja = p.marja;
+          editingBackupCurrency = p.currency;
+          editingBackupUseToman = !!p.useToman;
         }
         editingLedgerId = rec.id;
         editingLedgerSourceProfileId = ownerProf.id;
         selectedSaveProfileId = ownerProf.id;
         if (rec.marja && ['sistani', 'khamenei', 'makarem'].includes(rec.marja)) p.marja = rec.marja;
-        if (rec.formSnapshot && typeof rec.formSnapshot === 'object') {
-          const snap = JSON.parse(JSON.stringify(rec.formSnapshot));
-          p.form = Object.assign(defaultForm(), snap);
-          p.form.ihtiyat = Object.assign(defaultForm().ihtiyat, snap.ihtiyat || {});
-          p.form.assets = Array.isArray(snap.assets) ? snap.assets : [];
-          p.form.debts = Array.isArray(snap.debts) ? snap.debts : [];
-          p.form.suspicious = Array.isArray(snap.suspicious) ? snap.suspicious : [];
-        } else {
-          const hydrated = defaultForm();
-          hydrated.fullName = rec.fullName || '';
-          hydrated.yearName = rec.yearName || '';
-          hydrated.khumsDate = rec.khumsDate || '';
-          hydrated.calType = rec.calType || p.form.calType || 'shamsi';
-          hydrated.payMethod = rec.payMethod || 'cash20';
-          hydrated.cashBank = num(rec.netTaxable) || (num(rec.khumsPaid) * 5);
-          hydrated.assets = (rec.assets || []).map(a => Object.assign({}, a));
-          if (num(rec.contDebtCarry) > 0) {
-            hydrated.debts.push({ name: t('ledgerDebtsCarry'), type: 'cont', amount: num(rec.contDebtCarry) });
-          }
-          if (num(rec.cryptoUsdKhums) > 0) {
-            hydrated.cryptoInUsd = true;
-            hydrated.cryptoVal = num(rec.cryptoUsdKhums) * 5;
-            hydrated.ihtiyat.crypto = 'alam_permit';
-          }
-          hydrated.notes = rec.notes || '';
-          p.form = hydrated;
-        }
+        if (rec.currency && CURRENCIES[rec.currency]) p.currency = rec.currency;
+        if (rec.useToman !== undefined) p.useToman = !!rec.useToman;
+
+        const snap = JSON.parse(JSON.stringify(rec.formSnapshot));
+        p.form = Object.assign(defaultForm(), snap);
+        p.form.ihtiyat = Object.assign(defaultForm().ihtiyat, snap.ihtiyat || {});
+        p.form.assets = Array.isArray(snap.assets) ? snap.assets : [];
+        p.form.debts = Array.isArray(snap.debts) ? snap.debts : [];
+        p.form.suspicious = Array.isArray(snap.suspicious) ? snap.suspicious : [];
+        if (rec.yearName) p.form.yearName = rec.yearName;
+
         saveState();
-        renderProfiles();
-        syncFormFromProfile();
-        renderAssets(); renderDebts(); renderSuspicious();
-        refreshCalculations(); updateEditModeUI(); updateAllNumWords();
+        applyLangThemeMode();
+        updateEditModeUI();
         switchTab('calc', true);
         switchStep(1, true);
         showToast(t('toastEditModeStarted'));
@@ -2940,16 +3105,20 @@ const USE_ZARINPAL_APPS_SCRIPT_API = false;
       const p = getProfile();
       if (editingBackupForm) p.form = editingBackupForm;
       if (editingBackupMarja) p.marja = editingBackupMarja;
+      if (editingBackupCurrency && CURRENCIES[editingBackupCurrency]) p.currency = editingBackupCurrency;
+      if (editingBackupUseToman !== null) p.useToman = !!editingBackupUseToman;
       editingLedgerId = null;
       editingLedgerSourceProfileId = null;
       editingBackupForm = null;
       editingBackupMarja = null;
+      editingBackupCurrency = null;
+      editingBackupUseToman = null;
+      editingBackupCurrency = null;
+      editingBackupUseToman = null;
       selectedSaveProfileId = p.id;
       saveState();
-      renderProfiles();
-      syncFormFromProfile();
-      renderAssets(); renderDebts(); renderSuspicious();
-      refreshCalculations(); updateEditModeUI(); updateAllNumWords();
+      applyLangThemeMode();
+      updateEditModeUI();
       showToast(t('toastEditModeCancelled'));
     });
 
@@ -3517,15 +3686,19 @@ const USE_ZARINPAL_APPS_SCRIPT_API = false;
         sheets.push({ name: t('xlsxSheetGroups'), colWidths: [38, 14, 24, 24, 16, 15], rows: s3Rows });
       }
 
-      const safeYr = (f.yearName || 'report').replace(/[^a-zA-Z0-9\u0600-\u06FF_-]/g, '_');
-      downloadXlsxFile(sheets, 'khums-report-' + safeYr + '.xlsx');
+      downloadXlsxFile(sheets, buildExportBaseName(prof, false) + '.xlsx');
     }
 
     document.getElementById('btnExportReportCsv').addEventListener('click', () => exportReportXlsxForProfile(getProfile()));
 
     document.getElementById('btnSaveToLedger').addEventListener('click', saveCurrentToLedger);
-    document.getElementById('btnPrintReport').addEventListener('click', () => { refreshCalculations(); window.print(); });
-    document.getElementById('btnPrintLedger').addEventListener('click', () => window.print());
+    document.getElementById('btnPrintReport').addEventListener('click', () => {
+      refreshCalculations();
+      printWithTitle(buildExportBaseName(getProfile(), false));
+    });
+    document.getElementById('btnPrintLedger').addEventListener('click', () => {
+      printWithTitle(buildExportBaseName(getProfile(), true));
+    });
 
     function downloadBackupJson() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -3605,11 +3778,12 @@ const USE_ZARINPAL_APPS_SCRIPT_API = false;
         });
       });
       const colWidths = [24, 28, 24, 16, 18, 14, 24, 24, 24, 24, 22, 22, 20, 24, 24, 28, 14, 48, 34];
-      downloadXlsxFile([{ name: t('xlsxSheetLedger'), colWidths, rows }], 'khums-ledger-full.xlsx');
+      downloadXlsxFile([{ name: t('xlsxSheetLedger'), colWidths, rows }], buildExportBaseName(getProfile(), true) + '.xlsx');
     });
 
     document.getElementById('btnAddManualYear').addEventListener('click', () => {
       editingRecordId = null;
+      editingRecordSourceProfileId = null;
       document.getElementById('manualYearFormTitle').textContent = t('manualYearTitle');
       document.getElementById('btnSaveManualYear').textContent = t('manualYearSave');
       ['manYearName', 'manYearDate', 'manBase', 'manPaid', 'manContDebt', 'manCryptoUsd', 'manNotes'].forEach(id => {
@@ -3620,6 +3794,7 @@ const USE_ZARINPAL_APPS_SCRIPT_API = false;
     });
     document.getElementById('btnCancelManualYear').addEventListener('click', () => {
       editingRecordId = null;
+      editingRecordSourceProfileId = null;
       document.getElementById('manualYearForm').classList.add('hidden');
     });
     document.getElementById('btnSaveManualYear').addEventListener('click', () => {
@@ -3638,19 +3813,27 @@ const USE_ZARINPAL_APPS_SCRIPT_API = false;
       const notes = document.getElementById('manNotes').value.trim();
 
       if (editingRecordId) {
-        const rec = p.ledger.find(r => r.id === editingRecordId);
-        if (rec) {
+        const found = findRecordAcrossProfiles(editingRecordId, editingRecordSourceProfileId);
+        if (found) {
+          const rec = found.record;
           rec.yearName = yearName;
           rec.khumsDate = khumsDate;
           rec.payMethod = payMethod;
           rec.khumsPaid = khumsPaid;
-          rec.netTaxable = khumsPaid * 5;
+          rec.imam = khumsPaid / 2;
+          rec.sadat = khumsPaid / 2;
+          rec.netTaxable = payMethod === 'quarter25' ? (khumsPaid * 4) : (khumsPaid * 5);
           rec.newBase = newBase;
           rec.contDebtCarry = contDebtCarry;
           rec.cryptoUsdKhums = cryptoUsdKhums;
           rec.notes = notes;
+          if (found.profile.id !== p.id) {
+            found.profile.ledger.splice(found.index, 1);
+            p.ledger.unshift(rec);
+          }
         }
         editingRecordId = null;
+        editingRecordSourceProfileId = null;
         saveState();
         document.getElementById('manualYearForm').classList.add('hidden');
         renderLedger();
@@ -3666,8 +3849,10 @@ const USE_ZARINPAL_APPS_SCRIPT_API = false;
         currency: p.currency,
         useToman: !!p.useToman,
         payMethod,
-        netTaxable: khumsPaid * 5,
+        netTaxable: payMethod === 'quarter25' ? (khumsPaid * 4) : (khumsPaid * 5),
         khumsPaid,
+        imam: khumsPaid / 2,
+        sadat: khumsPaid / 2,
         cryptoUsdKhums,
         newBase,
         contDebtCarry,
@@ -3682,7 +3867,12 @@ const USE_ZARINPAL_APPS_SCRIPT_API = false;
     document.getElementById('refModalCloseX').addEventListener('click', closeRefModal);
     document.getElementById('refModalCloseBtn').addEventListener('click', closeRefModal);
     document.getElementById('refModal').addEventListener('click', e => { if (e.target.id === 'refModal') closeRefModal(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeRefModal(); });
+    document.getElementById('btnStep6Intermediary').addEventListener('click', openIntermediaryModal);
+    document.getElementById('btnLedgerTopIntermediary').addEventListener('click', openIntermediaryModal);
+    document.getElementById('intermediaryModalCloseX').addEventListener('click', closeIntermediaryModal);
+    document.getElementById('intermediaryModalCloseBtn').addEventListener('click', closeIntermediaryModal);
+    document.getElementById('intermediaryModal').addEventListener('click', e => { if (e.target.id === 'intermediaryModal') closeIntermediaryModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeRefModal(); closeIntermediaryModal(); } });
 
     // Optional Web Support: Custom Amount + 4 Suggested Pills + Dual-Mode ZarinPal
     const supInput = document.getElementById('supportCustomAmount');
