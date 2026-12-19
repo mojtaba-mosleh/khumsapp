@@ -15,7 +15,7 @@ const MESSENGER_CHANNELS = {
   rubika: 'https://rubika.ir/khumsapp',
   telegram: 'https://t.me/khumsapp'
 };
-const APP_ASSET_VERSION = '6.1';
+const APP_ASSET_VERSION = '6.3';
 
 (function () {
   'use strict';
@@ -117,7 +117,9 @@ const APP_ASSET_VERSION = '6.1';
         jabrCross: 'ihtiyat',
         halalHaramDouble: 'ihtiyat',
         mineGypsum: 'ihtiyat',
-        divingTool: 'ihtiyat'
+        divingTool: 'ihtiyat',
+        mkMinor: 'ihtiyat',
+        mkMineNoNisab: 'ihtiyat'
       }
     };
   }
@@ -658,7 +660,7 @@ const APP_ASSET_VERSION = '6.1';
     let step4NonMaunahAdd = 0;
     let cryptoUsdTaxable = 0;
 
-    const isMinorExempt = F.minorExemptTaqleed && (f.ownerType === 'minor' || f.ownerType === 'safih') && f.minorExemptTaqleed === 'yes';
+    const isMinorExempt = (F.minorExemptTaqleed && (f.ownerType === 'minor' || f.ownerType === 'safih') && f.minorExemptTaqleed === 'yes') || (mId === 'makarem' && f.ownerType === 'minor' && ih.mkMinor === 'alam');
     if (isMinorExempt) {
       return {
         exemptAll: true, totalAdd: 0, totalDeduct: 0, regularAdd: 0, regularDeduct: 0, immediateKhums: 0,
@@ -1012,9 +1014,19 @@ const APP_ASSET_VERSION = '6.1';
       if (mine > 0) {
         addGroup('grp_seven', mine, mine * 0.2);
         if (F.mineNisabMithqal === 0) {
-          // Ayatollah Makarem (m. 1526): No Nisab by Obligatory Precaution
-          immediateKhums += mine * 0.2;
-          addRow(t('rowMine'), mine, mine * 0.2, 'statusIhtiyatAct', 'ihtiyat', 'seven_cats');
+          const mkRefNisab = gPrice > 0 ? (15 * gPrice) : 0;
+          if (ih.mkMineNoNisab === 'alam') {
+            if (mkRefNisab > 0 && mine >= mkRefNisab) {
+              immediateKhums += mine * 0.2;
+              addRow(t('rowMine'), mine, mine * 0.2, 'statusIncluded', 'fatwa', 'seven_cats');
+            } else {
+              regularAdd += mine;
+              addRow(t('rowMine') + ' — ' + t('belowNisab'), mine, mine * 0.2, 'statusAlamExempt', 'exempt', 'seven_cats');
+            }
+          } else {
+            immediateKhums += mine * 0.2;
+            addRow(t('rowMine'), mine, mine * 0.2, 'statusIhtiyatAct', 'ihtiyat', 'seven_cats');
+          }
         } else if (mineNisab > 0 && mine >= mineNisab) {
           immediateKhums += mine * 0.2;
           addRow(t('rowMine'), mine, mine * 0.2, 'statusIncluded', 'fatwa', 'seven_cats');
@@ -1252,7 +1264,7 @@ const APP_ASSET_VERSION = '6.1';
       return;
     }
 
-    const badgeMap = { fatwa: ['badge-fatwa', 'badgeFatwa'], ihtiyat: ['badge-ihtiyat', 'badgeIhtiyat'], tawaqquf: ['badge-tawaqquf', 'badgeTawaqquf'] };
+    const badgeMap = { fatwa: ['badge-fatwa', 'badgeFatwa'], ihtiyat: ['badge-ihtiyat', 'badgeIhtiyat'], mixed: ['badge-mixed', 'badgeMixed'], tawaqquf: ['badge-tawaqquf', 'badgeTawaqquf'] };
     listEl.innerHTML = filtered.map(item => {
       const [bCls, bKey] = badgeMap[item.type] || badgeMap.fatwa;
       const origBlock = '';
@@ -1270,6 +1282,142 @@ const APP_ASSET_VERSION = '6.1';
         </article>
       `;
     }).join('');
+  }
+
+
+  let activeHadithCat = 'all';
+  let activeFaqCat = 'all';
+
+  function getLocField(obj, lang) {
+    if (!obj) return '';
+    return obj[lang] || obj.en || obj.fa || '';
+  }
+
+  function renderHadiths() {
+    const data = window.KHUMS_HADITHS;
+    const listEl = document.getElementById('hadithList');
+    const pillsEl = document.getElementById('hadithCatPills');
+    const srcBody = document.getElementById('hadithSourcesBody');
+    if (!data || !listEl || !pillsEl) return;
+    const lang = state.lang;
+
+    const pills = [{ id: 'all', lbl: t('hadithCatAll') }].concat(
+      (data.categories || []).map(c => ({ id: c.id, lbl: getLocField(c, lang) }))
+    );
+    pillsEl.innerHTML = pills.map(p =>
+      `<button type="button" class="cat-chip ${activeHadithCat === p.id ? 'active' : ''}" data-hadith-cat="${escHtml(p.id)}">${escHtml(p.lbl)}</button>`
+    ).join('');
+
+    const qInput = document.getElementById('hadithSearchInput');
+    const qRaw = normalizeDigits((qInput && qInput.value) || '').trim().toLowerCase();
+
+    const filtered = (data.items || []).filter(item => {
+      if (activeHadithCat !== 'all' && item.cat !== activeHadithCat) return false;
+      if (!qRaw) return true;
+      const hay = normalizeDigits([
+        String(item.num),
+        getLocField(item.title, lang),
+        getLocField(item.speaker, lang),
+        item.arabic || '',
+        getLocField(item.tr, lang),
+        getLocField(item.ref, lang)
+      ].join(' ')).toLowerCase();
+      return hay.includes(qRaw);
+    });
+
+    const cntEl = document.getElementById('hadithCount');
+    if (cntEl) cntEl.textContent = filtered.length.toLocaleString('en-US');
+
+    if (!filtered.length) {
+      listEl.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:26px 10px;">${escHtml(t('hadithNoResult'))}</p>`;
+    } else {
+      listEl.innerHTML = filtered.map(item => {
+        const showArabic = (lang === 'fa' || lang === 'ar');
+        const showTr = (lang !== 'ar');
+        const arBlock = showArabic ? `<div class="hadith-arabic-box" dir="rtl" lang="ar">${escHtml(item.arabic)}</div>` : '';
+        const trText = getLocField(item.tr, lang);
+        const trBlock = (showTr && trText) ? `<div class="hadith-tr-box">${escHtml(trText)}</div>` : '';
+        return `
+          <article class="hadith-card">
+            <div class="hadith-card-top">
+              <div class="hadith-title-wrap">
+                <span class="hadith-num-badge">${item.num}</span>
+                <h3 class="hadith-title">${escHtml(getLocField(item.title, lang))}</h3>
+              </div>
+              <span class="hadith-speaker-pill">${escHtml(getLocField(item.speaker, lang))}</span>
+            </div>
+            ${arBlock}
+            ${trBlock}
+            <div class="hadith-foot">
+              <span class="hadith-ref-text">${escHtml(getLocField(item.ref, lang))}</span>
+              <button type="button" class="btn btn-sm" data-copy-hadith="${escHtml(item.id)}">${escHtml(t('hadithCopyBtn'))}</button>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    if (srcBody) {
+      srcBody.innerHTML = (data.sources || []).map(s => `
+        <tr>
+          <td><strong>${escHtml(getLocField(s.author, lang))}</strong></td>
+          <td>${escHtml(getLocField(s.book, lang))}</td>
+          <td>${escHtml(getLocField(s.pub, lang))}</td>
+        </tr>`).join('');
+    }
+  }
+
+  function copyHadithById(hid) {
+    const data = window.KHUMS_HADITHS;
+    if (!data) return;
+    const item = (data.items || []).find(x => x.id === hid);
+    if (!item) return;
+    const lang = state.lang;
+    const lines = [getLocField(item.title, lang) + ' (' + getLocField(item.speaker, lang) + ')'];
+    if (lang === 'fa' || lang === 'ar') lines.push(item.arabic);
+    if (lang !== 'ar') lines.push(getLocField(item.tr, lang));
+    lines.push(getLocField(item.ref, lang));
+    lines.push('https://khumsapp.ir');
+    const txt = lines.join('\n\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast(t('toastHadithCopied'))).catch(() => showToast(t('toastHadithCopied')));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(t('toastHadithCopied'));
+    }
+  }
+
+  function renderFaq() {
+    const data = window.KHUMS_FAQ;
+    const listEl = document.getElementById('faqList');
+    const pillsEl = document.getElementById('faqCatPills');
+    if (!data || !listEl || !pillsEl) return;
+    const lang = state.lang;
+
+    const pills = [{ id: 'all', lbl: t('faqCatAll') }].concat(
+      (data.categories || []).map(c => ({ id: c.id, lbl: getLocField(c, lang) }))
+    );
+    pillsEl.innerHTML = pills.map(p =>
+      `<button type="button" class="cat-chip ${activeFaqCat === p.id ? 'active' : ''}" data-faq-cat="${escHtml(p.id)}">${escHtml(p.lbl)}</button>`
+    ).join('');
+
+    const filtered = (data.items || []).filter(item => {
+      if (activeFaqCat !== 'all' && item.cat !== activeFaqCat) return false;
+      return true;
+    });
+
+    if (!filtered.length) {
+      listEl.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:26px 10px;">${escHtml(t('faqNoResult'))}</p>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map((item, idx) => `
+      <details class="faq-item" ${idx === 0 ? 'open' : ''}>
+        <summary>${escHtml(getLocField(item.q, lang))}</summary>
+        <div class="faq-answer">${escHtml(getLocField(item.a, lang))}</div>
+      </details>`).join('');
   }
 
   // ==================== UI SYNC & RENDERING ====================
@@ -1321,7 +1469,10 @@ const APP_ASSET_VERSION = '6.1';
       const k = sel.getAttribute('data-ihtiyat');
       if (k === 'crypto') return;
       if (sel.options[0]) sel.options[0].textContent = (k === 'jabrCross') ? tMarja('ihtiyatJabrOpt1', m) : tMarja('ihtiyatOpt1', m);
-      if (sel.options[1]) sel.options[1].textContent = (k === 'jabrCross') ? tMarja('ihtiyatJabrOpt2', m) : tMarja('ihtiyatOpt2', m);
+      if (sel.options[1]) {
+        if (k === 'mkMineNoNisab') sel.options[1].textContent = t('mkMineOpt2');
+        else sel.options[1].textContent = (k === 'jabrCross') ? tMarja('ihtiyatJabrOpt2', m) : tMarja('ihtiyatOpt2', m);
+      }
     });
 
     const tabGoldBtn = document.getElementById('tabBtnGold');
@@ -1356,6 +1507,10 @@ const APP_ASSET_VERSION = '6.1';
     } else {
       ownerHint.classList.add('hidden');
     }
+    const mkMinWrap = document.getElementById('mkMinorIhtiyatWrap');
+    if (mkMinWrap) mkMinWrap.classList.toggle('hidden', !(m === 'makarem' && f.ownerType === 'minor'));
+    const mkMineWrap = document.getElementById('mkMineIhtiyatWrap');
+    if (mkMineWrap) mkMineWrap.classList.toggle('hidden', m !== 'makarem');
     const empHint = document.getElementById('empMarjaHint');
     if (m === 'khamenei') { empHint.textContent = t('empHint_khamenei'); empHint.classList.remove('hidden'); }
     else if (m === 'makarem') { empHint.textContent = t('empHint_makarem'); empHint.classList.remove('hidden'); }
@@ -1456,11 +1611,11 @@ const APP_ASSET_VERSION = '6.1';
     const lc = ['fa', 'ar', 'ur', 'en', 'es', 'hi'].includes(langCode) ? langCode : 'fa';
     const vq = '?v=' + APP_ASSET_VERSION;
     const sc = document.getElementById('appShortcutIcon');
-    if (sc) sc.href = 'icons/icon-192-' + lc + '.png' + vq;
+    if (sc) sc.href = 'icons/icon-192.png' + vq;
     const fav = document.getElementById('appFavicon');
-    if (fav) fav.href = 'icons/icon-192-' + lc + '.png' + vq;
+    if (fav) fav.href = 'icons/icon-192.png' + vq;
     const apple = document.getElementById('appAppleIcon');
-    if (apple) apple.href = 'icons/icon-' + lc + '.png' + vq;
+    if (apple) apple.href = 'icons/icon-512.png' + vq;
     const man = document.getElementById('appManifest');
     if (man) man.href = 'manifest-' + lc + '.json' + vq;
   }
@@ -1605,6 +1760,8 @@ const APP_ASSET_VERSION = '6.1';
     renderSuspicious();
     renderGoldModule();
     renderBank();
+    renderHadiths();
+    renderFaq();
     renderLedger();
     renderFeedbackHistory();
     refreshCalculations();
@@ -1706,6 +1863,8 @@ const APP_ASSET_VERSION = '6.1';
       resetBankFiltersToDefault();
       renderBank();
     }
+    if (tabId === 'hadiths') renderHadiths();
+    if (tabId === 'faq') renderFaq();
     if (tabId === 'ledger') renderLedger();
     if (tabId === 'calc') refreshCalculations();
     saveState();
@@ -2950,6 +3109,9 @@ const APP_ASSET_VERSION = '6.1';
     document.getElementById('bankSearchInput').addEventListener('input', renderBank);
     document.getElementById('bankCatFilter').addEventListener('change', renderBank);
     document.getElementById('bankTypeFilter').addEventListener('change', renderBank);
+    const hSearch = document.getElementById('hadithSearchInput');
+    if (hSearch) hSearch.addEventListener('input', renderHadiths);
+
 
     // Delegated Input Handler (with live thousand-separator formatting & digit normalization)
     document.addEventListener('input', e => {
@@ -3037,6 +3199,12 @@ const APP_ASSET_VERSION = '6.1';
 
     // Delegated Clicks
     document.addEventListener('click', async e => {
+      const hCatBtn = e.target.closest('[data-hadith-cat]');
+      if (hCatBtn) { activeHadithCat = hCatBtn.getAttribute('data-hadith-cat'); renderHadiths(); return; }
+      const copyHBtn = e.target.closest('[data-copy-hadith]');
+      if (copyHBtn) { copyHadithById(copyHBtn.getAttribute('data-copy-hadith')); return; }
+      const fCatBtn = e.target.closest('[data-faq-cat]');
+      if (fCatBtn) { activeFaqCat = fCatBtn.getAttribute('data-faq-cat'); renderFaq(); return; }
       const stepRefsBtn = e.target.closest('[data-step-refs]');
       if (stepRefsBtn) { openStepOverviewModal(stepRefsBtn.getAttribute('data-step-refs'), stepRefsBtn.getAttribute('data-step-title') || ''); return; }
 
@@ -3625,6 +3793,7 @@ const APP_ASSET_VERSION = '6.1';
         { cells: [{ v: t('printYearLabel'), s: 12 }, { v: f.yearName || '—', s: 5 }, { v: '', s: 5 }] },
         { cells: [{ v: t('ledgerDate'), s: 12 }, { v: f.khumsDate || '—', s: 6 }, { v: '', s: 6 }] },
         { cells: [{ v: t('printDateLabel'), s: 12 }, { v: todayStr, s: 5 }, { v: '', s: 5 }] },
+        { cells: [{ v: t('siteUrlLabel'), s: 12 }, { v: 'https://khumsapp.ir', s: 5 }, { v: '', s: 5 }] },
         { cells: [{ v: t('xlsxColUnit'), s: 12 }, { v: mainCurr, s: 6 }, { v: '', s: 6 }] },
         { cells: [{ v: t('ledgerPayMethod'), s: 12 }, { v: pmLabel(f.payMethod, mId), s: 5 }, { v: '', s: 5 }] },
         { cells: [{ v: t('ledgerNotes'), s: 12 }, { v: f.notes || '—', s: 6 }, { v: '', s: 6 }] },
@@ -3795,10 +3964,11 @@ const APP_ASSET_VERSION = '6.1';
     });
 
     function downloadBackupJson() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const payload = Object.assign({ source: 'https://khumsapp.ir', version: APP_ASSET_VERSION }, state);
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'khums-multi-marja-backup.json';
+      a.download = sanitizeFilenamePart(t('appShortTitle')) + '-backup.json';
       a.click(); URL.revokeObjectURL(a.href);
       showToast(t('toastBackupDone'));
     }
@@ -3871,6 +4041,7 @@ const APP_ASSET_VERSION = '6.1';
           });
         });
       });
+      rows.push({ merge: headers.length, ht: 24, cells: [{ v: t('printSiteLabel'), s: 17 }] });
       const colWidths = [24, 28, 24, 16, 18, 14, 24, 24, 24, 24, 22, 22, 20, 24, 24, 28, 14, 48, 34];
       downloadXlsxFile([{ name: t('xlsxSheetLedger'), colWidths, rows }], buildExportBaseName(getProfile(), true) + '.xlsx');
     });

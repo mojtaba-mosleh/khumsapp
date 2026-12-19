@@ -1,7 +1,7 @@
-// UI Translations — Language: EN (987 keys, v6.1 6-Language Web)
+// UI Translations — Language: EN (1011 keys, v6.2 6-Language Web)
 window.I18N = window.I18N || {};
 window.I18N.en = {
-  "appTitle": "Comprehensive Khums Calculator & Annual Khums Ledger",
+  "appTitle": "Khums Calculator",
   "appSubtitle": "In accordance with the rulings of Grand Ayatollah Martyr Khamenei, Grand Ayatollah Sistani, and Grand Ayatollah Makarem Shirazi",
   "disclaimerTop": "Important Notice: This platform is completely independent and has no official affiliation with the offices of any Grand Maraji' of Taqleed. Parts of the compilation, organization, and alignment of the Risalah (practical laws) and Istifta'at content in this platform were prepared with the assistance of artificial intelligence technology; therefore, mukallafs (religiously accountable individuals) are advised to verify the rulings and final calculations against the original Risalah texts for complete certainty. Furthermore, given the possibility of updates to rulings or newly issued Istifta'at, it is recommended to verify the latest jurisprudential rulings as well as matters of Musalahah (settlement) and Dastgardan through the official office, website, or authorized representatives of your Marja'.",
   "translationNotice": "Translation Notice: The texts of the Risalah (practical laws) and Istifta'at displayed in this language have been translated from the original Persian Risalah and Istifta'at. For complete jurisprudential precision, please consult the official office or website of your Marja'.",
@@ -987,5 +987,29 @@ window.I18N.en = {
   "fref_diving_tool_d_sistani": "Tawdih al-Masa'il al-Jami', Vol. 2, Ruling 784: Extracting gems with tools without diving incurs Khums by obligatory precaution.",
   "fref_diving_tool_d_makarem": "Tawdih al-Masa'il, Ruling 1550: Extracting gems with tools without diving (or from water surface/shore) incurs Khums by obligatory precaution.",
   "bankStockProfitTitle_khamenei": "Bank Profit & Stock Dividends",
-  "bankStockProfitTitle_makarem": "Bank Profit & Stock Dividends"
+  "bankStockProfitTitle_makarem": "Bank Profit & Stock Dividends",
+  "tabHadiths": "Khums Hadiths",
+  "tabFaq": "FAQ",
+  "hadithsTitle": "Selected Authentic Hadiths on Khums (38 Narrations)",
+  "hadithsSubtitle": "A curated collection of 38 narrations from the Ahl al-Bayt (a.s.) on the philosophy, blessings, rewards, and consequences of Khums with exact classical citations.",
+  "hadithSearchPh": "Search narrations by keyword or topic (e.g., sustenance, blessing, Paradise, Imam Rida)...",
+  "hadithCatAll": "All Topics (38)",
+  "hadithCountLabel": "Narrations:",
+  "hadithNoResult": "No narration matched your search.",
+  "hadithCopyBtn": "Copy / Share Hadith",
+  "toastHadithCopied": "Hadith copied with exact citation and khumsapp.ir link.",
+  "hadithSourcesTitle": "Classical Sources & Bibliographic Details",
+  "hadithSrcColAuthor": "Author",
+  "hadithSrcColBook": "Book Title",
+  "hadithSrcColPub": "Edition & Publication Details",
+  "faqTitle": "Frequently Asked Questions (FAQ)",
+  "faqSubtitle": "Clear, concise answers to common jurisprudential, privacy, ledger, and installation questions.",
+  "faqSearchPh": "Search FAQs (e.g., inflation, backup, install, savings, privacy)...",
+  "faqCatAll": "All Questions",
+  "faqNoResult": "No question matched your search.",
+  "siteUrlLabel": "Official Website:",
+  "printSiteLabel": "Generated via Khums Calculator — https://khumsapp.ir",
+  "mkMinorIhtiyatLabel": "Obligatory Precaution on a Minor's Surplus Income (Tawdih al-Masa'il, Ruling 1521):",
+  "mkMineIhtiyatLabel": "Obligatory Precaution of No Fixed Mine Nisab (Tawdih al-Masa'il, Rulings 1526 & 1530):",
+  "mkMineOpt2": "Refer to another Mujtahid (15-Mithqal gold Nisab — below Nisab counts as annual income)"
 };

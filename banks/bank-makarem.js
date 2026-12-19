@@ -1,9 +1,9 @@
-// Grand Ayatollah Makarem Shirazi Khums Bank — FA, AR, UR, EN, ES, HI (v5.5)
+// Grand Ayatollah Makarem Shirazi Khums Bank — FA, AR, UR, EN, ES, HI (v6.2)
 window.MARJA_BANKS = window.MARJA_BANKS || {};
 window.MARJA_BANKS.makarem = {
   "groups": {
     "ihtiyat_guide": {
-      "type": "ihtiyat",
+      "type": "mixed",
       "cat": "cat_ihtiyat",
       "title": {
         "fa": "معنای فتوا، احتیاط واجب، محل اشکال و جواز رجوع به مجتهد دیگر",
@@ -39,7 +39,7 @@ window.MARJA_BANKS.makarem = {
       }
     },
     "owner": {
-      "type": "ihtiyat",
+      "type": "mixed",
       "cat": "cat_owner",
       "title": {
         "fa": "خمس اموال کودک نابالغ (صغیر) و ولیّ شرعی",
@@ -399,7 +399,7 @@ window.MARJA_BANKS.makarem = {
       }
     },
     "jabr": {
-      "type": "fatwa",
+      "type": "mixed",
       "cat": "cat_jabr",
       "title": {
         "fa": "تلف سرمایه و عدم جواز کسر مخارج برداشته‌شده از مال مخمّس",
@@ -507,7 +507,7 @@ window.MARJA_BANKS.makarem = {
       }
     },
     "suspicious": {
-      "type": "ihtiyat",
+      "type": "mixed",
       "cat": "cat_susp",
       "title": {
         "fa": "اموال مشکوک و مصالحه با حاکم شرع",
@@ -653,59 +653,124 @@ window.MARJA_BANKS.makarem = {
   },
   "issues": [
     {
-      "id": "mk_00",
-      "group": "ihtiyat_guide",
-      "cat": "cat_ihtiyat",
-      "type": "ihtiyat",
-      "vol": 1,
+      "id": "mk_00a",
       "nums": [
         "4",
-        "9",
-        "16"
+        "9"
       ],
+      "cat": "cat_ihtiyat",
+      "type": "fatwa",
       "num": {
-        "fa": "توضیح‌المسائل، مسائل ۴، ۹ و ۱۶ (تعریف فتوا، احتیاط واجب و رجوع به مجتهد دیگر)",
-        "ar": "توضيح المسائل، المسائل ٤ و٩ و١٦ (تعريف الفتوى والاحتياط الوجوبي والرجوع إلى مجتهد آخر)",
-        "en": "Tawdih al-Masa'il, Rulings 4, 9 & 16 (Fatwa, Obligatory Precaution & Referring to Another Mujtahid)",
-        "ur": "توضیح المسائل، مسائل ۴، ۹ و ۱۶ (فتویٰ، احتیاطِ واجب اور دوسرے مجتہد کی طرف رجوع)",
-        "es": "Tawdih al-Masa'il, Normas 4, 9 y 16 (Fatwa, Precaución Obligatoria y Recurso)",
-        "hi": "तौज़ीह अल-मसाइल, नियम 4, 9 व 16 (फ़तवा, एहतियात-ए-वाजिब व रुजू)"
+        "fa": "توضیح‌المسائل، مسائل ۴ و ۹ (تقلید از اعلم و تعریف فتوا و احتیاط واجب)",
+        "ar": "توضيح المسائل، المسألتان ٤ و٩ (تقليد الأعلم وتعريف الفتوى والاحتياط الوجوبي)",
+        "ur": "توضیح المسائل، مسائل ۴ و ۹ (اعلم کی تقلید اور فتویٰ و احتیاطِ واجب کی تعریف)",
+        "en": "Tawdih al-Masa'il, Rulings 4 & 9 (Following the A'lam & Definition of Fatwa/Precaution)",
+        "es": "Tawdih al-Masa'il, Normas 4 y 9 (Seguir al A'lam y Definición de Fatwa/Precaución)",
+        "hi": "तौज़ीह अल-मसाइल, नियम 4 व 9 (आलम की तक़लीद और फ़तवा/एहतियात की परिभाषा)"
       },
       "text": {
-        "fa": "مسأله ۴: در مسائلی که مجتهدین اختلاف نظر دارند باید از «اعلم» تقلید کند.\nمسأله ۹: در جایی که مجتهد صریحاً فتوا ندارد، بلکه می‌گوید احتیاط آن است که فلان گونه عمل شود، این احتیاط را «احتیاط واجب» می‌گویند و مقلّد یا باید به آن عمل کند و یا به مجتهد دیگر مراجعه نماید؛ و در مواردی که می‌گوید «محلّ تأمل» یا «محلّ اشکال» است نیز می‌تواند عمل به احتیاط کند یا به دیگری مراجعه نماید. اما اگر بگوید «ظاهر چنین است» یا «اقوی چنین است» فتوا محسوب می‌شود.\nمسأله ۱۶: عدول از مجتهدی به مجتهد دیگر بنابر احتیاط واجب جایز نیست مگر آنکه مجتهد دوم اعلم باشد.",
-        "ar": "مسألة ٤: في المسائل التي يختلف فيها المجتهدون يجب تقليد «الأعلم».\nمسألة ٩: حيثما لم يُفتِ المجتهد صراحةً بل قال الأحوط العمل بكذا، يُسمّى هذا «احتياطاً وجوبياً» ويتخيّر المقلّد بين العمل به أو الرجوع إلى مجتهد آخر؛ وكذلك عند قوله «محل تأمل» أو «محل إشكال». أما قوله «الظاهر كذا» أو «الأقوى كذا» فيُعدّ فتوى.\nمسألة ١٦: لا يجوز العدول من مجتهد إلى آخر على الأحوط وجوباً إلا إذا كان الثاني أعلم.",
-        "en": "Ruling 4: On issues where Mujtahids differ, one must follow the most knowledgeable (A'lam).\nRuling 9: Where the Mujtahid does not give an explicit fatwa and instead says precaution is to act thus, it is an 'obligatory precaution', and the follower may either act on it or refer to another Mujtahid; the same applies to 'requires reflection' or 'problematic'. Saying 'apparently' or 'stronger' counts as a fatwa.\nRuling 16: Switching from one Mujtahid to another is impermissible by obligatory precaution unless the second is more knowledgeable.",
-        "ur": "مسئلہ ۴: مجتہدین کے اختلافی مسائل میں «اعلم» کی تقلید واجب ہے۔\nمسئلہ ۹: جہاں مجتہد صریح فتویٰ نہ دے بلکہ کہے احتیاط یہ ہے، یہ «احتیاطِ واجب» ہے اور مقلد یا اس پر عمل کرے یا دوسرے مجتہد کی طرف رجوع کرے؛ یہی حکم «محلِ تأمل» اور «محلِ اشکال» کا ہے۔ لیکن «ظاہر» یا «اقویٰ» فتویٰ شمار ہوتا ہے۔\nمسئلہ ۱۶: ایک مجتہد سے دوسرے کی طرف عدول بنا بر احتیاطِ واجب جائز نہیں مگر دوسرا اعلم ہو۔",
-        "es": "Norma 4: Donde difieren los Mujtahids debe seguirse al más sabio (A'lam).\nNorma 9: Donde no hay fatwa explícita sino 'precaución', 'requiere reflexión' o 'problemático', el seguidor puede actuar según esa precaución obligatoria o recurrir a otro Mujtahid. 'Aparentemente' o 'más fuerte' cuentan como fatwa.\nNorma 16: Cambiar de Mujtahid no es lícito por precaución obligatoria salvo que el segundo sea más sabio.",
-        "hi": "नियम 4: मुजतहिदों के मतभेद वाले मसलों में सबसे ज्ञानी (आलम) की तक़लीद आवश्यक है।\nनियम 9: जहाँ स्पष्ट फ़तवे के बजाय 'एहतियात-ए-वाजिब', 'विचारणीय' या 'महल्ल-ए-इश्काल' हो, वहाँ अनुयायी सावधानी पर अमल करे या अन्य मुजतहिद की ओर रुजू करे। 'ज़ाहिर' या 'अक़्वा' फ़तवा माना जाता है।\nनियम 16: एक मुजतहिद से दूसरे की ओर बदलना एहतियात-ए-वाजिब से अनुचित है जब तक दूसरा अधिक ज्ञानी न हो।"
+        "fa": "مسأله ۴: در مسائلی که مجتهدین اختلاف نظر دارند باید از «اعلم» تقلید کند.\nمسأله ۹: در جایی که مجتهد صریحاً فتوا ندارد، بلکه می‌گوید احتیاط آن است که فلان گونه عمل شود، این احتیاط را «احتیاط واجب» می‌گویند و مقلّد یا باید به آن عمل کند و یا به مجتهد دیگر مراجعه نماید؛ و در مواردی که می‌گوید «محلّ تأمل» یا «محلّ اشکال» است نیز می‌تواند عمل به احتیاط کند یا به دیگری مراجعه نماید. اما اگر بگوید «ظاهر چنین است» یا «اقوی چنین است» فتوا محسوب می‌شود.",
+        "ar": "مسألة ٤: في المسائل التي يختلف فيها المجتهدون يجب تقليد «الأعلم».\nمسألة ٩: حيثما لم يُفتِ المجتهد صراحةً بل قال الأحوط العمل بكذا، يُسمّى هذا «احتياطاً وجوبياً» ويتخيّر المقلّد بين العمل به أو الرجوع إلى مجتهد آخر؛ وكذلك عند قوله «محل تأمل» أو «محل إشكال». أما قوله «الظاهر كذا» أو «الأقوى كذا» فيُعدّ فتوى.",
+        "ur": "مسئلہ ۴: مجتہدین کے اختلافی مسائل میں «اعلم» کی تقلید واجب ہے۔\nمسئلہ ۹: جہاں مجتہد صریح فتویٰ نہ دے بلکہ کہے احتیاط یہ ہے، یہ «احتیاطِ واجب» ہے اور مقلد یا اس پر عمل کرے یا دوسرے مجتہد کی طرف رجوع کرے؛ یہی حکم «محلِ تأمل» اور «محلِ اشکال» کا ہے۔ لیکن «ظاہر» یا «اقویٰ» فتویٰ شمار ہوتا ہے۔",
+        "en": "Ruling 4: On issues where Mujtahids differ, one must follow the most knowledgeable (A'lam).\nRuling 9: Where the Mujtahid does not give an explicit fatwa and instead says precaution is to act thus, it is an 'obligatory precaution', and the follower may either act on it or refer to another Mujtahid; the same applies to 'requires reflection' or 'problematic'. Saying 'apparently' or 'stronger' counts as a fatwa.",
+        "es": "Norma 4: Donde difieren los Mujtahids debe seguirse al más sabio (A'lam).\nNorma 9: Donde no hay fatwa explícita sino 'precaución', 'requiere reflexión' o 'problemático', el seguidor puede actuar según esa precaución obligatoria o recurrir a otro Mujtahid. 'Aparentemente' o 'más fuerte' cuentan como fatwa.",
+        "hi": "नियम 4: मुजतहिदों के मतभेद वाले मसलों में सबसे ज्ञानी (आलम) की तक़लीद आवश्यक है।\nनियम 9: जहाँ स्पष्ट फ़तवे के बजाय 'एहतियात-ए-वाजिब', 'विचारणीय' या 'महल्ल-ए-इश्काल' हो, वहाँ अनुयायी सावधानी पर अमल करे या अन्य मुजतहिद की ओर रुजू करे। 'ज़ाहिर' या 'अक़्वा' फ़तवा माना जाता है।"
       }
     },
     {
-      "id": "mk_01",
-      "group": "owner",
-      "cat": "cat_owner",
-      "type": "ihtiyat",
-      "vol": 1,
+      "id": "mk_00b",
       "nums": [
-        "1474",
-        "1521",
-        "1528"
+        "16"
       ],
+      "cat": "cat_ihtiyat",
+      "type": "ihtiyat",
       "num": {
-        "fa": "توضیح‌المسائل، مسائل ۱۴۷۴، ۱۵۲۱ و ۱۵۲۸ (موارد هفت‌گانه خمس و حکم کودک صغیر)",
-        "ar": "توضيح المسائل، المسائل ١٤٧٤، ١٥٢١ و١٥٢٨ (موارد الخمس السبعة وحكم الصغير)",
-        "en": "Tawdih al-Masa'il, Rulings 1474, 1521 & 1528 (Seven Khums Categories & Minors)",
-        "ur": "توضیح المسائل، مسائل ۱۴۷۴، ۱۵۲۱ و ۱۵۲۸ (خمس کے سات موارد اور نابالغ بچہ)",
-        "es": "Tawdih al-Masa'il, Normas 1474, 1521 y 1528 (Siete Categorías y Menores)",
-        "hi": "तौज़ीह अल-मसाइल, नियम 1474, 1521 व 1528 (सात श्रेणियाँ और नाबालिग)"
+        "fa": "توضیح‌المسائل، مسأله ۱۶ (حکم عدول از مجتهد به مجتهد دیگر)",
+        "ar": "توضيح المسائل، مسألة ١٦ (حكم العدول من مجتهد إلى آخر)",
+        "ur": "توضیح المسائل، مسئلہ ۱۶ (ایک مجتہد سے دوسرے کی طرف عدول کا حکم)",
+        "en": "Tawdih al-Masa'il, Ruling 16 (Switching from One Mujtahid to Another)",
+        "es": "Tawdih al-Masa'il, Norma 16 (Cambio de un Mujtahid a Otro)",
+        "hi": "तौज़ीह अल-मसाइल, नियम 16 (एक मुजतहिद से दूसरे की ओर बदलना)"
       },
       "text": {
-        "fa": "مسأله ۱۴۷۴: خمس در هفت چیز واجب است: ۱. منافع کسب و کار، ۲. معدن، ۳. گنج، ۴. مال حلال مخلوط به حرام، ۵. جواهرات غواصی، ۶. غنیمت جنگی، ۷. زمینی که کافر ذمّی از مسلمان می‌خرد (بنابر احتیاط واجب).\nمسأله ۱۵۲۱: هرگاه بچّه صغیر درآمدی داشته باشد و از هزینه سال او اضافه بماند، بنابر احتیاط واجب باید بعد از آنکه بالغ شد خودش خمس آن را بدهد.\nمسأله ۱۵۲۸: در معدن، در صورتی که استخراج‌کننده کودک باشد ولیّ او خمس آن را می‌پردازد.",
-        "ar": "مسألة ١٤٧٤: يجب الخمس في سبعة أشياء: ١. أرباح المكاسب، ٢. المعدن، ٣. الكنز، ٤. المال الحلال المختلط بالحرام، ٥. جواهر الغوص، ٦. غنيمة الحرب، ٧. الأرض التي يشتريها الكافر الذمي من المسلم (على الأحوط وجوباً).\nمسألة ١٥٢١: إذا كان للصغير دخل وفاض عن نفقة سنته، فعلى الأحوط وجوباً أن يخرج هو بنفسه خمسه بعد بلوغه.\nمسألة ١٥٢٨: في المعدن، إذا كان المستخرج صغيراً يخرج وليّه خمسه.",
-        "en": "Ruling 1474: Khums is obligatory in seven things: 1. Business earnings, 2. Mines, 3. Treasure, 4. Halal wealth mixed with Haram, 5. Diving gems, 6. War booty, 7. Land bought by a Dhimmi from a Muslim (by obligatory precaution).\nRuling 1521: If a minor has surplus income over annual expenses, by obligatory precaution they must pay its Khums after puberty.\nRuling 1528: For a mine extracted by a minor, the guardian pays its Khums.",
-        "ur": "مسئلہ ۱۴۷۴: سات چیزوں میں خمس واجب ہے: ۱. کاروباری منافع، ۲. معدن، ۳. خزانہ، ۴. حرام سے ملا حلال مال، ۵. غواصی کے جواہرات، ۶. غنیمتِ جنگ، ۷. وہ زمین جو کافرِ ذمی مسلمان سے خریدے (بنا بر احتیاطِ واجب)۔\nمسئلہ ۱۵۲۱: نابالغ بچے کی سالانہ زائد آمدنی کا خمس بنا بر احتیاطِ واجب بالغ ہونے کے بعد خود اس پر ہے۔\nمسئلہ ۱۵۲۸: معدن اگر بچہ نکالے تو اس کا ولی خمس ادا کرے۔",
-        "es": "Norma 1474: El Jums obliga en siete cosas: 1. Ganancias comerciales, 2. Minas, 3. Tesoro, 4. Halal mezclado con haram, 5. Gemas de buceo, 6. Botín de guerra, 7. Tierra comprada por un Dhimmi a un musulmán (precaución obligatoria).\nNorma 1521: Los ingresos excedentes de un menor obligan al propio menor tras la pubertad por precaución obligatoria.\nNorma 1528: En minas extraídas por un menor, paga el tutor.",
-        "hi": "नियम 1474: सात चीज़ों पर खुम्स अनिवार्य है: 1. व्यावसायिक लाभ, 2. खदान, 3. ख़ज़ाना, 4. हराम से मिला हलाल धन, 5. गोताखोरी रत्न, 6. युद्ध लूट, 7. ज़िम्मी द्वारा मुसलमान से खरीदी भूमि (एहतियात-ए-वाजिब)।\nनियम 1521: नाबालिग की अतिरिक्त आय पर एहतियात-ए-वाजिब से बालिग होने पर स्वयं खुम्स दे। नियम 1528: बच्चे द्वारा निकाली खदान पर अभिभावक खुम्स दे।"
+        "fa": "مسأله ۱۶: عدول از مجتهدی به مجتهد دیگر بنابر احتیاط واجب جایز نیست مگر آنکه مجتهد دوم اعلم باشد.",
+        "ar": "مسألة ١٦: لا يجوز العدول من مجتهد إلى آخر على الأحوط وجوباً إلا إذا كان الثاني أعلم.",
+        "ur": "مسئلہ ۱۶: ایک مجتہد سے دوسرے کی طرف عدول بنا بر احتیاطِ واجب جائز نہیں مگر دوسرا اعلم ہو۔",
+        "en": "Ruling 16: Switching from one Mujtahid to another is impermissible by obligatory precaution unless the second is more knowledgeable.",
+        "es": "Norma 16: Cambiar de Mujtahid no es lícito por precaución obligatoria salvo que el segundo sea más sabio.",
+        "hi": "नियम 16: एक मुजतहिद से दूसरे की ओर बदलना एहतियात-ए-वाजिब से अनुचित है जब तक दूसरा अधिक ज्ञानी न हो।"
+      }
+    },
+    {
+      "id": "mk_01a",
+      "nums": [
+        "1474"
+      ],
+      "cat": "cat_owner",
+      "type": "mixed",
+      "num": {
+        "fa": "توضیح‌المسائل، مسأله ۱۴۷۴ (موارد هفت‌گانه خمس)",
+        "ar": "توضيح المسائل، مسألة ١٤٧٤ (موارد الخمس السبعة)",
+        "ur": "توضیح المسائل، مسئلہ ۱۴۷۴ (خمس کے سات موارد)",
+        "en": "Tawdih al-Masa'il, Ruling 1474 (Seven Categories of Khums)",
+        "es": "Tawdih al-Masa'il, Norma 1474 (Siete Categorías del Jums)",
+        "hi": "तौज़ीह अल-मसाइल, नियम 1474 (खुम्स की सात श्रेणियाँ)"
+      },
+      "text": {
+        "fa": "مسأله ۱۴۷۴: خمس در هفت چیز واجب است: ۱. منافع کسب و کار، ۲. معدن، ۳. گنج، ۴. مال حلال مخلوط به حرام، ۵. جواهرات غواصی، ۶. غنیمت جنگی، ۷. زمینی که کافر ذمّی از مسلمان می‌خرد (بنابر احتیاط واجب).",
+        "ar": "مسألة ١٤٧٤: يجب الخمس في سبعة أشياء: ١. أرباح المكاسب، ٢. المعدن، ٣. الكنز، ٤. المال الحلال المختلط بالحرام، ٥. جواهر الغوص، ٦. غنيمة الحرب، ٧. الأرض التي يشتريها الكافر الذمي من المسلم (على الأحوط وجوباً).",
+        "ur": "مسئلہ ۱۴۷۴: سات چیزوں میں خمس واجب ہے: ۱. کاروباری منافع، ۲. معدن، ۳. خزانہ، ۴. حرام سے ملا حلال مال، ۵. غواصی کے جواہرات، ۶. غنیمتِ جنگ، ۷. وہ زمین جو کافرِ ذمی مسلمان سے خریدے (بنا بر احتیاطِ واجب)۔",
+        "en": "Ruling 1474: Khums is obligatory in seven things: 1. Business earnings, 2. Mines, 3. Treasure, 4. Halal wealth mixed with Haram, 5. Diving gems, 6. War booty, 7. Land bought by a Dhimmi from a Muslim (by obligatory precaution).",
+        "es": "Norma 1474: El Jums obliga en siete cosas: 1. Ganancias comerciales, 2. Minas, 3. Tesoro, 4. Halal mezclado con haram, 5. Gemas de buceo, 6. Botín de guerra, 7. Tierra comprada por un Dhimmi a un musulmán (precaución obligatoria).",
+        "hi": "नियम 1474: सात चीज़ों पर खुम्स अनिवार्य है: 1. व्यावसायिक लाभ, 2. खदान, 3. ख़ज़ाना, 4. हराम से मिला हलाल धन, 5. गोताखोरी रत्न, 6. युद्ध लूट, 7. ज़िम्मी द्वारा मुसलमान से खरीदी भूमि (एहतियात-ए-वाजिब)।"
+      }
+    },
+    {
+      "id": "mk_01b",
+      "nums": [
+        "1521"
+      ],
+      "cat": "cat_owner",
+      "type": "ihtiyat",
+      "num": {
+        "fa": "توضیح‌المسائل، مسأله ۱۵۲۱ (خمس درآمد کودک صغیر پس از بلوغ)",
+        "ar": "توضيح المسائل، مسألة ١٥٢١ (خمس دخل الصغير بعد البلوغ)",
+        "ur": "توضیح المسائل، مسئلہ ۱۵۲۱ (نابالغ بچے کی آمدنی کا خمس بلوغ کے بعد)",
+        "en": "Tawdih al-Masa'il, Ruling 1521 (Khums on Minor's Surplus Income After Puberty)",
+        "es": "Tawdih al-Masa'il, Norma 1521 (Jums del Menor tras la Pubertad)",
+        "hi": "तौज़ीह अल-मसाइल, नियम 1521 (नाबालिग की अतिरिक्त आय का खुम्स बालिग होने पर)"
+      },
+      "text": {
+        "fa": "مسأله ۱۵۲۱: هرگاه بچّه صغیر درآمدی داشته باشد و از هزینه سال او اضافه بماند، بنابر احتیاط واجب باید بعد از آنکه بالغ شد خودش خمس آن را بدهد.",
+        "ar": "مسألة ١٥٢١: إذا كان للصغير دخل وفاض عن نفقة سنته، فعلى الأحوط وجوباً أن يخرج هو بنفسه خمسه بعد بلوغه.",
+        "ur": "مسئلہ ۱۵۲۱: نابالغ بچے کی سالانہ زائد آمدنی کا خمس بنا بر احتیاطِ واجب بالغ ہونے کے بعد خود اس پر ہے۔",
+        "en": "Ruling 1521: If a minor has surplus income over annual expenses, by obligatory precaution they must pay its Khums after puberty.",
+        "es": "Norma 1521: Los ingresos excedentes de un menor obligan al propio menor tras la pubertad por precaución obligatoria.",
+        "hi": "नियम 1521: नाबालिग की अतिरिक्त आय पर एहतियात-ए-वाजिब से बालिग होने पर स्वयं खुम्स दे।"
+      }
+    },
+    {
+      "id": "mk_01c",
+      "nums": [
+        "1528"
+      ],
+      "cat": "cat_owner",
+      "type": "fatwa",
+      "num": {
+        "fa": "توضیح‌المسائل، مسأله ۱۵۲۸ (خمس معدن استخراج‌شده توسط کودک)",
+        "ar": "توضيح المسائل، مسألة ١٥٢٨ (خمس المعدن المستخرج من قِبل الصغير)",
+        "ur": "توضیح المسائل، مسئلہ ۱۵۲۸ (بچے کے نکالے ہوئے معدن کا خمس)",
+        "en": "Tawdih al-Masa'il, Ruling 1528 (Khums on Minerals Extracted by a Minor)",
+        "es": "Tawdih al-Masa'il, Norma 1528 (Jums de Minas Extraídas por un Menor)",
+        "hi": "तौज़ीह अल-मसाइल, नियम 1528 (बच्चे द्वारा निकाली गई खदान का खुम्स)"
+      },
+      "text": {
+        "fa": "مسأله ۱۵۲۸: در معدن، در صورتی که استخراج‌کننده کودک باشد ولیّ او خمس آن را می‌پردازد.",
+        "ar": "مسألة ١٥٢٨: في المعدن، إذا كان المستخرج صغيراً يخرج وليّه خمسه.",
+        "ur": "مسئلہ ۱۵۲۸: معدن اگر بچہ نکالے تو اس کا ولی خمس ادا کرے۔",
+        "en": "Ruling 1528: For a mine extracted by a minor, the guardian pays its Khums.",
+        "es": "Norma 1528: En minas extraídas por un menor, paga el tutor.",
+        "hi": "नियम 1528: बच्चे द्वारा निकाली खदान पर अभिभावक खुम्स दे।"
       }
     },
     {
@@ -736,88 +801,150 @@ window.MARJA_BANKS.makarem = {
       }
     },
     {
-      "id": "mk_03",
-      "group": "exemptions",
-      "cat": "cat_income",
-      "type": "ihtiyat",
-      "vol": 1,
+      "id": "mk_03a",
       "nums": [
-        "1475",
         "1476",
-        "1477",
         "1478",
         "1479"
       ],
+      "cat": "cat_income",
+      "type": "fatwa",
       "num": {
-        "fa": "توضیح‌المسائل، مسائل ۱۴۷۵ تا ۱۴۷۹ (درآمد کسب، وام، ارث، هدیه، وقف خاص و خمس/زکات)",
-        "ar": "توضيح المسائل، المسائل ١٤٧٥ إلى ١٤٧٩ (أرباح الكسب، القرض، الإرث، الهدية، الوقف الخاص والخمس/الزكاة)",
-        "en": "Tawdih al-Masa'il, Rulings 1475–1479 (Income, Loans, Inheritance, Gifts, Specific Waqf & Khums/Zakat)",
-        "ur": "توضیح المسائل، مسائل ۱۴۷۵ تا ۱۴۷۹ (آمدنی، قرض، میراث، ہدیہ، وقفِ خاص و خمس/زکوٰۃ)",
-        "es": "Tawdih al-Masa'il, Normas 1475–1479 (Ingresos, Préstamos, Herencia, Regalos, Waqf y Jums/Zakat)",
-        "hi": "तौज़ीह अल-मसाइल, नियम 1475–1479 (आय, ऋण, विरासत, उपहार, वक़्फ़ व खुम्स/ज़कात)"
+        "fa": "توضیح‌المسائل، مسائل ۱۴۷۶، ۱۴۷۸ و ۱۴۷۹ (وام، ارث متوقع، وقف خاص و خمس/زکات دریافتی)",
+        "ar": "توضيح المسائل، المسائل ١٤٧٦ و١٤٧٨ و١٤٧٩ (القرض والإرث والوقف الخاص والخمس والزكاة)",
+        "ur": "توضیح المسائل، مسائل ۱۴۷۶، ۱۴۷۸ و ۱۴۷۹ (قرض، ارث، وقفِ خاص اور خمس/زکوٰۃ)",
+        "en": "Tawdih al-Masa'il, Rulings 1476, 1478 & 1479 (Loans, Expected Inheritance, Specific Waqf & Khums/Zakat)",
+        "es": "Tawdih al-Masa'il, Normas 1476, 1478 y 1479 (Préstamos, Herencia, Waqf Privado y Jums/Zakat)",
+        "hi": "तौज़ीह अल-मसाइल, नियम 1476, 1478 व 1479 (ऋण, अपेक्षित विरासत, निजी वक़्फ़ व खुम्स/ज़कात)"
       },
       "text": {
-        "fa": "مسأله ۱۴۷۶: وام و ارث مشمول خمس نیست مگر بداند میّت خمس آن را نداده یا بدهکار خمس است.\nمسأله ۱۴۷۷: اگر کسی چیزی به او ببخشد (هدیه) یا ارثی از خویشاوند دور بدون انتظار به او برسد و از مخارج سال زیاد آید، احتیاط واجب آن است که خمس آن را بپردازد.\nمسأله ۱۴۷۸: درآمد ملک وقف خاص (مثلاً برای اولاد) اگر از مخارج سال زیاد آید خمس دارد.\nمسأله ۱۴۷۹: خمس و زکات دریافتی مستحق خمس ندارد، ولی منافع بعدی آن (مانند میوه درخت) اگر زیاد آید خمس دارد.",
-        "ar": "مسألة ١٤٧٦: لا خمس في القرض والإرث إلا إذا علم أن الميت لم يخرج خمسه أو كان مديناً بالخمس.\nمسألة ١٤٧٧: إذا وهبه أحد شيئاً (هدية) أو وصل إليه إرث غير متوقع من قريب بعيد وفاض عن مؤونة سنته، فالأحوط وجوباً إخراج خمسه.\nمسألة ١٤٧٨: عائد الملك الموقوف وقفاً خاصاً (مثلاً للأولاد) فيه الخمس إن فاض عن مؤونة السنة.\nمسألة ١٤٧٩: لا خمس في الخمس والزكاة المستلمة للمستحق، لكن أرباحهما اللاحقة (كثمرة الشجرة) فيها الخمس إن فاضت.",
-        "en": "Ruling 1476: Loans and inheritance have no Khums unless one knows the deceased did not pay Khums on it or owed Khums.\nRuling 1477: If one receives a gift or unexpected inheritance from a distant relative and it exceeds annual expenses, by obligatory precaution Khums must be paid.\nRuling 1478: Income from a private Waqf (e.g., for children) incurs Khums if surplus.\nRuling 1479: Khums and Zakat received by eligible recipients carry no Khums, though subsequent yields (e.g., fruit of a tree) do if surplus.",
-        "ur": "مسئلہ ۱۴۷۶: قرض اور میراث پر خمس نہیں مگر علم ہو کہ میت نے اس کا خمس نہیں دیا یا خمس کا مقروض ہے۔\nمسئلہ ۱۴۷۷: ہدیہ یا دور کے رشتہ دار سے غیر متوقع میراث اگر سالانہ خرچ سے بچ جائے تو بنا بر احتیاطِ واجب خمس ادا کرے۔\nمسئلہ ۱۴۷۸: وقفِ خاص (مثلاً اولاد کے لیے) کی آمدنی زائد ہو تو خمس ہے۔\nمسئلہ ۱۴۷۹: مستحق کو ملنے والے خمس و زکوٰۃ پر خمس نہیں، مگر ان کے بعد کے منافع (جیسے درخت کا پھل) زائد ہوں تو خمس ہے۔",
-        "es": "Norma 1476: Préstamos y herencia están exentos salvo que se sepa que el fallecido debía Jums.\nNorma 1477: Regalos o herencias inesperadas de parientes lejanos que sobren al cierre tributan por precaución obligatoria.\nNorma 1478: Ingresos excedentes de un Waqf privado tributan.\nNorma 1479: Jums y Zakat recibidos no tienen Jums, pero sus frutos posteriores excedentes sí.",
-        "hi": "नियम 1476: ऋण और विरासत पर खुम्स नहीं जब तक ज्ञात न हो कि मृतक पर खुम्स बकाया था।\nनियम 1477: उपहार या दूर के रिश्तेदार से अप्रत्याशित विरासत वर्षांत पर शेष हो तो एहतियात-ए-वाजिब से खुम्स दे।\nनियम 1478: निजी वक़्फ़ की अतिरिक्त आय खुम्स योग्य है। नियम 1479: पात्र को मिला खुम्स/ज़कात मुक्त है, पर उसके बाद के लाभ (जैसे पेड़ के फल) अतिरिक्त होने पर खुम्स योग्य हैं।"
+        "fa": "مسأله ۱۴۷۶: وام و ارث مشمول خمس نیست مگر بداند میّت خمس آن را نداده یا بدهکار خمس است.\nمسأله ۱۴۷۸: درآمد ملک وقف خاص (مثلاً برای اولاد) اگر از مخارج سال زیاد آید خمس دارد.\nمسأله ۱۴۷۹: خمس و زکات دریافتی مستحق خمس ندارد، ولی منافع بعدی آن (مانند میوه درخت) اگر زیاد آید خمس دارد.",
+        "ar": "مسألة ١٤٧٦: لا خمس في القرض والإرث إلا إذا علم أن الميت لم يخرج خمسه أو كان مديناً بالخمس.\nمسألة ١٤٧٨: عائد الملك الموقوف وقفاً خاصاً (مثلاً للأولاد) فيه الخمس إن فاض عن مؤونة السنة.\nمسألة ١٤٧٩: لا خمس في الخمس والزكاة المستلمة للمستحق، لكن أرباحهما اللاحقة (كثمرة الشجرة) فيها الخمس إن فاضت.",
+        "ur": "مسئلہ ۱۴۷۶: قرض اور میراث پر خمس نہیں مگر علم ہو کہ میت نے اس کا خمس نہیں دیا یا خمس کا مقروض ہے۔\nمسئلہ ۱۴۷۸: وقفِ خاص (مثلاً اولاد کے لیے) کی آمدنی زائد ہو تو خمس ہے۔\nمسئلہ ۱۴۷۹: مستحق کو ملنے والے خمس و زکوٰۃ پر خمس نہیں، مگر ان کے بعد کے منافع (جیسے درخت کا پھل) زائد ہوں تو خمس ہے۔",
+        "en": "Ruling 1476: Loans and inheritance have no Khums unless one knows the deceased did not pay Khums on it or owed Khums.\nRuling 1478: Income from a private Waqf (e.g., for children) incurs Khums if surplus.\nRuling 1479: Khums and Zakat received by eligible recipients carry no Khums, though subsequent yields (e.g., fruit of a tree) do if surplus.",
+        "es": "Norma 1476: Préstamos y herencia están exentos salvo que se sepa que el fallecido debía Jums.\nNorma 1478: Ingresos excedentes de un Waqf privado tributan.\nNorma 1479: Jums y Zakat recibidos no tienen Jums, pero sus frutos posteriores excedentes sí.",
+        "hi": "नियम 1476: ऋण और विरासत पर खुम्स नहीं जब तक ज्ञात न हो कि मृतक पर खुम्स बकाया था।\nनियम 1478: निजी वक़्फ़ की अतिरिक्त आय खुम्स योग्य है।\nनियम 1479: पात्र को मिला खुम्स/ज़कात मुक्त है, पर उसके बाद के लाभ (जैसे पेड़ के फल) अतिरिक्त होने पर खुम्स योग्य हैं।"
       }
     },
     {
-      "id": "mk_04",
-      "group": "exemptions",
+      "id": "mk_03b",
+      "nums": [
+        "1477"
+      ],
       "cat": "cat_income",
       "type": "ihtiyat",
-      "vol": 1,
-      "nums": [
-        "1524",
-        "1525",
-        "201"
-      ],
       "num": {
-        "fa": "توضیح‌المسائل (م ۱۵۲۴، ۱۵۲۵)، کتاب خمس (م ۲۰۱) و استفتائات (بازنشستگی، جوایز، مهریه و دیه)",
-        "ar": "توضيح المسائل (م ١٥٢٤ و١٥٢٥)، كتاب الخمس (م ٢٠١) والاستفتاءات (التقاعد، الجوائز، المهر والدية)",
-        "en": "Tawdih al-Masa'il (Rulings 1524–1525), Book of Khums (201) & Istifta'at (Retirement, Prizes, Mahr & Diyah)",
-        "ur": "توضیح المسائل (م ۱۵۲۴، ۱۵۲۵)، کتاب خمس (م ۲۰۱) و استفتائات (پنشن، انعامات، مہر و دیت)",
-        "es": "Tawdih al-Masa'il (1524–1525), Libro del Jums (201) e Istifta'at (Jubilación, Premios, Mahr y Diyah)",
-        "hi": "तौज़ीह अल-मसाइल (1524–1525), निर्देश 201 व इस्तिफ़्ताआत (पेंशन, पुरस्कार, मेहर व दियत)"
+        "fa": "توضیح‌المسائل، مسأله ۱۴۷۷ (هدیه و ارث غیرمتوقع از خویشاوند دور)",
+        "ar": "توضيح المسائل، مسألة ١٤٧٧ (الهدية والإرث غير المتوقع من قريب بعيد)",
+        "ur": "توضیح المسائل، مسئلہ ۱۴۷۷ (ہدیہ اور دور کے رشتہ دار سے غیر متوقع میراث)",
+        "en": "Tawdih al-Masa'il, Ruling 1477 (Gifts & Unexpected Inheritance from Distant Relative)",
+        "es": "Tawdih al-Masa'il, Norma 1477 (Regalos y Herencia Inesperada de Pariente Lejano)",
+        "hi": "तौज़ीह अल-मसाइल, नियम 1477 (उपहार और दूर के रिश्तेदार से अप्रत्याशित विरासत)"
       },
       "text": {
-        "fa": "مسأله ۱۵۲۴: حقوق بازنشستگی، بازخرید کار و پاداش پایان خدمت جزء درآمد همان سال محسوب می‌شود و اگر تا آخر سال باقی بماند خمس دارد.\nمسأله ۱۵۲۵: جوایزی که به پس‌اندازها بدون قرارداد تعلق می‌گیرد حلال است و بنابر احتیاط واجب با گذشتن سال خمس آن واجب می‌شود.\nکتاب خمس دستور مهم اسلامی م ۲۰۱ و استفتائات: به مهریه، شیربها و دیه دریافتی خمس تعلق نمی‌گیرد.",
-        "ar": "مسألة ١٥٢٤: راتب التقاعد ومبلغ إنهاء الخدمة ومكافأة نهاية الخدمة تُعدّ من أرباح تلك السنة وفيها الخمس إن بقيت حتى آخر السنة.\nمسألة ١٥٢٥: الجوائز التي تُمنح للمدخرات دون اشتراط في العقد حلال، وعلى الأحوط وجوباً يجب خمسها بمرور السنة.\nكتاب الخمس م ٢٠١ والاستفتاءات: لا يتعلق الخمس بالمهر والشيربها والدية المستلمة.",
-        "en": "Ruling 1524: Retirement pension, buyout pay, and end-of-service gratuity count as that year's income and incur Khums if remaining at year-end.\nRuling 1525: Non-contractual savings prizes are halal and by obligatory precaution incur Khums after a year.\nKhums Key Directive 201 & Istifta'at: Mahr, Shirbaha, and received Diyah carry no Khums.",
-        "ur": "مسئلہ ۱۵۲۴: پنشن، بازخرید اور ریٹائرمنٹ بونس اسی سال کی آمدنی ہیں اور سال کے آخر تک بچ جائیں تو خمس ہے۔\nمسئلہ ۱۵۲۵: بغیر قرارداد بچتوں پر ملنے والے انعامات حلال ہیں اور بنا بر احتیاطِ واجب سال گزرنے پر خمس واجب ہے۔\nکتاب خمس م ۲۰۱ و استفتائات: مہر، شیربہا اور دیت پر خمس نہیں۔",
-        "es": "Norma 1524: Pensión, liquidación y bono de fin de servicio son ingresos del año y tributan si sobran al cierre.\nNorma 1525: Premios de ahorro sin contrato previo son halal y tributan al año por precaución obligatoria.\nDirectriz 201 e Istifta'at: Mahr, Shirbaha y Diyah están exentos.",
-        "hi": "नियम 1524: पेंशन, बायआउट और सेवानिवृत्ति बोनस उस वर्ष की आय हैं और वर्षांत पर शेष हों तो खुम्स योग्य हैं।\nनियम 1525: बिना पूर्व अनुबंध के बचत पुरस्कार हलाल हैं और एहतियात-ए-वाजिब से वर्ष बीतने पर खुम्स योग्य हैं।\nनिर्देश 201 व इस्तिफ़्ताआत: मेहर, शीरबहा और प्राप्त दियत पर खुम्स नहीं।"
+        "fa": "مسأله ۱۴۷۷: اگر کسی چیزی به او ببخشد (هدیه) یا ارثی از خویشاوند دور بدون انتظار به او برسد و از مخارج سال زیاد آید، احتیاط واجب آن است که خمس آن را بپردازد.",
+        "ar": "مسألة ١٤٧٧: إذا وهبه أحد شيئاً (هدية) أو وصل إليه إرث غير متوقع من قريب بعيد وفاض عن مؤونة سنته، فالأحوط وجوباً إخراج خمسه.",
+        "ur": "مسئلہ ۱۴۷۷: ہدیہ یا دور کے رشتہ دار سے غیر متوقع میراث اگر سالانہ خرچ سے بچ جائے تو بنا بر احتیاطِ واجب خمس ادا کرے۔",
+        "en": "Ruling 1477: If one receives a gift or unexpected inheritance from a distant relative and it exceeds annual expenses, by obligatory precaution Khums must be paid.",
+        "es": "Norma 1477: Regalos o herencias inesperadas de parientes lejanos que sobren al cierre tributan por precaución obligatoria.",
+        "hi": "नियम 1477: उपहार या दूर के रिश्तेदार से अप्रत्याशित विरासत वर्षांत पर शेष हो तो एहतियात-ए-वाजिब से खुम्स दे।"
       }
     },
     {
-      "id": "mk_05",
-      "group": "maunah_subsidy",
-      "cat": "cat_maunah",
-      "type": "ihtiyat",
-      "vol": 1,
+      "id": "mk_04a",
       "nums": [
-        "278499",
-        "278500"
+        "1524",
+        "201"
       ],
+      "cat": "cat_income",
+      "type": "fatwa",
       "num": {
-        "fa": "استفتائات رسمی makarem.ir (خمس یارانه نقدی و سهام عدالت و بخشش آن)",
-        "ar": "الاستفتاءات الرسمية makarem.ir (خمس الإعانة النقدية وأسهم العدالة وإسقاطه)",
-        "en": "Official Istifta'at makarem.ir (Cash Subsidies, Justice Shares & Forgiveness)",
-        "ur": "سرکاری استفتائات makarem.ir (نقد سبسڈی اور سہامِ عدالت کا خمس اور معافی)",
-        "es": "Istifta'at Oficiales makarem.ir (Subsidios en Efectivo, Acciones de Justicia y Condonación)",
-        "hi": "आधिकारिक इस्तिफ़्ताआत makarem.ir (नकद सब्सिडी, जस्टिस शेयर व माफ़ी)"
+        "fa": "توضیح‌المسائل (م ۱۵۲۴) و کتاب خمس (م ۲۰۱) — بازنشستگی، پاداش پایان خدمت، مهریه و دیه",
+        "ar": "توضيح المسائل (م ١٥٢٤) وكتاب الخمس (م ٢٠١) — التقاعد ومكافأة نهاية الخدمة والمهر والدية",
+        "ur": "توضیح المسائل (م ۱۵۲۴) و کتاب خمس (م ۲۰۱) — پنشن، ریٹائرمنٹ بونس، مہر و دیت",
+        "en": "Tawdih al-Masa'il (1524) & Khums Directive (201) — Retirement, Gratuity, Mahr & Diyah",
+        "es": "Tawdih al-Masa'il (1524) y Directriz (201) — Jubilación, Bonos, Mahr y Diyah",
+        "hi": "तौज़ीह अल-मसाइल (1524) व निर्देश (201) — पेंशन, सेवानिवृत्ति बोनस, मेहर व दियत"
       },
       "text": {
-        "fa": "خمس یارانه: یارانه‌ها در حکم هدیه هستند و اگر سال خمسی بر آن بگذرد بنابر احتیاط واجب خمس دارد، ولی با توجه به هزینه‌های بالای زندگی قشرهای ضعیف و متوسط و برای رعایت حال افراد خمس آن را می‌بخشیم.\nخمس سهام عدالت: آن مقدار از سهام عدالت که متعلق به شخص و قابل خرید و فروش باشد یا سود آن پس از وصول و گذشت سال خمسی خمس دارد، ولی کسانی که در مشقت هستند خمسشان را می‌بخشیم.",
-        "ar": "خمس الإعانة النقدية: الإعانات بحكم الهدية، وإذا مرّت عليها السنة الخمسية ففيها الخمس على الأحوط وجوباً، لكن نظراً لارتفاع تكاليف المعيشة للطبقتين الضعيفة والمتوسطة ومراعاةً لأحوالهم فإننا نُسامح ونُعفيهم من خمسها.\nخمس أسهم العدالة: المقدار المملوك للشخص والقابل للبيع والشراء من أسهم العدالة أو أرباحها بعد القبض ومرور السنة فيه الخمس، لكن نُعفي من يعاني من ضيق مالي من خمسها.",
-        "en": "Cash Subsidies: Subsidies carry the ruling of gifts and incur Khums after a year by obligatory precaution; however, due to high living costs for lower and middle-income groups, we forgive their Khums.\nJustice Shares: Owned, sellable Justice Shares or received dividends passing a Khums year incur Khums, but we forgive it for those experiencing financial hardship.",
-        "ur": "خمسِ سبسڈی: سبسڈی ہدیے کے حکم میں ہے اور سال گزرنے پر احتیاطِ واجب سے خمس ہے، مگر کمزور اور متوسط طبقے کے بلند اخراجات کے پیشِ نظر ہم ان کا خمس معاف کرتے ہیں۔\nسہامِ عدالت: جو حصہ فرد کی ملکیت و قابلِ فروخت ہو یا وصول شدہ منافع سال گزرنے پر قابلِ خمس ہے، مگر مالی تنگی والوں کا خمس ہم معاف کرتے ہیں۔",
-        "es": "Subsidios en efectivo: Tienen norma de regalo y tributan al año por precaución obligatoria, pero ante el alto costo de vida los condonamos para clases bajas y medias.\nAcciones de Justicia: La parte vendible o dividendos cobrados tras un año tributan, pero los condonamos para quienes enfrentan dificultad económica.",
-        "hi": "नकद सब्सिडी: उपहार के नियम में है और वर्ष बीतने पर एहतियात-ए-वाजिब से खुम्स है, पर निम्न व मध्यम वर्ग के उच्च खर्चों के कारण हम उनका खुम्स माफ़ करते हैं।\nजस्टिस शेयर: बिक्री योग्य हिस्सा या प्राप्त लाभांश वर्ष बीतने पर खुम्स योग्य है, पर आर्थिक कठिनाई वालों का खुम्स हम माफ़ करते हैं।"
+        "fa": "مسأله ۱۵۲۴: حقوق بازنشستگی، بازخرید کار و پاداش پایان خدمت جزء درآمد همان سال محسوب می‌شود و اگر تا آخر سال باقی بماند خمس دارد.\nکتاب خمس دستور مهم اسلامی م ۲۰۱ و استفتائات: به مهریه، شیربها و دیه دریافتی خمس تعلق نمی‌گیرد.",
+        "ar": "مسألة ١٥٢٤: راتب التقاعد ومبلغ إنهاء الخدمة ومكافأة نهاية الخدمة تُعدّ من أرباح تلك السنة وفيها الخمس إن بقيت حتى آخر السنة.\nكتاب الخمس م ٢٠١ والاستفتاءات: لا يتعلق الخمس بالمهر والشيربها والدية المستلمة.",
+        "ur": "مسئلہ ۱۵۲۴: پنشن، بازخرید اور ریٹائرمنٹ بونس اسی سال کی آمدنی ہیں اور سال کے آخر تک بچ جائیں تو خمس ہے۔\nکتاب خمس م ۲۰۱ و استفتائات: مہر، شیربہا اور دیت پر خمس نہیں۔",
+        "en": "Ruling 1524: Retirement pension, buyout pay, and end-of-service gratuity count as that year's income and incur Khums if remaining at year-end.\nKhums Key Directive 201 & Istifta'at: Mahr, Shirbaha, and received Diyah carry no Khums.",
+        "es": "Norma 1524: Pensión, liquidación y bono de fin de servicio son ingresos del año y tributan si sobran al cierre.\nDirectriz 201 e Istifta'at: Mahr, Shirbaha y Diyah están exentos.",
+        "hi": "नियम 1524: पेंशन, बायआउट और सेवानिवृत्ति बोनस उस वर्ष की आय हैं और वर्षांत पर शेष हों तो खुम्स योग्य हैं।\nनिर्देश 201 व इस्तिफ़्ताआत: मेहर, शीरबहा और प्राप्त दियत पर खुम्स नहीं।"
+      }
+    },
+    {
+      "id": "mk_04b",
+      "nums": [
+        "1525"
+      ],
+      "cat": "cat_income",
+      "type": "ihtiyat",
+      "num": {
+        "fa": "توضیح‌المسائل، مسأله ۱۵۲۵ (جوایز پس‌انداز بانکی بدون قرارداد)",
+        "ar": "توضيح المسائل، مسألة ١٥٢٥ (جوائز المدخرات المصرفية دون اشتراط)",
+        "ur": "توضیح المسائل، مسئلہ ۱۵۲۵ (بغیر قرارداد بینک بچت انعامات)",
+        "en": "Tawdih al-Masa'il, Ruling 1525 (Non-Contractual Bank Savings Prizes)",
+        "es": "Tawdih al-Masa'il, Norma 1525 (Premios de Ahorro Bancario sin Contrato)",
+        "hi": "तौज़ीह अल-मसाइल, नियम 1525 (बिना अनुबंध बैंक बचत पुरस्कार)"
+      },
+      "text": {
+        "fa": "مسأله ۱۵۲۵: جوایزی که به پس‌اندازها بدون قرارداد تعلق می‌گیرد حلال است و بنابر احتیاط واجب با گذشتن سال خمس آن واجب می‌شود.",
+        "ar": "مسألة ١٥٢٥: الجوائز التي تُمنح للمدخرات دون اشتراط في العقد حلال، وعلى الأحوط وجوباً يجب خمسها بمرور السنة.",
+        "ur": "مسئلہ ۱۵۲۵: بغیر قرارداد بچتوں پر ملنے والے انعامات حلال ہیں اور بنا بر احتیاطِ واجب سال گزرنے پر خمس واجب ہے۔",
+        "en": "Ruling 1525: Non-contractual savings prizes are halal and by obligatory precaution incur Khums after a year.",
+        "es": "Norma 1525: Premios de ahorro sin contrato previo son halal y tributan al año por precaución obligatoria.",
+        "hi": "नियम 1525: बिना पूर्व अनुबंध के बचत पुरस्कार हलाल हैं और एहतियात-ए-वाजिब से वर्ष बीतने पर खुम्स योग्य हैं।"
+      }
+    },
+    {
+      "id": "mk_05a",
+      "nums": [
+        "یارانه"
+      ],
+      "cat": "cat_maunah",
+      "type": "ihtiyat",
+      "num": {
+        "fa": "استفتاء رسمی (خمس یارانه نقدی و بخشش آن برای قشرهای ضعیف و متوسط)",
+        "ar": "استفتاء رسمي (خمس الإعانة النقدية وإسقاطه للطبقة الضعيفة والمتوسطة)",
+        "ur": "سرکاری استفتاء (نقد سبسڈی کا خمس اور کمزور و متوسط طبقے کے لیے معافی)",
+        "en": "Official Istifta' (Cash Subsidies & Forgiveness for Lower/Middle Income)",
+        "es": "Istifta' Oficial (Subsidios en Efectivo y Condonación para Clases Bajas/Medias)",
+        "hi": "आधिकारिक इस्तिफ़्ता (नकद सब्सिडी और निम्न/मध्यम वर्ग के लिए माफ़ी)"
+      },
+      "text": {
+        "fa": "خمس یارانه: یارانه‌ها در حکم هدیه هستند و اگر سال خمسی بر آن بگذرد بنابر احتیاط واجب خمس دارد، ولی با توجه به هزینه‌های بالای زندگی قشرهای ضعیف و متوسط و برای رعایت حال افراد خمس آن را می‌بخشیم.",
+        "ar": "خمس الإعانة النقدية: الإعانات بحكم الهدية، وإذا مرّت عليها السنة الخمسية ففيها الخمس على الأحوط وجوباً، لكن نظراً لارتفاع تكاليف المعيشة للطبقتين الضعيفة والمتوسطة ومراعاةً لأحوالهم فإننا نُسامح ونُعفيهم من خمسها.",
+        "ur": "خمسِ سبسڈی: سبسڈی ہدیے کے حکم میں ہے اور سال گزرنے پر احتیاطِ واجب سے خمس ہے، مگر کمزور اور متوسط طبقے کے بلند اخراجات کے پیشِ نظر ہم ان کا خمس معاف کرتے ہیں۔",
+        "en": "Cash Subsidies: Subsidies carry the ruling of gifts and incur Khums after a year by obligatory precaution; however, due to high living costs for lower and middle-income groups, we forgive their Khums.",
+        "es": "Subsidios en efectivo: Tienen norma de regalo y tributan al año por precaución obligatoria, pero ante el alto costo de vida los condonamos para clases bajas y medias.",
+        "hi": "नकद सब्सिडी: उपहार के नियम में है और वर्ष बीतने पर एहतियात-ए-वाजिब से खुम्स है, पर निम्न व मध्यम वर्ग के उच्च खर्चों के कारण हम उनका खुम्स माफ़ करते हैं।"
+      }
+    },
+    {
+      "id": "mk_05b",
+      "nums": [
+        "سهام عدالت"
+      ],
+      "cat": "cat_maunah",
+      "type": "fatwa",
+      "num": {
+        "fa": "استفتاء رسمی (خمس سهام عدالت و بخشش آن برای افراد در مشقت)",
+        "ar": "استفتاء رسمي (خمس أسهم العدالة وإسقاطه لمن يعاني ضيقاً مالياً)",
+        "ur": "سرکاری استفتاء (سہامِ عدالت کا خمس اور مالی تنگی والوں کے لیے معافی)",
+        "en": "Official Istifta' (Justice Shares & Forgiveness for Financial Hardship)",
+        "es": "Istifta' Oficial (Acciones de Justicia y Condonación por Dificultad Económica)",
+        "hi": "आधिकारिक इस्तिफ़्ता (जस्टिस शेयर और आर्थिक कठिनाई वालों के लिए माफ़ी)"
+      },
+      "text": {
+        "fa": "خمس سهام عدالت: آن مقدار از سهام عدالت که متعلق به شخص و قابل خرید و فروش باشد یا سود آن پس از وصول و گذشت سال خمسی خمس دارد، ولی کسانی که در مشقت هستند خمسشان را می‌بخشیم.",
+        "ar": "خمس أسهم العدالة: المقدار المملوك للشخص والقابل للبيع والشراء من أسهم العدالة أو أرباحها بعد القبض ومرور السنة فيه الخمس، لكن نُعفي من يعاني من ضيق مالي من خمسها.",
+        "ur": "سہامِ عدالت: جو حصہ فرد کی ملکیت و قابلِ فروخت ہو یا وصول شدہ منافع سال گزرنے پر قابلِ خمس ہے، مگر مالی تنگی والوں کا خمس ہم معاف کرتے ہیں۔",
+        "en": "Justice Shares: Owned, sellable Justice Shares or received dividends passing a Khums year incur Khums, but we forgive it for those experiencing financial hardship.",
+        "es": "Acciones de Justicia: La parte vendible o dividendos cobrados tras un año tributan, pero los condonamos para quienes enfrentan dificultad económica.",
+        "hi": "जस्टिस शेयर: बिक्री योग्य हिस्सा या प्राप्त लाभांश वर्ष बीतने पर खुम्स योग्य है, पर आर्थिक कठिनाई वालों का खुम्स हम माफ़ करते हैं।"
       }
     },
     {
@@ -851,33 +978,54 @@ window.MARJA_BANKS.makarem = {
       }
     },
     {
-      "id": "mk_07",
-      "group": "maunah_subsidy",
-      "cat": "cat_maunah",
-      "type": "fatwa",
-      "vol": 1,
+      "id": "mk_07a",
       "nums": [
         "1501",
-        "1505",
         "1507",
         "1522",
         "1523"
       ],
+      "cat": "cat_maunah",
+      "type": "fatwa",
       "num": {
-        "fa": "توضیح‌المسائل، مسائل ۱۵۰۱، ۱۵۰۵، ۱۵۰۷، ۱۵۲۲ و ۱۵۲۳ (قبر و کفن، آذوقه، کتاب، پوشاک و وسایل حرام)",
-        "ar": "توضيح المسائل، المسائل ١٥٠١، ١٥٠٥، ١٥٠٧، ١٥٢٢ و١٥٢٣ (القبر والكفن، المؤونة، الكتب، الملابس والمحرمات)",
-        "en": "Tawdih al-Masa'il, Rulings 1501, 1505, 1507, 1522 & 1523 (Grave/Shroud, Provisions, Books, Clothing & Prohibited Items)",
-        "ur": "توضیح المسائل، مسائل ۱۵۰۱، ۱۵۰۵، ۱۵۰۷، ۱۵۲۲ و ۱۵۲۳ (قبر و کفن، راشن، کتب، لباس اور حرام اشیاء)",
-        "es": "Tawdih al-Masa'il, Normas 1501, 1505, 1507, 1522 y 1523 (Tumba/Mortaja, Víveres, Libros, Ropa e Ilícitos)",
-        "hi": "तौज़ीह अल-मसाइल, नियम 1501, 1505, 1507, 1522 व 1523 (कब्र/कफ़न, राशन, पुस्तकें, वस्त्र)"
+        "fa": "توضیح‌المسائل، مسائل ۱۵۰۱، ۱۵۰۷، ۱۵۲۲ و ۱۵۲۳ (قبر و کفن، کتاب، دارو، پوشاک و وسایل حرام)",
+        "ar": "توضيح المسائل، المسائل ١٥٠١ و١٥٠٧ و١٥٢٢ و١٥٢٣ (القبر والكفن والكتب والملابس والمحرمات)",
+        "ur": "توضیح المسائل، مسائل ۱۵۰۱، ۱۵۰۷، ۱۵۲۲ و ۱۵۲۳ (قبر و کفن، کتب، لباس اور حرام اشیاء)",
+        "en": "Tawdih al-Masa'il, Rulings 1501, 1507, 1522 & 1523 (Grave/Shroud, Books, Clothing & Prohibited Items)",
+        "es": "Tawdih al-Masa'il, Normas 1501, 1507, 1522 y 1523 (Tumba/Mortaja, Libros, Ropa e Ilícitos)",
+        "hi": "तौज़ीह अल-मसाइल, नियम 1501, 1507, 1522 व 1523 (कब्र/कफ़न, पुस्तकें, वस्त्र व निषिद्ध वस्तुएँ)"
       },
       "text": {
-        "fa": "مسأله ۱۵۰۱: قبر یا کفن که از قبل تهیه کنند با گذشت سال خمس دارد.\nمسأله ۱۵۰۵: آذوقه اضافی در آخر سال به قیمت آخر سال خمس دارد (احتیاط این است حتی مواد غذایی مختصر را حساب کند).\nمسأله ۱۵۰۷: کتاب‌های مورد نیاز طلاب یا سایرین و نیز داروهای ضروری و کپسول آتش‌نشانی در خانه (هرچند استفاده نشود) خمس ندارد.\nمسأله ۱۵۲۲ و ۱۵۲۳: لباس و زیورآلات در حد شأن معاف و مازاد بر شأن مشمول خمس است؛ پولی که خرج خرید وسایل حرام می‌شود (مثل انگشتر طلا برای مرد) خمس دارد.",
-        "ar": "مسألة ١٥٠١: القبر أو الكفن المشترى مسبقاً فيه الخمس بمرور السنة.\nمسألة ١٥٠٥: المؤونة الغذائية الفائضة آخر السنة فيها الخمس بسعر آخر السنة (والاحتياط حساب حتى المواد الغذائية اليسيرة).\nمسألة ١٥٠٧: الكتب التي يحتاجها طلبة العلم أو غيرهم والأدوية الضرورية وطفاية الحريق في المنزل (وإن لم تُستعمل) لا خمس فيها.\nمسألة ١٥٢٢ و١٥٢٣: الملابس والحلي بحد الشأن معفاة والزائد عن الشأن فيه الخمس؛ والمال المصروف في شراء المحرمات (كخاتم الذهب للرجل) فيه الخمس.",
-        "en": "Ruling 1501: Pre-purchased grave plot or burial shroud incurs Khums after a year.\nRuling 1505: Surplus provisions at year-end incur Khums at year-end market price (precaution is to include even minor leftover food items).\nRuling 1507: Needed books, essential medicines, and home fire extinguishers (even if unused) have no Khums.\nRulings 1522–1523: Clothing and jewelry within status are exempt while excess is taxable; money spent on forbidden items (e.g., gold ring for men) incurs Khums.",
-        "ur": "مسئلہ ۱۵۰۱: پہلے سے خریدی گئی قبر یا کفن پر سال گزرنے سے خمس ہے۔\nمسئلہ ۱۵۰۵: سال کے آخر میں بچا ہوا راشن آخری قیمت پر قابلِ خمس ہے (احتیاط ہے کہ معمولی اشیاء بھی شمار کرے)۔\nمسئلہ ۱۵۰۷: ضرورت کی کتابیں، ضروری ادویات اور فائر ایکسٹنگوئشر (چاہے استعمال نہ ہوں) معاف ہیں۔\nمسئلہ ۱۵۲۲ و ۱۵۲۳: شان کے مطابق لباس و زیورات معاف اور زائد پر خمس ہے؛ حرام اشیاء (جیسے مرد کی سونے کی انگوٹھی) کی خریداری پر خمس ہے۔",
-        "es": "Norma 1501: Tumba o mortaja precomprada tributa tras un año.\nNorma 1505: Víveres sobrantes al cierre tributan al precio final del año (por precaución incluir incluso sobrantes menores).\nNorma 1507: Libros necesarios, medicinas esenciales y extintores domésticos están exentos.\nNormas 1522–1523: Ropa y joyas acordes al estatus exentas; lo excesivo y gastos en bienes prohibidos (ej. anillo de oro para hombre) tributan.",
-        "hi": "नियम 1501: पूर्व-खरीदी कब्र या कफ़न पर वर्ष बीतने से खुम्स है।\nनियम 1505: वर्षांत पर बचा अतिरिक्त राशन अंतिम बाज़ार मूल्य पर खुम्स योग्य है।\nनियम 1507: आवश्यक पुस्तकें, ज़रूरी दवाएँ और अग्निशामक यंत्र मुक्त हैं।\nनियम 1522–1523: स्तर के अनुरूप वस्त्र/आभूषण मुक्त और अतिरिक्त खुम्स योग्य; निषिद्ध वस्तुओं (पुरुष की सोने की अंगूठी) पर खर्च खुम्स योग्य है।"
+        "fa": "مسأله ۱۵۰۱: قبر یا کفن که از قبل تهیه کنند با گذشت سال خمس دارد.\nمسأله ۱۵۰۷: کتاب‌های مورد نیاز طلاب یا سایرین و نیز داروهای ضروری و کپسول آتش‌نشانی در خانه (هرچند استفاده نشود) خمس ندارد.\nمسأله ۱۵۲۲ و ۱۵۲۳: لباس و زیورآلات در حد شأن معاف و مازاد بر شأن مشمول خمس است؛ پولی که خرج خرید وسایل حرام می‌شود (مثل انگشتر طلا برای مرد) خمس دارد.",
+        "ar": "مسألة ١٥٠١: القبر أو الكفن المشترى مسبقاً فيه الخمس بمرور السنة.\nمسألة ١٥٠٧: الكتب التي يحتاجها طلبة العلم أو غيرهم والأدوية الضرورية وطفاية الحريق في المنزل (وإن لم تُستعمل) لا خمس فيها.\nمسألة ١٥٢٢ و١٥٢٣: الملابس والحلي بحد الشأن معفاة والزائد عن الشأن فيه الخمس؛ والمال المصروف في شراء المحرمات (كخاتم الذهب للرجل) فيه الخمس.",
+        "ur": "مسئلہ ۱۵۰۱: پہلے سے خریدی گئی قبر یا کفن پر سال گزرنے سے خمس ہے۔\nمسئلہ ۱۵۰۷: ضرورت کی کتابیں، ضروری ادویات اور فائر ایکسٹنگوئشر (چاہے استعمال نہ ہوں) معاف ہیں۔\nمسئلہ ۱۵۲۲ و ۱۵۲۳: شان کے مطابق لباس و زیورات معاف اور زائد پر خمس ہے؛ حرام اشیاء (جیسے مرد کی سونے کی انگوٹھی) کی خریداری پر خمس ہے۔",
+        "en": "Ruling 1501: Pre-purchased grave plot or burial shroud incurs Khums after a year.\nRuling 1507: Needed books, essential medicines, and home fire extinguishers (even if unused) have no Khums.\nRulings 1522–1523: Clothing and jewelry within status are exempt while excess is taxable; money spent on forbidden items (e.g., gold ring for men) incurs Khums.",
+        "es": "Norma 1501: Tumba o mortaja precomprada tributa tras un año.\nNorma 1507: Libros necesarios, medicinas esenciales y extintores domésticos están exentos.\nNormas 1522–1523: Ropa y joyas acordes al estatus exentas; lo excesivo y gastos en bienes prohibidos (ej. anillo de oro para hombre) tributan.",
+        "hi": "नियम 1501: पूर्व-खरीदी कब्र या कफ़न पर वर्ष बीतने से खुम्स है।\nनियम 1507: आवश्यक पुस्तकें, ज़रूरी दवाएँ और अग्निशामक यंत्र मुक्त हैं।\nनियम 1522–1523: स्तर के अनुरूप वस्त्र/आभूषण मुक्त और अतिरिक्त खुम्स योग्य; निषिद्ध वस्तुओं (पुरुष की सोने की अंगूठी) पर खर्च खुम्स योग्य है।"
+      }
+    },
+    {
+      "id": "mk_07b",
+      "nums": [
+        "1505"
+      ],
+      "cat": "cat_maunah",
+      "type": "mixed",
+      "num": {
+        "fa": "توضیح‌المسائل، مسأله ۱۵۰۵ (آذوقه و مواد غذایی اضافی در پایان سال)",
+        "ar": "توضيح المسائل، مسألة ١٥٠٥ (المؤونة الغذائية الفائضة في آخر السنة)",
+        "ur": "توضیح المسائل، مسئلہ ۱۵۰۵ (سال کے آخر میں بچا ہوا اضافی راشن)",
+        "en": "Tawdih al-Masa'il, Ruling 1505 (Surplus Food Provisions at Year-End)",
+        "es": "Tawdih al-Masa'il, Norma 1505 (Víveres Sobrantes al Cierre del Año)",
+        "hi": "तौज़ीह अल-मसाइल, नियम 1505 (वर्षांत पर बचा अतिरिक्त राशन)"
+      },
+      "text": {
+        "fa": "مسأله ۱۵۰۵: آذوقه اضافی در آخر سال به قیمت آخر سال خمس دارد (احتیاط این است حتی مواد غذایی مختصر را حساب کند).",
+        "ar": "مسألة ١٥٠٥: المؤونة الغذائية الفائضة آخر السنة فيها الخمس بسعر آخر السنة (والاحتياط حساب حتى المواد الغذائية اليسيرة).",
+        "ur": "مسئلہ ۱۵۰۵: سال کے آخر میں بچا ہوا راشن آخری قیمت پر قابلِ خمس ہے (احتیاط ہے کہ معمولی اشیاء بھی شمار کرے)۔",
+        "en": "Ruling 1505: Surplus provisions at year-end incur Khums at year-end market price (precaution is to include even minor leftover food items).",
+        "es": "Norma 1505: Víveres sobrantes al cierre tributan al precio final del año (por precaución incluir incluso sobrantes menores).",
+        "hi": "नियम 1505: वर्षांत पर बचा अतिरिक्त राशन अंतिम बाज़ार मूल्य पर खुम्स योग्य है।"
       }
     },
     {
@@ -1016,33 +1164,54 @@ window.MARJA_BANKS.makarem = {
       }
     },
     {
-      "id": "mk_13",
-      "group": "jabr",
-      "cat": "cat_jabr",
-      "type": "fatwa",
-      "vol": 1,
+      "id": "mk_13a",
       "nums": [
         "1504",
-        "1508",
-        "1509",
         "1511",
         "1512"
       ],
+      "cat": "cat_jabr",
+      "type": "fatwa",
       "num": {
-        "fa": "توضیح‌المسائل، مسائل ۱۵۰۴، ۱۵۰۸، ۱۵۰۹، ۱۵۱۱ و ۱۵۱۲ (صرف مال مخمّس و تلف سرمایه)",
-        "ar": "توضيح المسائل، المسائل ١٥٠٤، ١٥٠٨، ١٥٠٩، ١٥١١ و١٥١٢ (صرف المال المخمّس وتلف رأس المال)",
-        "en": "Tawdih al-Masa'il, Rulings 1504, 1508, 1509, 1511 & 1512 (Spending Khums-Paid Wealth & Capital Loss)",
-        "ur": "توضیح المسائل، مسائل ۱۵۰۴، ۱۵۰۸، ۱۵۰۹، ۱۵۱۱ و ۱۵۱۲ (مخمّس مال کا خرچ اور تلفِ سرمایہ)",
-        "es": "Tawdih al-Masa'il, Normas 1504, 1508, 1509, 1511 y 1512 (Gasto de Dinero Purificado y Pérdidas)",
-        "hi": "तौज़ीह अल-मसाइल, नियम 1504, 1508, 1509, 1511 व 1512 (खुम्स-चुकता धन खर्च व पूँजी हानि)"
+        "fa": "توضیح‌المسائل، مسائل ۱۵۰۴، ۱۵۱۱ و ۱۵۱۲ (صرف مال مخمّس در مؤونه و تلف سرمایه در معامله)",
+        "ar": "توضيح المسائل، المسائل ١٥٠٤ و١٥١١ و١٥١٢ (صرف المال المخمّس وتلف رأس المال)",
+        "ur": "توضیح المسائل، مسائل ۱۵۰۴، ۱۵۱۱ و ۱۵۱۲ (مخمّس مال کا خرچ اور تلفِ سرمایہ)",
+        "en": "Tawdih al-Masa'il, Rulings 1504, 1511 & 1512 (Spending Khums-Paid Wealth & Trade Capital Loss)",
+        "es": "Tawdih al-Masa'il, Normas 1504, 1511 y 1512 (Gasto de Dinero Purificado y Pérdida Comercial)",
+        "hi": "तौज़ीह अल-मसाइल, नियम 1504, 1511 व 1512 (खुम्स-चुकता धन खर्च व व्यापारिक पूँजी हानि)"
       },
       "text": {
-        "fa": "مسأله ۱۵۰۴: اگر مخارج خود را از پولی که خمس ندارد یا خمسش را قبلاً داده بردارد، نمی‌تواند این مخارج را از درآمد آن سال کم کند.\nمسأله ۱۵۰۸ و ۱۵۰۹: اگر در سالی منفعتی نبرد بنابر احتیاط نمی‌تواند مخارج آن را از سال بعد کم کند؛ اما اگر ابتدای سال از سرمایه خرج کند و پیش از پایان سال منفعتی ببرد می‌تواند از منافع کم کند.\nمسأله ۱۵۱۱ و ۱۵۱۲: تلف سرمایه در اثر ضرر معامله از منافع جبران می‌شود، اما سرقت و حوادث غیرمعامله قابل کسر نیست مگر با باقیمانده نتواند کسب در حد شأن انجام دهد. اگر غیر از سرمایه تلف شود و همان سال نیاز دارد می‌تواند از منافع تهیه کند.",
-        "ar": "مسألة ١٥٠٤: إذا أنفق مصاريفه من مال لا خمس فيه أو سبق إخراج خمسه، لا يجوز له خصم هذه المصاريف من أرباح تلك السنة.\nمسألة ١٥٠٨ و١٥٠٩: إذا لم يربح في سنة فلا يجوز على الأحوط خصم مصاريفها من السنة التالية؛ أما إذا أنفق في بداية السنة من رأس المال ثم ربح قبل نهاية السنة جاز خصمه من الأرباح.\nمسألة ١٥١١ و١٥١٢: تلف رأس المال بسبب خسارة المعاملة يُجبر من الأرباح، أما السرقة والحوادث غير التجارية فلا تُخصم إلا إذا لم يتمكن بالباقي من كسب يناسب شأنه. وإذا تلف غير رأس المال واحتاج إليه في نفس السنة جاز شراؤه من الأرباح.",
-        "en": "Ruling 1504: If expenses are paid from exempt or already-khumsed money, they cannot be deducted from that year's income.\nRulings 1508–1509: If a year yields no profit, by precaution its expenses cannot be deducted from next year; however, spending from capital early in the year may be recouped from profits earned before year-end.\nRulings 1511–1512: Trading losses to capital are offset from profits, whereas theft or non-trade losses are not deductible unless remaining capital cannot sustain a dignified business. Destroyed non-capital necessities needed that same year may be replaced from profits.",
-        "ur": "مسئلہ ۱۵۰۴: اگر اخراجات غیر واجب الخمس یا مخمّس مال سے ادا کرے تو اس سال کی آمدنی سے منہا نہیں کر سکتا۔\nمسئلہ ۱۵۰۸ و ۱۵۰۹: جس سال منافع نہ ہو اس کا خرچ احتیاطاً اگلے سال سے منہا نہیں ہوتا؛ مگر سال کے شروع میں سرمائے سے خرچ کر کے سال کے آخر سے پہلے منافع ہو تو منہا کر سکتا ہے۔\nمسئلہ ۱۵۱۱ و ۱۵۱۲: تجارتی نقصان سے تلف شدہ سرمایہ منافع سے پورا ہوتا ہے، مگر چوری وغیرہ منہا نہیں ہوتی الا یہ کہ شان کے مطابق کاروبار نہ چل سکے۔ غیر سرمایہ چیز تلف ہو اور اسی سال ضرورت ہو تو منافع سے خرید سکتا ہے۔",
-        "es": "Norma 1504: Gastos pagados con dinero exento o ya purificado no se deducen de los ingresos del año.\nNormas 1508–1509: Gastos de un año sin ganancias no se deducen el año siguiente por precaución; gastos iniciales de capital sí se recuperan con ganancias del mismo año.\nNormas 1511–1512: Pérdidas comerciales de capital se compensan con ganancias, no así robos salvo imposibilidad de sostener un negocio digno. Bienes no capitales destruidos y necesarios ese año pueden reponerse con ganancias.",
-        "hi": "नियम 1504: मुक्त या खुम्स-चुकता धन से किए खर्च उस वर्ष की आय से नहीं घटाए जा सकते।\nनियम 1508–1509: बिना लाभ वाले वर्ष का खर्च सावधानी से अगले वर्ष नहीं घटता; वर्षारंभ में पूँजी से किया खर्च उसी वर्ष के लाभ से पूरा हो सकता है।\nनियम 1511–1512: व्यापारिक हानि से नष्ट पूँजी लाभ से पूरी होती है, चोरी आदि नहीं जब तक शेष पूँजी से सम्मानजनक व्यवसाय न चल सके।"
+        "fa": "مسأله ۱۵۰۴: اگر مخارج خود را از پولی که خمس ندارد یا خمسش را قبلاً داده بردارد، نمی‌تواند این مخارج را از درآمد آن سال کم کند.\nمسأله ۱۵۱۱ و ۱۵۱۲: تلف سرمایه در اثر ضرر معامله از منافع جبران می‌شود، اما سرقت و حوادث غیرمعامله قابل کسر نیست مگر با باقیمانده نتواند کسب در حد شأن انجام دهد. اگر غیر از سرمایه تلف شود و همان سال نیاز دارد می‌تواند از منافع تهیه کند.",
+        "ar": "مسألة ١٥٠٤: إذا أنفق مصاريفه من مال لا خمس فيه أو سبق إخراج خمسه، لا يجوز له خصم هذه المصاريف من أرباح تلك السنة.\nمسألة ١٥١١ و١٥١٢: تلف رأس المال بسبب خسارة المعاملة يُجبر من الأرباح، أما السرقة والحوادث غير التجارية فلا تُخصم إلا إذا لم يتمكن بالباقي من كسب يناسب شأنه. وإذا تلف غير رأس المال واحتاج إليه في نفس السنة جاز شراؤه من الأرباح.",
+        "ur": "مسئلہ ۱۵۰۴: اگر اخراجات غیر واجب الخمس یا مخمّس مال سے ادا کرے تو اس سال کی آمدنی سے منہا نہیں کر سکتا۔\nمسئلہ ۱۵۱۱ و ۱۵۱۲: تجارتی نقصان سے تلف شدہ سرمایہ منافع سے پورا ہوتا ہے، مگر چوری وغیرہ منہا نہیں ہوتی الا یہ کہ شان کے مطابق کاروبار نہ چل سکے۔ غیر سرمایہ چیز تلف ہو اور اسی سال ضرورت ہو تو منافع سے خرید سکتا ہے۔",
+        "en": "Ruling 1504: If expenses are paid from exempt or already-khumsed money, they cannot be deducted from that year's income.\nRulings 1511–1512: Trading losses to capital are offset from profits, whereas theft or non-trade losses are not deductible unless remaining capital cannot sustain a dignified business. Destroyed non-capital necessities needed that same year may be replaced from profits.",
+        "es": "Norma 1504: Gastos pagados con dinero exento o ya purificado no se deducen de los ingresos del año.\nNormas 1511–1512: Pérdidas comerciales de capital se compensan con ganancias, no así robos salvo imposibilidad de sostener un negocio digno. Bienes no capitales destruidos y necesarios ese año pueden reponerse con ganancias.",
+        "hi": "नियम 1504: मुक्त या खुम्स-चुकता धन से किए खर्च उस वर्ष की आय से नहीं घटाए जा सकते।\nनियम 1511–1512: व्यापारिक हानि से नष्ट पूँजी लाभ से पूरी होती है, चोरी आदि नहीं जब तक शेष पूँजी से सम्मानजनक व्यवसाय न चल सके।"
+      }
+    },
+    {
+      "id": "mk_13b",
+      "nums": [
+        "1508",
+        "1509"
+      ],
+      "cat": "cat_jabr",
+      "type": "mixed",
+      "num": {
+        "fa": "توضیح‌المسائل، مسائل ۱۵۰۸ و ۱۵۰۹ (مخارج سال بی‌منفعت و خرج از سرمایه در ابتدای سال)",
+        "ar": "توضيح المسائل، المسألتان ١٥٠٨ و١٥٠٩ (مصاريف سنة بلا ربح والصرف من رأس المال بداية السنة)",
+        "ur": "توضیح المسائل، مسائل ۱۵۰۸ و ۱۵۰۹ (بے منافع سال کے اخراجات اور ابتدا میں سرمائے سے خرچ)",
+        "en": "Tawdih al-Masa'il, Rulings 1508 & 1509 (No-Profit Year Expenses & Spending Early Capital)",
+        "es": "Tawdih al-Masa'il, Normas 1508 y 1509 (Gastos de Año Sin Ganancias y Capital Inicial)",
+        "hi": "तौज़ीह अल-मसाइल, नियम 1508 व 1509 (बिना लाभ वाले वर्ष का खर्च और वर्षारंभ पूँजी खर्च)"
+      },
+      "text": {
+        "fa": "مسأله ۱۵۰۸ و ۱۵۰۹: اگر در سالی منفعتی نبرد بنابر احتیاط نمی‌تواند مخارج آن را از سال بعد کم کند؛ اما اگر ابتدای سال از سرمایه خرج کند و پیش از پایان سال منفعتی ببرد می‌تواند از منافع کم کند.",
+        "ar": "مسألة ١٥٠٨ و١٥٠٩: إذا لم يربح في سنة فلا يجوز على الأحوط خصم مصاريفها من السنة التالية؛ أما إذا أنفق في بداية السنة من رأس المال ثم ربح قبل نهاية السنة جاز خصمه من الأرباح.",
+        "ur": "مسئلہ ۱۵۰۸ و ۱۵۰۹: جس سال منافع نہ ہو اس کا خرچ احتیاطاً اگلے سال سے منہا نہیں ہوتا؛ مگر سال کے شروع میں سرمائے سے خرچ کر کے سال کے آخر سے پہلے منافع ہو تو منہا کر سکتا ہے۔",
+        "en": "Rulings 1508–1509: If a year yields no profit, by precaution its expenses cannot be deducted from next year; however, spending from capital early in the year may be recouped from profits earned before year-end.",
+        "es": "Normas 1508–1509: Gastos de un año sin ganancias no se deducen el año siguiente por precaución; gastos iniciales de capital sí se recuperan con ganancias del mismo año.",
+        "hi": "नियम 1508–1509: बिना लाभ वाले वर्ष का खर्च सावधानी से अगले वर्ष नहीं घटता; वर्षारंभ में पूँजी से किया खर्च उसी वर्ष के लाभ से पूरा हो सकता है।"
       }
     },
     {
@@ -1104,7 +1273,7 @@ window.MARJA_BANKS.makarem = {
       "id": "mk_16",
       "group": "suspicious",
       "cat": "cat_susp",
-      "type": "ihtiyat",
+      "type": "fatwa",
       "vol": 1,
       "nums": [
         "1480",
@@ -1131,156 +1300,282 @@ window.MARJA_BANKS.makarem = {
       }
     },
     {
-      "id": "mk_17",
-      "group": "suspicious",
-      "cat": "cat_susp",
-      "type": "ihtiyat",
-      "vol": 1,
+      "id": "mk_17a",
       "nums": [
         "1516",
         "1517",
-        "1520",
         "1568",
         "1584"
       ],
+      "cat": "cat_susp",
+      "type": "fatwa",
       "num": {
-        "fa": "توضیح‌المسائل، مسائل ۱۵۱۶، ۱۵۱۷، ۱۵۲۰، ۱۵۶۸ و ۱۵۸۴ (مصالحه، دستگردان و پرداخت در سال بعد)",
-        "ar": "توضيح المسائل، المسائل ١٥١٦، ١٥١٧، ١٥٢٠، ١٥٦٨ و١٥٨٤ (المصالحة والمداورة والسداد في العام القادم)",
-        "en": "Tawdih al-Masa'il, Rulings 1516, 1517, 1520, 1568 & 1584 (Musalahah, Dastgardan & Next-Year Payment)",
-        "ur": "توضیح المسائل، مسائل ۱۵۱۶، ۱۵۱۷، ۱۵۲۰، ۱۵۶۸ و ۱۵۸۴ (مصالحت، دستگردان اور اگلے سال ادائیگی)",
-        "es": "Tawdih al-Masa'il, Normas 1516, 1517, 1520, 1568 y 1584 (Musalahah, Dastgardan y Pago Posterior)",
-        "hi": "तौज़ीह अल-मसाइल, नियम 1516, 1517, 1520, 1568 व 1584 (मुसालहा, दस्तगरदान व आगामी वर्ष)"
+        "fa": "توضیح‌المسائل، مسائل ۱۵۱۶، ۱۵۱۷، ۱۵۶۸ و ۱۵۸۴ (ممنوعیت تصرف، دستگردان و سداد در سال بعد)",
+        "ar": "توضيح المسائل، المسائل ١٥١٦ و١٥١٧ و١٥٦٨ و١٥٨٤ (حرمة التصرف والمداورة والسداد في العام القادم)",
+        "ur": "توضیح المسائل، مسائل ۱۵۱۶، ۱۵۱۷، ۱۵۶۸ و ۱۵۸۴ (تصرف کی ممانعت، دستگردان اور اگلے سال ادائیگی)",
+        "en": "Tawdih al-Masa'il, Rulings 1516, 1517, 1568 & 1584 (Using Unkhumsed Wealth, Dastgardan & Next-Year Payment)",
+        "es": "Tawdih al-Masa'il, Normas 1516, 1517, 1568 y 1584 (Uso sin Jums, Dastgardan y Pago Posterior)",
+        "hi": "तौज़ीह अल-मसाइल, नियम 1516, 1517, 1568 व 1584 (उपयोग निषेध, दस्तगरदान और अगले वर्ष भुगतान)"
       },
       "text": {
-        "fa": "مسائل ۱۵۱۶، ۱۵۱۷ و ۱۵۶۸: تا خمس مال پرداخت یا با حاکم شرع دستگردان و مصالحه نشود تصرف در مال جایز نیست.\nمسأله ۱۵۲۰: کسی که از اول تکلیف خمس نداده، برای اموال مورد نیاز که نمی‌داند در بین سال خریده یا پس از پایان سال، بنابر احتیاط واجب باید با حاکم شرع یا نماینده او مصالحه کند.\nمسأله ۱۵۸۴: اگر خمس را دستگردان کند و در سال بعد بپردازد نمی‌تواند از منافع سال بعد کسر کند؛ بلکه خمس منافع سال جدید را داده و بدهی خمس گذشته را از بقیه بپردازد.",
-        "ar": "المسائل ١٥١٦ و١٥١٧ و١٥٦٨: لا يجوز التصرف في المال قبل أداء خمسه أو المداورة والمصالحة مع الحاكم الشرعي.\nمسألة ١٥٢٠: من لم يخمس منذ بداية تكليفه، فعليه على الأحوط وجوباً المصالحة مع الحاكم الشرعي أو وكيله في الأموال الضرورية التي لا يدري هل اشتراها أثناء السنة أم بعد انتهائها.\nمسألة ١٥٨٤: إذا داور الخمس وأراد أداءه في العام القادم فلا يجوز خصمه من أرباح العام القادم؛ بل يخرج خمس أرباح العام الجديد ويسدّد دين الخمس الماضي من الباقي.",
-        "en": "Rulings 1516, 1517 & 1568: Using wealth before paying Khums or arranging Dastgardan/Musalahah with the religious authority is impermissible.\nRuling 1520: One who never paid Khums since maturity must by obligatory precaution settle (Musalahah) with the religious authority or representative for needed items whose purchase timing is uncertain.\nRuling 1584: Deferred Dastgardan Khums paid next year cannot be deducted from next year's profits; pay Khums on the new profits and settle the old Khums debt from the remainder.",
-        "ur": "مسائل ۱۵۱۶، ۱۵۱۷ و ۱۵۶۸: خمس ادا کیے یا حاکمِ شرع سے دستگردان و مصالحت کیے بغیر مال میں تصرف جائز نہیں۔\nمسئلہ ۱۵۲۰: جس نے آغازِ تکلیف سے خمس نہ دیا ہو، ان ضروری اشیاء میں جن کا علم نہ ہو کہ درمیانِ سال خریدیں یا سال کے بعد، بنا بر احتیاطِ واجب حاکمِ شرع یا نمائندے سے مصالحت کرے۔\nمسئلہ ۱۵۸۴: دستگردان شدہ خمس اگلے سال کے منافع سے منہا نہیں ہو سکتا بلکہ نئے منافع کا خمس دے کر پرانا قرض بقیہ سے ادا کرے۔",
-        "es": "Normas 1516, 1517 y 1568: Usar bienes antes de pagar Jums o acordar Dastgardan/Musalahah es ilícito.\nNorma 1520: Quien nunca pagó Jums debe hacer Musalahah por precaución obligatoria sobre bienes necesarios de fecha dudosa.\nNorma 1584: El Jums diferido por Dastgardan no se deduce de las ganancias del año siguiente; pague Jums de lo nuevo y salde la deuda con el resto.",
-        "hi": "नियम 1516, 1517 व 1568: खुम्स दिए या दस्तगरदान/मुसालहा किए बिना संपत्ति का उपयोग अनुचित है।\nनियम 1520: जिसने कभी खुम्स नहीं दिया, वह संदिग्ध आवश्यक वस्तुओं हेतु एहतियात-ए-वाजिब से धार्मिक प्राधिकारी या प्रतिनिधि से मुसालहा करे।\nनियम 1584: दस्तगरदान खुम्स अगले वर्ष के लाभ से नहीं घटता; नए लाभ का खुम्स देकर पुराना ऋण शेष से चुकाएँ।"
+        "fa": "مسائل ۱۵۱۶، ۱۵۱۷ و ۱۵۶۸: تا خمس مال پرداخت یا با حاکم شرع دستگردان و مصالحه نشود تصرف در مال جایز نیست.\nمسأله ۱۵۸۴: اگر خمس را دستگردان کند و در سال بعد بپردازد نمی‌تواند از منافع سال بعد کسر کند؛ بلکه خمس منافع سال جدید را داده و بدهی خمس گذشته را از بقیه بپردازد.",
+        "ar": "المسائل ١٥١٦ و١٥١٧ و١٥٦٨: لا يجوز التصرف في المال قبل أداء خمسه أو المداورة والمصالحة مع الحاكم الشرعي.\nمسألة ١٥٨٤: إذا داور الخمس وأراد أداءه في العام القادم فلا يجوز خصمه من أرباح العام القادم؛ بل يخرج خمس أرباح العام الجديد ويسدّد دين الخمس الماضي من الباقي.",
+        "ur": "مسائل ۱۵۱۶، ۱۵۱۷ و ۱۵۶۸: خمس ادا کیے یا حاکمِ شرع سے دستگردان و مصالحت کیے بغیر مال میں تصرف جائز نہیں۔\nمسئلہ ۱۵۸۴: دستگردان شدہ خمس اگلے سال کے منافع سے منہا نہیں ہو سکتا بلکہ نئے منافع کا خمس دے کر پرانا قرض بقیہ سے ادا کرے۔",
+        "en": "Rulings 1516, 1517 & 1568: Using wealth before paying Khums or arranging Dastgardan/Musalahah with the religious authority is impermissible.\nRuling 1584: Deferred Dastgardan Khums paid next year cannot be deducted from next year's profits; pay Khums on the new profits and settle the old Khums debt from the remainder.",
+        "es": "Normas 1516, 1517 y 1568: Usar bienes antes de pagar Jums o acordar Dastgardan/Musalahah es ilícito.\nNorma 1584: El Jums diferido por Dastgardan no se deduce de las ganancias del año siguiente; pague Jums de lo nuevo y salde la deuda con el resto.",
+        "hi": "नियम 1516, 1517 व 1568: खुम्स दिए या दस्तगरदान/मुसालहा किए बिना संपत्ति का उपयोग अनुचित है।\nनियम 1584: दस्तगरदान खुम्स अगले वर्ष के लाभ से नहीं घटता; नए लाभ का खुम्स देकर पुराना ऋण शेष से चुकाएँ।"
       }
     },
     {
-      "id": "mk_18",
-      "group": "seven_cats",
-      "cat": "cat_seven",
+      "id": "mk_17b",
+      "nums": [
+        "1520"
+      ],
+      "cat": "cat_susp",
       "type": "ihtiyat",
-      "vol": 1,
+      "num": {
+        "fa": "توضیح‌المسائل، مسأله ۱۵۲۰ (مصالحه اموال مورد نیاز مشکوک با حاکم شرع)",
+        "ar": "توضيح المسائل، مسألة ١٥٢٠ (مصالحة الأموال الضرورية المشكوكة مع الحاكم الشرعي)",
+        "ur": "توضیح المسائل، مسئلہ ۱۵۲۰ (مشکوک ضروری اموال میں حاکمِ شرع سے مصالحت)",
+        "en": "Tawdih al-Masa'il, Ruling 1520 (Musalahah with Religious Authority for Doubtful Needed Items)",
+        "es": "Tawdih al-Masa'il, Norma 1520 (Musalahah por Bienes Necesarios Dudosos)",
+        "hi": "तौज़ीह अल-मसाइल, नियम 1520 (संदिग्ध आवश्यक वस्तुओं हेतु धार्मिक प्राधिकारी से मुसालहा)"
+      },
+      "text": {
+        "fa": "مسأله ۱۵۲۰: کسی که از اول تکلیف خمس نداده، برای اموال مورد نیاز که نمی‌داند در بین سال خریده یا پس از پایان سال، بنابر احتیاط واجب باید با حاکم شرع یا نماینده او مصالحه کند.",
+        "ar": "مسألة ١٥٢٠: من لم يخمس منذ بداية تكليفه، فعليه على الأحوط وجوباً المصالحة مع الحاكم الشرعي أو وكيله في الأموال الضرورية التي لا يدري هل اشتراها أثناء السنة أم بعد انتهائها.",
+        "ur": "مسئلہ ۱۵۲۰: جس نے آغازِ تکلیف سے خمس نہ دیا ہو، ان ضروری اشیاء میں جن کا علم نہ ہو کہ درمیانِ سال خریدیں یا سال کے بعد، بنا بر احتیاطِ واجب حاکمِ شرع یا نمائندے سے مصالحت کرے۔",
+        "en": "Ruling 1520: One who never paid Khums since maturity must by obligatory precaution settle (Musalahah) with the religious authority or representative for needed items whose purchase timing is uncertain.",
+        "es": "Norma 1520: Quien nunca pagó Jums debe hacer Musalahah por precaución obligatoria sobre bienes necesarios de fecha dudosa.",
+        "hi": "नियम 1520: जिसने कभी खुम्स नहीं दिया, वह संदिग्ध आवश्यक वस्तुओं हेतु एहतियात-ए-वाजिब से धार्मिक प्राधिकारी या प्रतिनिधि से मुसालहा करे।"
+      }
+    },
+    {
+      "id": "mk_18a",
       "nums": [
         "1526",
-        "1527",
         "1529",
-        "1530",
-        "1533"
+        "1530"
       ],
+      "cat": "cat_seven",
+      "type": "mixed",
       "num": {
-        "fa": "توضیح‌المسائل، مسائل ۱۵۲۶–۱۵۳۳ (احکام معدن — بدون نصاب بنابر احتیاط واجب)",
-        "ar": "توضيح المسائل، المسائل ١٥٢٦–١٥٣٣ (أحكام المعدن — بلا نصاب على الأحوط وجوباً)",
-        "en": "Tawdih al-Masa'il, Rulings 1526–1533 (Mines — No Nisab by Obligatory Precaution)",
-        "ur": "توضیح المسائل، مسائل ۱۵۲۶–۱۵۳۳ (احکامِ معدن — بنا بر احتیاطِ واجب بغیر نصاب)",
-        "es": "Tawdih al-Masa'il, Normas 1526–1533 (Minas — Sin Nisab por Precaución Obligatoria)",
-        "hi": "तौज़ीह अल-मसाइल, नियम 1526–1533 (खदान नियम — एहतियात-ए-वाजिब से कोई निसाब नहीं)"
+        "fa": "توضیح‌المسائل، مسائل ۱۵۲۶، ۱۵۲۹ و ۱۵۳۰ (وجوب خمس معدن و نبود نصاب بنابر احتیاط واجب)",
+        "ar": "توضيح المسائل، المسائل ١٥٢٦ و١٥٢٩ و١٥٣٠ (وجوب خمس المعدن وعدم النصاب على الأحوط وجوباً)",
+        "ur": "توضیح المسائل، مسائل ۱۵۲۶، ۱۵۲۹ و ۱۵۳۰ (خمسِ معدن اور بنا بر احتیاطِ واجب بغیر نصاب)",
+        "en": "Tawdih al-Masa'il, Rulings 1526, 1529 & 1530 (Khums on Mines & No Fixed Nisab by Obligatory Precaution)",
+        "es": "Tawdih al-Masa'il, Normas 1526, 1529 y 1530 (Jums de Minas y Ausencia de Nisab por Precaución)",
+        "hi": "तौज़ीह अल-मसाइल, नियम 1526, 1529 व 1530 (खदान का खुम्स और एहतियात-ए-वाजिब से बिना निसाब)"
       },
       "text": {
-        "fa": "مسأله ۱۵۲۶ و ۱۵۳۰: خمس معادن پس از کسر مخارج استخراج، تصفیه و اجاره معدن واجب است و احتیاط واجب آن است که نصاب معیّنی در آن نیست؛ یعنی کم باشد یا زیاد خمس دارد (مخارج سال از درآمد معدن کسر نمی‌شود — م ۱۵۲۹).\nمسأله ۱۵۲۷: گچ و آهک و گل سرخ و انواع سنگ‌ها اگر معدن گفته شود خمس دارد.\nمسأله ۱۵۳۳: اگر حکومت اسلامی معدنی را استخراج کند خمس ندارد.",
-        "ar": "مسألة ١٥٢٦ و١٥٣٠: يجب خمس المعادن بعد خصم نفقات الاستخراج والتصفية وإيجار المنجم، والأحوط وجوباً أنه لا نصاب معيّن فيه؛ أي فيه الخمس قليلاً كان أم كثيراً (ولا تُخصم مؤونة السنة من عائد المعدن — م ١٥٢٩).\nمسألة ١٥٢٧: الجص والنورة والطين الأحمر وأنواع الأحجار فيها الخمس إذا عُدّت معدناً.\nمسألة ١٥٣٣: لا خمس في المعدن الذي تستخرجه الحكومة الإسلامية.",
-        "en": "Rulings 1526 & 1530: Khums on mines is obligatory after deducting extraction, refining, and mine rental costs, and by obligatory precaution there is no fixed Nisab—whether small or large, Khums applies (annual living expenses are not deducted from mine proceeds — Ruling 1529).\nRuling 1527: Gypsum, lime, red ochre, and stones carry Khums if considered minerals.\nRuling 1533: Minerals extracted by an Islamic government have no Khums.",
-        "ur": "مسئلہ ۱۵۲۶ و ۱۵۳۰: نکالنے، صفائی اور کان کے کرایے کے اخراجات منہا کر کے معادن کا خمس واجب ہے اور احتیاطِ واجب یہ ہے کہ کوئی مقررہ نصاب نہیں، کم ہو یا زیادہ خمس ہے (سالانہ گھریلو اخراجات معدن سے منہا نہیں ہوتے — م ۱۵۲۹)۔\nمسئلہ ۱۵۲۷: جپسم، چونا، سرخ مٹی اور پتھر اگر معدن شمار ہوں تو خمس ہے۔\nمسئلہ ۱۵۳۳: اسلامی حکومت کی نکالی ہوئی کان پر خمس نہیں۔",
-        "es": "Normas 1526 y 1530: El Jums de minas es obligatorio tras descontar extracción, refinado y alquiler, y por precaución obligatoria no hay Nisab fijo (los gastos de vida anuales no se deducen — 1529).\nNorma 1527: Yeso, cal, ocre y piedras tributan si son considerados minerales.\nNorma 1533: Minas extraídas por un gobierno islámico están exentas.",
-        "hi": "नियम 1526 व 1530: खनन, शोधन व खदान किराया खर्च घटाकर खुम्स अनिवार्य है और एहतियात-ए-वाजिब से कोई निश्चित निसाब नहीं (वार्षिक घरेलू खर्च नहीं घटते — 1529)।\nनियम 1527: जिप्सम, चूना, गेरू व पत्थर यदि खनिज माने जाएँ तो खुम्स है।\nनियम 1533: इस्लामी सरकार द्वारा निकाली खदान पर खुम्स नहीं।"
+        "fa": "مسأله ۱۵۲۶ و ۱۵۳۰: خمس معادن پس از کسر مخارج استخراج، تصفیه و اجاره معدن واجب است و احتیاط واجب آن است که نصاب معیّنی در آن نیست؛ یعنی کم باشد یا زیاد خمس دارد (مخارج سال از درآمد معدن کسر نمی‌شود — م ۱۵۲۹).",
+        "ar": "مسألة ١٥٢٦ و١٥٣٠: يجب خمس المعادن بعد خصم نفقات الاستخراج والتصفية وإيجار المنجم، والأحوط وجوباً أنه لا نصاب معيّن فيه؛ أي فيه الخمس قليلاً كان أم كثيراً (ولا تُخصم مؤونة السنة من عائد المعدن — م ١٥٢٩).",
+        "ur": "مسئلہ ۱۵۲۶ و ۱۵۳۰: نکالنے، صفائی اور کان کے کرایے کے اخراجات منہا کر کے معادن کا خمس واجب ہے اور احتیاطِ واجب یہ ہے کہ کوئی مقررہ نصاب نہیں، کم ہو یا زیادہ خمس ہے (سالانہ گھریلو اخراجات معدن سے منہا نہیں ہوتے — م ۱۵۲۹)۔",
+        "en": "Rulings 1526 & 1530: Khums on mines is obligatory after deducting extraction, refining, and mine rental costs, and by obligatory precaution there is no fixed Nisab—whether small or large, Khums applies (annual living expenses are not deducted from mine proceeds — Ruling 1529).",
+        "es": "Normas 1526 y 1530: El Jums de minas es obligatorio tras descontar extracción, refinado y alquiler, y por precaución obligatoria no hay Nisab fijo (los gastos de vida anuales no se deducen — 1529).",
+        "hi": "नियम 1526 व 1530: खनन, शोधन व खदान किराया खर्च घटाकर खुम्स अनिवार्य है और एहतियात-ए-वाजिब से कोई निश्चित निसाब नहीं (वार्षिक घरेलू खर्च नहीं घटते — 1529)।"
       }
     },
     {
-      "id": "mk_19",
-      "group": "seven_cats",
+      "id": "mk_18b",
+      "nums": [
+        "1527",
+        "1533"
+      ],
       "cat": "cat_seven",
       "type": "fatwa",
-      "vol": 1,
+      "num": {
+        "fa": "توضیح‌المسائل، مسائل ۱۵۲۷ و ۱۵۳۳ (گچ و آهک و سنگ‌ها؛ معافیت معادن حکومت اسلامی)",
+        "ar": "توضيح المسائل، المسألتان ١٥٢٧ و١٥٣٣ (الجص والنورة والأحجار؛ إعفاء معادن الحكومة الإسلامية)",
+        "ur": "توضیح المسائل، مسائل ۱۵۲۷ و ۱۵۳۳ (جپسم، چونا اور اسلامی حکومت کی کان کی معافی)",
+        "en": "Tawdih al-Masa'il, Rulings 1527 & 1533 (Gypsum, Lime & Exemption of Islamic State Mines)",
+        "es": "Tawdih al-Masa'il, Normas 1527 y 1533 (Yeso, Cal y Exención de Minas Estatales)",
+        "hi": "तौज़ीह अल-मसाइल, नियम 1527 व 1533 (जिप्सम, चूना और इस्लामी सरकार की खदान की छूट)"
+      },
+      "text": {
+        "fa": "مسأله ۱۵۲۷: گچ و آهک و گل سرخ و انواع سنگ‌ها اگر معدن گفته شود خمس دارد.\nمسأله ۱۵۳۳: اگر حکومت اسلامی معدنی را استخراج کند خمس ندارد.",
+        "ar": "مسألة ١٥٢٧: الجص والنورة والطين الأحمر وأنواع الأحجار فيها الخمس إذا عُدّت معدناً.\nمسألة ١٥٣٣: لا خمس في المعدن الذي تستخرجه الحكومة الإسلامية.",
+        "ur": "مسئلہ ۱۵۲۷: جپسم، چونا، سرخ مٹی اور پتھر اگر معدن شمار ہوں تو خمس ہے۔\nمسئلہ ۱۵۳۳: اسلامی حکومت کی نکالی ہوئی کان پر خمس نہیں۔",
+        "en": "Ruling 1527: Gypsum, lime, red ochre, and stones carry Khums if considered minerals.\nRuling 1533: Minerals extracted by an Islamic government have no Khums.",
+        "es": "Norma 1527: Yeso, cal, ocre y piedras tributan si son considerados minerales.\nNorma 1533: Minas extraídas por un gobierno islámico están exentas.",
+        "hi": "नियम 1527: जिप्सम, चूना, गेरू व पत्थर यदि खनिज माने जाएँ तो खुम्स है।\nनियम 1533: इस्लामी सरकार द्वारा निकाली खदान पर खुम्स नहीं।"
+      }
+    },
+    {
+      "id": "mk_19a",
       "nums": [
         "1536",
-        "1538",
+        "1538"
+      ],
+      "cat": "cat_seven",
+      "type": "fatwa",
+      "num": {
+        "fa": "توضیح‌المسائل، مسائل ۱۵۳۶ و ۱۵۳۸ (نصاب گنج)",
+        "ar": "توضيح المسائل، المسألتان ١٥٣٦ و١٥٣٨ (نصاب الكنز)",
+        "ur": "توضیح المسائل، مسائل ۱۵۳۶ و ۱۵۳۸ (خزانے کا نصاب)",
+        "en": "Tawdih al-Masa'il, Rulings 1536 & 1538 (Nisab of Treasure)",
+        "es": "Tawdih al-Masa'il, Normas 1536 y 1538 (Nisab del Tesoro)",
+        "hi": "तौज़ीह अल-मसाइल, नियम 1536 व 1538 (ख़ज़ाने का निसाब)"
+      },
+      "text": {
+        "fa": "گنج (م ۱۵۳۶ و ۱۵۳۸): نصاب آن پس از کسر مخارج استخراج، ۱۵ مثقال طلا یا ۱۰۵ مثقال نقره است.",
+        "ar": "الكنز (م ١٥٣٦ و١٥٣٨): نصابه بعد خصم نفقات الاستخراج ١٥ مثقال ذهب أو ١٠٥ مثاقيل فضة.",
+        "ur": "خزانہ (م ۱۵۳۶ و ۱۵۳۸): اخراجات کے بعد نصاب ۱۵ مثقال سونا یا ۱۰۵ مثقال چاندی ہے۔",
+        "en": "Treasure (Rulings 1536 & 1538): Nisab after extraction expenses is 15 Mithqals of gold or 105 Mithqals of silver.",
+        "es": "Tesoro (1536 y 1538): Nisab tras gastos de 15 Mithqales de oro o 105 de plata.",
+        "hi": "ख़ज़ाना (1536 व 1538): खर्च घटाकर निसाब 15 मिस्क़ाल सोना या 105 मिस्क़ाल चाँदी।"
+      }
+    },
+    {
+      "id": "mk_19b",
+      "nums": [
         "1542",
-        "1543",
+        "1543"
+      ],
+      "cat": "cat_seven",
+      "type": "mixed",
+      "num": {
+        "fa": "توضیح‌المسائل، مسائل ۱۵۴۲ و ۱۵۴۳ (مال حلال مخلوط به حرام)",
+        "ar": "توضيح المسائل، المسألتان ١٥٤٢ و١٥٤٣ (المال الحلال المختلط بالحرام)",
+        "ur": "توضیح المسائل، مسائل ۱۵۴۲ و ۱۵۴۳ (حرام سے ملا حلال مال)",
+        "en": "Tawdih al-Masa'il, Rulings 1542 & 1543 (Halal Wealth Mixed with Haram)",
+        "es": "Tawdih al-Masa'il, Normas 1542 y 1543 (Bienes Halal Mezclados con Haram)",
+        "hi": "तौज़ीह अल-मसाइल, नियम 1542 व 1543 (हराम से मिला हलाल धन)"
+      },
+      "text": {
+        "fa": "مال حلال مخلوط به حرام (م ۱۵۴۲ و ۱۵۴۳): اگر مقدار و صاحب حرام هر دو نامعلوم باشد با دادن خمس تمام مال حلال می‌شود؛ اگر مقدار معلوم و صاحب نامعلوم باشد بنابر احتیاط واجب به مصرفی برساند که هم مصرف خمس و هم صدقه باشد.",
+        "ar": "المال الحلال المختلط بالحرام (م ١٥٤٢ و١٥٤٣): إذا كان مقدار الحرام ومالكه مجهولين يحلّ المال بإخراج خمسه؛ وإذا عُلم المقدار وجُهل المالك فيُصرف على الأحوط وجوباً فيما يجمع مصرف الخمس والصدقة.",
+        "ur": "حرام سے ملا حلال مال (م ۱۵۴۲ و ۱۵۴۳): مقدار اور مالک دونوں نامعلوم ہوں تو خمس دینے سے باقی حلال ہو جاتا ہے؛ مقدار معلوم اور مالک نامعلوم ہو تو احتیاطِ واجب سے ایسے مصرف میں دے جو خمس و صدقہ دونوں کا مصرف ہو۔",
+        "en": "Halal Mixed with Haram (Rulings 1542–1543): If both amount and owner are unknown, paying 20% purifies the rest; if the amount is known and owner unknown, by obligatory precaution give it where both Khums and charity apply.",
+        "es": "Halal mezclado con haram (1542–1543): Si se desconocen monto y dueño, pagar el 20% purifica el resto; si se conoce el monto pero no el dueño, entregar por precaución donde aplique Jums y caridad.",
+        "hi": "मिश्रित हलाल-हराम (1542–1543): मात्रा व मालिक दोनों अज्ञात हों तो 20% देने से शेष हलाल; मात्रा ज्ञात व मालिक अज्ञात हो तो एहतियात-ए-वाजिब से खुम्स व सदक़ा दोनों के पात्र को दें।"
+      }
+    },
+    {
+      "id": "mk_19c",
+      "nums": [
         "1548",
         "1550"
       ],
+      "cat": "cat_seven",
+      "type": "mixed",
       "num": {
-        "fa": "توضیح‌المسائل، مسائل ۱۵۳۶–۱۵۵۱ (گنج، مال حلال مخلوط به حرام و غواصی)",
-        "ar": "توضيح المسائل، المسائل ١٥٣٦–١٥٥١ (الكنز والمال الحلال المختلط بالحرام والغوص)",
-        "en": "Tawdih al-Masa'il, Rulings 1536–1551 (Treasure, Mixed Halal/Haram & Sea Diving)",
-        "ur": "توضیح المسائل، مسائل ۱۵۳۶–۱۵۵۱ (خزانہ، حرام سے ملا حلال مال اور غواصی)",
-        "es": "Tawdih al-Masa'il, Normas 1536–1551 (Tesoro, Halal/Haram y Buceo Marino)",
-        "hi": "तौज़ीह अल-मसाइल, नियम 1536–1551 (ख़ज़ाना, मिश्रित हलाल-हराम व गोताखोरी)"
+        "fa": "توضیح‌المسائل، مسائل ۱۵۴۸ و ۱۵۵۰ (نصاب غواصی و استخراج با اسباب بدون فرورفتن)",
+        "ar": "توضيح المسائل، المسألتان ١٥٤٨ و١٥٥٠ (نصاب الغوص والاستخراج بالآلات بدون غوص)",
+        "ur": "توضیح المسائل، مسائل ۱۵۴۸ و ۱۵۵۰ (غواصی کا نصاب اور آلات سے نکالنا)",
+        "en": "Tawdih al-Masa'il, Rulings 1548 & 1550 (Diving Nisab & Extracting with Tools Without Diving)",
+        "es": "Tawdih al-Masa'il, Normas 1548 y 1550 (Nisab de Buceo y Extracción con Herramientas)",
+        "hi": "तौज़ीह अल-मसाइल, नियम 1548 व 1550 (गोताखोरी निसाब और उपकरणों से प्राप्ति)"
       },
       "text": {
-        "fa": "گنج (م ۱۵۳۶ و ۱۵۳۸): نصاب آن پس از کسر مخارج استخراج، ۱۵ مثقال طلا یا ۱۰۵ مثقال نقره است.\nمال حلال مخلوط به حرام (م ۱۵۴۲ و ۱۵۴۳): اگر مقدار و صاحب حرام هر دو نامعلوم باشد با دادن خمس تمام مال حلال می‌شود؛ اگر مقدار معلوم و صاحب نامعلوم باشد بنابر احتیاط واجب به مصرفی برساند که هم مصرف خمس و هم صدقه باشد.\nغواصی (م ۱۵۴۸ و ۱۵۵۰): نصاب آن پس از کسر مخارج ۱ مثقال شرعی (۱۸ نخود) طلای سکه‌دار است؛ و استخراج با اسباب بدون فرورفتن در دریا بنابر احتیاط واجب خمس دارد.",
-        "ar": "الكنز (م ١٥٣٦ و١٥٣٨): نصابه بعد خصم نفقات الاستخراج ١٥ مثقال ذهب أو ١٠٥ مثاقيل فضة.\nالمال الحلال المختلط بالحرام (م ١٥٤٢ و١٥٤٣): إذا كان مقدار الحرام ومالكه مجهولين يحلّ المال بإخراج خمسه؛ وإذا عُلم المقدار وجُهل المالك فيُصرف على الأحوط وجوباً فيما يجمع مصرف الخمس والصدقة.\nالغوص (م ١٥٤٨ و١٥٥٠): نصابه بعد خصم النفقات مثقال شرعي واحد (١٨ حمصة) من الذهب المسكوك؛ والاستخراج بالآلات بدون غوص في البحر فيه الخمس على الأحوط وجوباً.",
-        "en": "Treasure (Rulings 1536 & 1538): Nisab after extraction expenses is 15 Mithqals of gold or 105 Mithqals of silver.\nHalal Mixed with Haram (Rulings 1542–1543): If both amount and owner are unknown, paying 20% purifies the rest; if the amount is known and owner unknown, by obligatory precaution give it where both Khums and charity apply.\nDiving (Rulings 1548 & 1550): Nisab after costs is 1 Sharia Mithqal (18 Nokhod) of coined gold; extracting with tools without diving carries Khums by obligatory precaution.",
-        "ur": "خزانہ (م ۱۵۳۶ و ۱۵۳۸): اخراجات کے بعد نصاب ۱۵ مثقال سونا یا ۱۰۵ مثقال چاندی ہے۔\nحرام سے ملا حلال مال (م ۱۵۴۲ و ۱۵۴۳): مقدار اور مالک دونوں نامعلوم ہوں تو خمس دینے سے باقی حلال ہو جاتا ہے؛ مقدار معلوم اور مالک نامعلوم ہو تو احتیاطِ واجب سے ایسے مصرف میں دے جو خمس و صدقہ دونوں کا مصرف ہو۔\nغواصی (م ۱۵۴۸ و ۱۵۵۰): اخراجات کے بعد نصاب ۱ شرعی مثقال (۱۸ نخود) مسکوک سونا ہے؛ بغیر غوطہ لگائے آلات سے نکالنے پر احتیاطِ واجب سے خمس ہے۔",
-        "es": "Tesoro (1536 y 1538): Nisab tras gastos de 15 Mithqales de oro o 105 de plata.\nHalal mezclado con haram (1542–1543): Si se desconocen monto y dueño, pagar el 20% purifica el resto; si se conoce el monto pero no el dueño, entregar por precaución donde aplique Jums y caridad.\nBuceo (1548 y 1550): Nisab tras gastos de 1 Mithqal islámico (18 Nokhod) de oro acuñado; con herramientas sin bucear tributa por precaución obligatoria.",
-        "hi": "ख़ज़ाना (1536 व 1538): खर्च घटाकर निसाब 15 मिस्क़ाल सोना या 105 मिस्क़ाल चाँदी।\nमिश्रित हलाल-हराम (1542–1543): मात्रा व मालिक दोनों अज्ञात हों तो 20% देने से शेष हलाल; मात्रा ज्ञात व मालिक अज्ञात हो तो एहतियात-ए-वाजिब से खुम्स व सदक़ा दोनों के पात्र को दें।\nगोताखोरी (1548 व 1550): खर्च घटाकर निसाब 1 शरई मिस्क़ाल (18 नोख़ोद) सिक्का सोना; बिना गोता लगाए उपकरणों से प्राप्ति पर एहतियात-ए-वाजिब से खुम्स।"
+        "fa": "غواصی (م ۱۵۴۸ و ۱۵۵۰): نصاب آن پس از کسر مخارج ۱ مثقال شرعی (۱۸ نخود) طلای سکه‌دار است؛ و استخراج با اسباب بدون فرورفتن در دریا بنابر احتیاط واجب خمس دارد.",
+        "ar": "الغوص (م ١٥٤٨ و١٥٥٠): نصابه بعد خصم النفقات مثقال شرعي واحد (١٨ حمصة) من الذهب المسكوك؛ والاستخراج بالآلات بدون غوص في البحر فيه الخمس على الأحوط وجوباً.",
+        "ur": "غواصی (م ۱۵۴۸ و ۱۵۵۰): اخراجات کے بعد نصاب ۱ شرعی مثقال (۱۸ نخود) مسکوک سونا ہے؛ بغیر غوطہ لگائے آلات سے نکالنے پر احتیاطِ واجب سے خمس ہے۔",
+        "en": "Diving (Rulings 1548 & 1550): Nisab after costs is 1 Sharia Mithqal (18 Nokhod) of coined gold; extracting with tools without diving carries Khums by obligatory precaution.",
+        "es": "Buceo (1548 y 1550): Nisab tras gastos de 1 Mithqal islámico (18 Nokhod) de oro acuñado; con herramientas sin bucear tributa por precaución obligatoria.",
+        "hi": "गोताखोरी (1548 व 1550): खर्च घटाकर निसाब 1 शरई मिस्क़ाल (18 नोख़ोद) सिक्का सोना; बिना गोता लगाए उपकरणों से प्राप्ति पर एहतियात-ए-वाजिब से खुम्स।"
       }
     },
     {
-      "id": "mk_20",
-      "group": "distribution",
-      "cat": "cat_seven",
-      "type": "ihtiyat",
-      "vol": 1,
+      "id": "mk_20a",
       "nums": [
         "1566",
-        "1567",
-        "1569",
-        "1574",
-        "1575",
-        "1576"
+        "1567"
       ],
+      "cat": "cat_seven",
+      "type": "fatwa",
       "num": {
-        "fa": "توضیح‌المسائل، مسائل ۱۵۶۶–۱۵۷۶ (مصرف خمس، اجازه سهم سادات و شرایط مستحقین)",
-        "ar": "توضيح المسائل، المسائل ١٥٦٦–١٥٧٦ (مصرف الخمس وإذن سهم السادة وشروط المستحقين)",
-        "en": "Tawdih al-Masa'il, Rulings 1566–1576 (Distribution, Permission for Sadat Share & Eligibility)",
-        "ur": "توضیح المسائل، مسائل ۱۵۶۶–۱۵۷۶ (مصرفِ خمس، سہمِ سادات کی اجازت اور شرائط)",
-        "es": "Tawdih al-Masa'il, Normas 1566–1576 (Distribución, Permiso para Sadat y Requisitos)",
-        "hi": "तौज़ीह अल-मसाइल, नियम 1566–1576 (वितरण, सहम-ए-सादात अनुमति व पात्रता)"
+        "fa": "توضیح‌المسائل، مسائل ۱۵۶۶ و ۱۵۶۷ (مصرف سهم امام و سهم سادات)",
+        "ar": "توضيح المسائل، المسألتان ١٥٦٦ و١٥٦٧ (مصرف سهم الإمام وسهم السادة)",
+        "ur": "توضیح المسائل، مسائل ۱۵۶۶ و ۱۵۶۷ (سہمِ امام اور سہمِ سادات کا مصرف)",
+        "en": "Tawdih al-Masa'il, Rulings 1566 & 1567 (Distribution of Share of Imam & Share of Sadat)",
+        "es": "Tawdih al-Masa'il, Normas 1566 y 1567 (Distribución de Parte del Imam y Parte de Sadat)",
+        "hi": "तौज़ीह अल-मसाइल, नियम 1566 व 1567 (सहम-ए-इमाम और सहम-ए-सादात का वितरण)"
       },
       "text": {
-        "fa": "مسأله ۱۵۶۶ و ۱۵۶۷: خمس دو نیمه است: سهم امام (ع) که باید به مجتهد عادل یا نماینده او داده شود و مصرف آن در مساجد و مدارس تنها با اجازه مجتهد و رعایت اولویت مجاز است؛ و سهم سادات برای سادات فقیر، یتیم یا در راه‌مانده.\nمسأله ۱۵۶۹ و کتاب احکام خمس م ۵۳: سهم سادات را بدون اجازه مجتهد نمی‌توان پرداخت (بنابر احتیاط واجب) و سهم امام نیز بدون اجازه مجتهد قبول نیست.\nمسأله ۱۵۷۶: بنابر احتیاط واجب سادات نمی‌توانند بیش از مخارج یک سال خود از خمس بگیرند.",
-        "ar": "مسألة ١٥٦٦ و١٥٦٧: الخمس نصفان: سهم الإمام (عج) ويُسلّم للمجتهد العادل أو وكيله ولا يجوز صرفه في المساجد والمدارس إلا بإذن المجتهد ومراعاة الأولوية؛ وسهم السادة للسادة الفقراء أو الأيتام أو أبناء السبيل.\nمسألة ١٥٦٩ وكتاب أحكام الخمس م ٥٣: لا يجوز دفع سهم السادة بدون إذن المجتهد (على الأحوط وجوباً)، ولا يُقبل سهم الإمام بدون إذن المجتهد.\nمسألة ١٥٧٦: على الأحوط وجوباً لا يجوز للسادة أخذ أكثر من مؤونة سنة واحدة من الخمس.",
-        "en": "Rulings 1566–1567: Khums has two halves: Share of Imam (a.s.), given to a just Mujtahid or his representative (spending on mosques/schools requires permission and priority); and Share of Sadat for poor, orphan, or stranded Sadat.\nRuling 1569 & Book of Khums Ruling 53: Share of Sadat cannot be paid without the Mujtahid's permission (by obligatory precaution), and Share of Imam is not accepted without permission.\nRuling 1576: By obligatory precaution, Sadat may not receive more than one year's living expenses from Khums.",
-        "ur": "مسئلہ ۱۵۶۶ و ۱۵۶۷: خمس کے دو نصف ہیں: سہمِ امام (عج) مجتہدِ عادل یا نمائندے کو دیا جائے (مساجد و مدارس میں خرچ صرف مجتہد کی اجازت و اولویت سے جائز ہے)؛ اور سہمِ سادات فقیر، یتیم یا مسافر سادات کے لیے۔\nمسئلہ ۱۵۶۹ و کتاب احکامِ خمس م ۵۳: سہمِ سادات مجتہد کی اجازت کے بغیر نہیں دیا جا سکتا (احتیاطِ واجب) اور سہمِ امام بھی بغیر اجازت قبول نہیں۔\nمسئلہ ۱۵۷۶: احتیاطِ واجب سے سادات ایک سال کے اخراجات سے زیادہ خمس نہیں لے سکتے۔",
-        "es": "Normas 1566–1567: El Jums se divide en Parte del Imam (a.s.) para un Mujtahid justo o su representante (mezquitas/escuelas requieren permiso y prioridad) y Parte de los Sadat para Sadat pobres, huérfanos o varados.\nNorma 1569 y Norma 53: La Parte de Sadat no puede pagarse sin permiso del Mujtahid (precaución obligatoria), y la del Imam no es válida sin permiso.\nNorma 1576: Por precaución obligatoria, un Sayyid no puede recibir más de los gastos de un año.",
-        "hi": "नियम 1566–1567: खुम्स के दो हिस्से हैं: सहम-ए-इमाम (अ.स.) न्यायप्रिय मुजतहिद या प्रतिनिधि को दें (मस्जिद/मदरसों में खर्च अनुमति व प्राथमिकता से वैध); और सहम-ए-सादात ग़रीब, अनाथ या फंसे सादात के लिए।\nनियम 1569 व नियम 53: सहम-ए-सादात मुजतहिद की अनुमति बिना नहीं दिया जा सकता (एहतियात-ए-वाजिब), और सहम-ए-इमाम भी बिना अनुमति अमान्य है।\nनियम 1576: एहतियात-ए-वाजिब से सादात एक वर्ष के खर्च से अधिक न लें।"
+        "fa": "مسأله ۱۵۶۶ و ۱۵۶۷: خمس دو نیمه است: سهم امام (ع) که باید به مجتهد عادل یا نماینده او داده شود و مصرف آن در مساجد و مدارس تنها با اجازه مجتهد و رعایت اولویت مجاز است؛ و سهم سادات برای سادات فقیر، یتیم یا در راه‌مانده.",
+        "ar": "مسألة ١٥٦٦ و١٥٦٧: الخمس نصفان: سهم الإمام (عج) ويُسلّم للمجتهد العادل أو وكيله ولا يجوز صرفه في المساجد والمدارس إلا بإذن المجتهد ومراعاة الأولوية؛ وسهم السادة للسادة الفقراء أو الأيتام أو أبناء السبيل.",
+        "ur": "مسئلہ ۱۵۶۶ و ۱۵۶۷: خمس کے دو نصف ہیں: سہمِ امام (عج) مجتہدِ عادل یا نمائندے کو دیا جائے (مساجد و مدارس میں خرچ صرف مجتہد کی اجازت و اولویت سے جائز ہے)؛ اور سہمِ سادات فقیر، یتیم یا مسافر سادات کے لیے۔",
+        "en": "Rulings 1566–1567: Khums has two halves: Share of Imam (a.s.), given to a just Mujtahid or his representative (spending on mosques/schools requires permission and priority); and Share of Sadat for poor, orphan, or stranded Sadat.",
+        "es": "Normas 1566–1567: El Jums se divide en Parte del Imam (a.s.) para un Mujtahid justo o su representante (mezquitas/escuelas requieren permiso y prioridad) y Parte de los Sadat para Sadat pobres, huérfanos o varados.",
+        "hi": "नियम 1566–1567: खुम्स के दो हिस्से हैं: सहम-ए-इमाम (अ.स.) न्यायप्रिय मुजतहिद या प्रतिनिधि को दें (मस्जिद/मदरसों में खर्च अनुमति व प्राथमिकता से वैध); और सहम-ए-सादात ग़रीब, अनाथ या फंसे सादात के लिए।"
       }
     },
     {
-      "id": "mk_21",
-      "group": "distribution",
-      "cat": "cat_seven",
-      "type": "fatwa",
-      "vol": 1,
+      "id": "mk_20b",
       "nums": [
-        "1577",
-        "1578",
-        "1580",
-        "1581",
-        "1582",
-        "1583"
+        "1569",
+        "53",
+        "1576"
       ],
+      "cat": "cat_seven",
+      "type": "ihtiyat",
       "num": {
-        "fa": "توضیح‌المسائل، مسائل ۱۵۷۷–۱۵۸۳ (سرمایه برای سادات، انتقال خمس و احتساب طلب از سید)",
-        "ar": "توضيح المسائل، المسائل ١٥٧٧–١٥٨٣ (رأس المال للسادة، نقل الخمس واحتساب الدين على السيّد)",
-        "en": "Tawdih al-Masa'il, Rulings 1577–1583 (Capital for Sadat, Transporting Khums & Offsetting Debt)",
-        "ur": "توضیح المسائل، مسائل ۱۵۷۷–۱۵۸۳ (سادات کے لیے سرمایہ، خمس کی منتقلی اور سید سے قرض کا حساب)",
-        "es": "Tawdih al-Masa'il, Normas 1577–1583 (Capital para Sadat, Traslado y Compensación de Deuda)",
-        "hi": "तौज़ीह अल-मसाइल, नियम 1577–1583 (सादात हेतु पूँजी, स्थानांतरण व ऋण समायोजन)"
+        "fa": "توضیح‌المسائل، مسائل ۱۵۶۹ و ۱۵۷۶ (اجازه مجتهد در سهم سادات و سقف مخارج یک سال)",
+        "ar": "توضيح المسائل، المسألتان ١٥٦٩ و١٥٧٦ (إذن المجتهد في سهم السادة وسقف مؤونة سنة)",
+        "ur": "توضیح المسائل، مسائل ۱۵۶۹ و ۱۵۷۶ (سہمِ سادات میں مجتہد کی اجازت اور ایک سال کی حد)",
+        "en": "Tawdih al-Masa'il, Rulings 1569 & 1576 (Mujtahid's Permission for Sadat Share & One-Year Cap)",
+        "es": "Tawdih al-Masa'il, Normas 1569 y 1576 (Permiso del Mujtahid para Sadat y Tope de Un Año)",
+        "hi": "तौज़ीह अल-मसाइल, नियम 1569 व 1576 (सहम-ए-सादात हेतु मुजतहिद की अनुमति और एक वर्ष की सीमा)"
       },
       "text": {
-        "fa": "مسأله ۱۵۷۸: برای سادات فقیر که نیاز به سرمایه کسب دارند می‌توان به اندازه تأمین نیاز زندگی از خمس داد.\nمسأله ۱۵۸۰: احتیاط واجب آن است که سهم سادات از خود مال یا پول رایج داده شود نه از جنس دیگر.\nمسأله ۱۵۸۱ و ۱۵۸۲: طلب از سید نیازمند را می‌توان بابت سهم سادات حساب کرد (در سهم امام با اجازه حاکم شرع) و لازم نیست به سید گفته شود این پول خمس است.\nمسأله ۱۵۷۷: انتقال خمس به شهر دیگر اشکال ندارد ولی اگر تلف شود بنابر احتیاط واجب ضامن است مگر به نماینده حاکم شرع داده باشد.",
-        "ar": "مسألة ١٥٧٨: يجوز إعطاء السادة الفقراء المحتاجين لرأس مال عمل من الخمس بقدر ما يؤمّن حاجة معيشتهم.\nمسألة ١٥٨٠: الأحوط وجوباً دفع سهم السادة من عين المال أو النقد الرائج لا من جنس آخر.\nمسألة ١٥٨١ و١٥٨٢: يجوز احتساب الدين على السيّد المحتاج من سهم السادة (وفي سهم الإمام بإذن الحاكم الشرعي)، ولا يلزم إعلام السيّد بأن هذا المال خمس.\nمسألة ١٥٧٧: يجوز نقل الخمس إلى بلد آخر، لكن إن تلف فهو ضامن على الأحوط وجوباً إلا إذا سلّمه لوكيل الحاكم الشرعي.",
-        "en": "Ruling 1578: Poor Sadat needing business capital may be given enough from Khums to secure their livelihood.\nRuling 1580: By obligatory precaution, Share of Sadat must be paid from the asset itself or prevailing currency, not other goods.\nRulings 1581–1582: A debt owed by a needy Sayyid may be counted as Share of Sadat (for Share of Imam, requires permission), and one need not inform the Sayyid it is Khums.\nRuling 1577: Transporting Khums to another city is permissible, but if lost, the sender is liable by obligatory precaution unless handed to the religious authority's representative.",
-        "ur": "مسئلہ ۱۵۷۸: فقیر سادات جنہیں کاروباری سرمائے کی ضرورت ہو، زندگی کی ضرورت پوری ہونے کے بقدر خمس دیا جا سکتا ہے۔\nمسئلہ ۱۵۸۰: احتیاطِ واجب سے سہمِ سادات خود مال یا رائج کرنسی سے دیا جائے، کسی اور جنس سے نہیں۔\nمسئلہ ۱۵۸۱ و ۱۵۸۲: ضرورت مند سید سے قرض سہمِ سادات میں شمار کیا جا سکتا ہے (سہمِ امام میں حاکمِ شرع کی اجازت سے) اور سید کو بتانا ضروری نہیں کہ یہ خمس ہے۔\nمسئلہ ۱۵۷۷: دوسرے شہر منتقل کرنا جائز ہے، مگر ضائع ہو تو احتیاطِ واجب سے ضامن ہے الا یہ کہ نمائندے کو دے دیا ہو۔",
-        "es": "Norma 1578: Puede darse capital comercial del Jums a Sadat pobres en la medida necesaria para su sustento.\nNorma 1580: Por precaución obligatoria, la Parte de Sadat se entrega del mismo bien o moneda corriente, no otros bienes.\nNormas 1581–1582: Una deuda de un Sayyid necesitado puede contarse como Parte de Sadat (para Parte del Imam con permiso), sin necesidad de informarle que es Jums.\nNorma 1577: Trasladar el Jums a otra ciudad es lícito, pero si se pierde el remitente responde por precaución obligatoria salvo haberlo entregado a un representante.",
-        "hi": "नियम 1578: ग़रीब सादात को जीवनयापन हेतु पर्याप्त व्यावसायिक पूँजी खुम्स से दी जा सकती है।\nनियम 1580: एहतियात-ए-वाजिब से सहम-ए-सादात उसी संपत्ति या प्रचलित मुद्रा से दिया जाए, अन्य वस्तु से नहीं।\nनियम 1581–1582: ज़रूरतमंद सैय्यद का ऋण सहम-ए-सादात में गिना जा सकता है (सहम-ए-इमाम में अनुमति से) और यह बताना आवश्यक नहीं कि यह खुम्स है।\nनियम 1577: दूसरे शहर ले जाना वैध है, पर खो जाने पर एहतियात-ए-वाजिब से उत्तरदायी होगा जब तक प्रतिनिधि को न सौंप दे।"
+        "fa": "مسأله ۱۵۶۹ و کتاب احکام خمس م ۵۳: سهم سادات را بدون اجازه مجتهد نمی‌توان پرداخت (بنابر احتیاط واجب) و سهم امام نیز بدون اجازه مجتهد قبول نیست.\nمسأله ۱۵۷۶: بنابر احتیاط واجب سادات نمی‌توانند بیش از مخارج یک سال خود از خمس بگیرند.",
+        "ar": "مسألة ١٥٦٩ وكتاب أحكام الخمس م ٥٣: لا يجوز دفع سهم السادة بدون إذن المجتهد (على الأحوط وجوباً)، ولا يُقبل سهم الإمام بدون إذن المجتهد.\nمسألة ١٥٧٦: على الأحوط وجوباً لا يجوز للسادة أخذ أكثر من مؤونة سنة واحدة من الخمس.",
+        "ur": "مسئلہ ۱۵۶۹ و کتاب احکامِ خمس م ۵۳: سہمِ سادات مجتہد کی اجازت کے بغیر نہیں دیا جا سکتا (احتیاطِ واجب) اور سہمِ امام بھی بغیر اجازت قبول نہیں۔\nمسئلہ ۱۵۷۶: احتیاطِ واجب سے سادات ایک سال کے اخراجات سے زیادہ خمس نہیں لے سکتے۔",
+        "en": "Ruling 1569 & Book of Khums Ruling 53: Share of Sadat cannot be paid without the Mujtahid's permission (by obligatory precaution), and Share of Imam is not accepted without permission.\nRuling 1576: By obligatory precaution, Sadat may not receive more than one year's living expenses from Khums.",
+        "es": "Norma 1569 y Norma 53: La Parte de Sadat no puede pagarse sin permiso del Mujtahid (precaución obligatoria), y la del Imam no es válida sin permiso.\nNorma 1576: Por precaución obligatoria, un Sayyid no puede recibir más de los gastos de un año.",
+        "hi": "नियम 1569 व नियम 53: सहम-ए-सादात मुजतहिद की अनुमति बिना नहीं दिया जा सकता (एहतियात-ए-वाजिब), और सहम-ए-इमाम भी बिना अनुमति अमान्य है।\nनियम 1576: एहतियात-ए-वाजिब से सादात एक वर्ष के खर्च से अधिक न लें।"
+      }
+    },
+    {
+      "id": "mk_21a",
+      "nums": [
+        "1578",
+        "1581",
+        "1582"
+      ],
+      "cat": "cat_seven",
+      "type": "fatwa",
+      "num": {
+        "fa": "توضیح‌المسائل، مسائل ۱۵۷۸، ۱۵۸۱ و ۱۵۸۲ (سرمایه برای سادات و احتساب طلب از سید)",
+        "ar": "توضيح المسائل، المسائل ١٥٧٨ و١٥٨١ و١٥٨٢ (رأس المال للسادة واحتساب الدين على السيّد)",
+        "ur": "توضیح المسائل، مسائل ۱۵۷۸، ۱۵۸۱ و ۱۵۸۲ (سادات کے لیے سرمایہ اور سید سے قرض کا حساب)",
+        "en": "Tawdih al-Masa'il, Rulings 1578, 1581 & 1582 (Capital for Sadat & Offsetting Debt)",
+        "es": "Tawdih al-Masa'il, Normas 1578, 1581 y 1582 (Capital para Sadat y Compensación de Deuda)",
+        "hi": "तौज़ीह अल-मसाइल, नियम 1578, 1581 व 1582 (सादात हेतु पूँजी और ऋण समायोजन)"
+      },
+      "text": {
+        "fa": "مسأله ۱۵۷۸: برای سادات فقیر که نیاز به سرمایه کسب دارند می‌توان به اندازه تأمین نیاز زندگی از خمس داد.\nمسأله ۱۵۸۱ و ۱۵۸۲: طلب از سید نیازمند را می‌توان بابت سهم سادات حساب کرد (در سهم امام با اجازه حاکم شرع) و لازم نیست به سید گفته شود این پول خمس است.",
+        "ar": "مسألة ١٥٧٨: يجوز إعطاء السادة الفقراء المحتاجين لرأس مال عمل من الخمس بقدر ما يؤمّن حاجة معيشتهم.\nمسألة ١٥٨١ و١٥٨٢: يجوز احتساب الدين على السيّد المحتاج من سهم السادة (وفي سهم الإمام بإذن الحاكم الشرعي)، ولا يلزم إعلام السيّد بأن هذا المال خمس.",
+        "ur": "مسئلہ ۱۵۷۸: فقیر سادات جنہیں کاروباری سرمائے کی ضرورت ہو، زندگی کی ضرورت پوری ہونے کے بقدر خمس دیا جا سکتا ہے۔\nمسئلہ ۱۵۸۱ و ۱۵۸۲: ضرورت مند سید سے قرض سہمِ سادات میں شمار کیا جا سکتا ہے (سہمِ امام میں حاکمِ شرع کی اجازت سے) اور سید کو بتانا ضروری نہیں کہ یہ خمس ہے۔",
+        "en": "Ruling 1578: Poor Sadat needing business capital may be given enough from Khums to secure their livelihood.\nRulings 1581–1582: A debt owed by a needy Sayyid may be counted as Share of Sadat (for Share of Imam, requires permission), and one need not inform the Sayyid it is Khums.",
+        "es": "Norma 1578: Puede darse capital comercial del Jums a Sadat pobres en la medida necesaria para su sustento.\nNormas 1581–1582: Una deuda de un Sayyid necesitado puede contarse como Parte de Sadat (para Parte del Imam con permiso), sin necesidad de informarle que es Jums.",
+        "hi": "नियम 1578: ग़रीब सादात को जीवनयापन हेतु पर्याप्त व्यावसायिक पूँजी खुम्स से दी जा सकती है।\nनियम 1581–1582: ज़रूरतमंद सैय्यद का ऋण सहम-ए-सादात में गिना जा सकता है (सहम-ए-इमाम में अनुमति से) और यह बताना आवश्यक नहीं कि यह खुम्स है।"
+      }
+    },
+    {
+      "id": "mk_21b",
+      "nums": [
+        "1580",
+        "1577"
+      ],
+      "cat": "cat_seven",
+      "type": "ihtiyat",
+      "num": {
+        "fa": "توضیح‌المسائل، مسائل ۱۵۸۰ و ۱۵۷۷ (پرداخت از پول رایج و ضمان در انتقال خمس به شهر دیگر)",
+        "ar": "توضيح المسائل، المسألتان ١٥٨٠ و١٥٧٧ (الدفع من النقد الرائج والضمان في نقل الخمس)",
+        "ur": "توضیح المسائل، مسائل ۱۵۸۰ و ۱۵۷۷ (رائج کرنسی میں ادائیگی اور دوسرے شہر منتقلی کا ضمان)",
+        "en": "Tawdih al-Masa'il, Rulings 1580 & 1577 (Paying in Cash/Currency & Liability When Transporting Khums)",
+        "es": "Tawdih al-Masa'il, Normas 1580 y 1577 (Pago en Moneda Corriente y Responsabilidad en Traslado)",
+        "hi": "तौज़ीह अल-मसाइल, नियम 1580 व 1577 (प्रचलित मुद्रा में भुगतान और स्थानांतरण पर दायित्व)"
+      },
+      "text": {
+        "fa": "مسأله ۱۵۸۰: احتیاط واجب آن است که سهم سادات از خود مال یا پول رایج داده شود نه از جنس دیگر.\nمسأله ۱۵۷۷: انتقال خمس به شهر دیگر اشکال ندارد ولی اگر تلف شود بنابر احتیاط واجب ضامن است مگر به نماینده حاکم شرع داده باشد.",
+        "ar": "مسألة ١٥٨٠: الأحوط وجوباً دفع سهم السادة من عين المال أو النقد الرائج لا من جنس آخر.\nمسألة ١٥٧٧: يجوز نقل الخمس إلى بلد آخر، لكن إن تلف فهو ضامن على الأحوط وجوباً إلا إذا سلّمه لوكيل الحاكم الشرعي.",
+        "ur": "مسئلہ ۱۵۸۰: احتیاطِ واجب سے سہمِ سادات خود مال یا رائج کرنسی سے دیا جائے، کسی اور جنس سے نہیں۔\nمسئلہ ۱۵۷۷: دوسرے شہر منتقل کرنا جائز ہے، مگر ضائع ہو تو احتیاطِ واجب سے ضامن ہے الا یہ کہ نمائندے کو دے دیا ہو۔",
+        "en": "Ruling 1580: By obligatory precaution, Share of Sadat must be paid from the asset itself or prevailing currency, not other goods.\nRuling 1577: Transporting Khums to another city is permissible, but if lost, the sender is liable by obligatory precaution unless handed to the religious authority's representative.",
+        "es": "Norma 1580: Por precaución obligatoria, la Parte de Sadat se entrega del mismo bien o moneda corriente, no otros bienes.\nNorma 1577: Trasladar el Jums a otra ciudad es lícito, pero si se pierde el remitente responde por precaución obligatoria salvo haberlo entregado a un representante.",
+        "hi": "नियम 1580: एहतियात-ए-वाजिब से सहम-ए-सादात उसी संपत्ति या प्रचलित मुद्रा से दिया जाए, अन्य वस्तु से नहीं।\nनियम 1577: दूसरे शहर ले जाना वैध है, पर खो जाने पर एहतियात-ए-वाजिब से उत्तरदायी होगा जब तक प्रतिनिधि को न सौंप दे।"
       }
     }
   ]

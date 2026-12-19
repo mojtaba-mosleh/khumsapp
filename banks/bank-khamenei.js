@@ -1,4 +1,4 @@
-// Ayatollah Shahid Khamenei Khums Bank — FA, AR, UR, EN, ES, HI (v5.5)
+// Grand Ayatollah Martyr Khamenei Khums Bank — FA, AR, UR, EN, ES, HI (v6.2)
 window.MARJA_BANKS = window.MARJA_BANKS || {};
 window.MARJA_BANKS.khamenei = {
   "groups": {
@@ -111,7 +111,7 @@ window.MARJA_BANKS.khamenei = {
       }
     },
     "exemptions": {
-      "type": "fatwa",
+      "type": "mixed",
       "cat": "cat_income",
       "title": {
         "fa": "درآمدهای معاف و مشمول (هدیه، عیدی، جایزه، پاداش، سنوات، ارث، مهریه و دیه)",
@@ -507,7 +507,7 @@ window.MARJA_BANKS.khamenei = {
       }
     },
     "suspicious": {
-      "type": "ihtiyat",
+      "type": "mixed",
       "cat": "cat_susp",
       "title": {
         "fa": "اموال مشکوک، کسی که سال خمسی نداشته، مهلت‌گیری و حکم مصالحه",
@@ -819,32 +819,53 @@ window.MARJA_BANKS.khamenei = {
       }
     },
     {
-      "id": "kh_07",
-      "group": "exemptions",
-      "cat": "cat_income",
-      "type": "fatwa",
-      "vol": 3,
+      "id": "kh_07a",
       "nums": [
         "851",
         "852",
-        "853",
-        "859"
+        "853"
       ],
+      "cat": "cat_income",
+      "type": "fatwa",
       "num": {
-        "fa": "استفتائات، س ۸۵۱–۸۵۳، ۸۵۹ و رساله آموزشی (هبه، جایزه بانکی، ارث، مهریه و دیه)",
-        "ar": "الاستفتاءات، س ٨٥١–٨٥٣ و٨٥٩ والرسالة التعليمية (الهبة، الجوائز المصرفية، الإرث، المهر والدية)",
-        "en": "Istifta'at, Q. 851–853, 859 & Educational Treatise (Gifts, Bank Prizes, Inheritance, Mahr & Diyah)",
-        "ur": "استفتائات، س ۸۵۱–۸۵۳، ۸۵۹ اور رسالہ آموزشی (ہبہ، انعام، میراث، مہر و دیت)",
-        "es": "Istifta'at, P. 851–853, 859 y Tratado Educativo (Regalos, Premios, Herencia, Mahr y Diyah)",
-        "hi": "इस्तिफ़्ताआत, प्र. 851–853, 859 और शैक्षिक रिसाला (उपहार, पुरस्कार, विरासत, मेहर व दियत)"
+        "fa": "استفتائات، س ۸۵۱–۸۵۳ و رساله آموزشی (هبه، هدیه، جایزه بانکی، مهریه و دیه)",
+        "ar": "الاستفتاءات، س ٨٥١–٨٥٣ والرسالة التعليمية (الهبة والهدية والجوائز والمهر والدية)",
+        "ur": "استفتائات، س ۸۵۱–۸۵۳ اور رسالہ آموزشی (ہبہ، ہدیہ، بینک انعام، مہر اور دیت)",
+        "en": "Istifta'at, Q. 851–853 & Educational Treatise (Gifts, Bank Prizes, Mahr & Diyah)",
+        "es": "Istifta'at, P. 851–853 y Tratado Educativo (Regalos, Premios Bancarios, Mahr y Diyah)",
+        "hi": "इस्तिफ़्ताआत, प्र. 851–853 और शैक्षिक रिसाला (उपहार, बैंक पुरस्कार, मेहर व दियत)"
       },
       "text": {
-        "fa": "س ۸۵۱: دادن خمس هبه، هدیه و عیدی واجب نیست، هرچند احوط است در صورت زیاد آمدن از مخارج سال پرداخت شود.\nس ۸۵۲ و رساله آموزشی: جوایز بانک‌ها و صندوق‌های قرض‌الحسنه و مبالغ اهدایی بنیاد شهید به خانواده‌های شهدا (س ۸۵۳) و دیه و مهریه خمس ندارد.\nس ۸۵۹: ارث و هبه و پول فروش آن‌ها خمس ندارد، مگر نگهداری آن به قصد تجارت و زیاد شدن قیمت باشد که در این صورت پس از فروش، بنابر احتیاط واجب ارزش افزوده آن پس از کسر تورم جزو درآمد سال فروش است.",
-        "ar": "س ٨٥١: لا يجب إخراج خمس الهبة والهدية والعيدية، وإن كان الأحوط دفعه إذا فاضت عن مؤونة السنة.\nس ٨٥٢ والرسالة التعليمية: لا خمس في جوائز المصارف وصناديق القرض الحسن، ولا في المبالغ المقدمة من مؤسسة الشهيد لعوائل الشهداء (س ٨٥٣)، ولا في الدية والمهر.\nس ٨٥٩: لا خمس في الإرث والهبة وثمن بيعهما، إلا إذا حُفظا بقصد التجارة وارتفاع السعر؛ فعندئذ بعد البيع تدخل القيمة المضافة بعد خصم التضخم — على الأحوط وجوباً — في أرباح سنة البيع.",
-        "en": "Q. 851: Khums is not obligatory on Hibah, gifts, and Eidi, though paying it on surplus over annual expenses is better precaution.\nQ. 852 & Educational Treatise: Bank/Qard al-Hasan prizes, Martyr Foundation grants to martyrs' families (Q. 853), Diyah, and Mahr carry no Khums.\nQ. 859: Inheritance, gifts, and proceeds of their sale have no Khums, unless held for trade and price appreciation, in which case after sale the value increase above inflation counts by obligatory precaution as sale-year income.",
-        "ur": "س ۸۵۱: ہبہ، ہدیہ اور عیدی کا خمس واجب نہیں، اگرچہ سالانہ خرچ سے بچنے پر ادا کرنا احوط ہے۔\nس ۸۵۲ و رسالہ آموزشی: بینک/قرضِ حسنہ انعامات، شہداء کے اہلِ خانہ کو ملنے والی رقوم (س ۸۵۳)، دیت اور مہر پر خمس نہیں۔\nس ۸۵۹: میراث، ہبہ اور ان کی فروخت کی رقم پر خمس نہیں، مگر یہ کہ تجارت و قیمت بڑھنے کی نیت سے رکھے گئے ہوں تو فروخت کے بعد افراطِ زر منہا کر کے اضافی قدر پر احتیاطِ واجب سے خمس ہے۔",
-        "es": "P. 851: Hibah, regalos y Eidi no obligan Jums, aunque pagarlo sobre excedentes es mejor precaución.\nP. 852 y Tratado Educativo: Premios bancarios, ayudas a familias de mártires (P. 853), Diyah y Mahr están exentos.\nP. 859: Herencia, regalos y su venta están exentos, salvo tenencia con fin comercial, donde tras vender tributa el aumento sobre inflación por precaución obligatoria.",
-        "hi": "प्र. 851: हिबा, उपहार और ईदी पर खुम्स अनिवार्य नहीं, यद्यपि अधिशेष पर देना बेहतर सावधानी है।\nप्र. 852 व शैक्षिक रिसाला: बैंक/क़र्ज़-ए-हसन पुरस्कार, शहीद परिवारों को अनुदान (प्र. 853), दियत व मेहर मुक्त हैं।\nप्र. 859: विरासत, उपहार व उनकी बिक्री मुक्त हैं, जब तक व्यापार के इरादे से न रखे गए हों, जहाँ बिक्री पर मुद्रास्फीति से अधिक वृद्धि पर एहतियात-ए-वाजिब से खुम्स है।"
+        "fa": "س ۸۵۱: دادن خمس هبه، هدیه و عیدی واجب نیست، هرچند احوط است در صورت زیاد آمدن از مخارج سال پرداخت شود.\nس ۸۵۲ و رساله آموزشی: جوایز بانک‌ها و صندوق‌های قرض‌الحسنه و مبالغ اهدایی بنیاد شهید به خانواده‌های شهدا (س ۸۵۳) و دیه و مهریه خمس ندارد.",
+        "ar": "س ٨٥١: لا يجب إخراج خمس الهبة والهدية والعيدية، وإن كان الأحوط دفعه إذا فاضت عن مؤونة السنة.\nس ٨٥٢ والرسالة التعليمية: لا خمس في جوائز المصارف وصناديق القرض الحسن، ولا في المبالغ المقدمة من مؤسسة الشهيد لعوائل الشهداء (س ٨٥٣)، ولا في الدية والمهر.",
+        "ur": "س ۸۵۱: ہبہ، ہدیہ اور عیدی کا خمس واجب نہیں، اگرچہ سالانہ خرچ سے بچنے پر ادا کرنا احوط ہے۔\nس ۸۵۲ و رسالہ آموزشی: بینک/قرضِ حسنہ انعامات، شہداء کے اہلِ خانہ کو ملنے والی رقوم (س ۸۵۳)، دیت اور مہر پر خمس نہیں۔",
+        "en": "Q. 851: Khums is not obligatory on Hibah, gifts, and Eidi, though paying it on surplus over annual expenses is better precaution.\nQ. 852 & Educational Treatise: Bank/Qard al-Hasan prizes, Martyr Foundation grants to martyrs' families (Q. 853), Diyah, and Mahr carry no Khums.",
+        "es": "P. 851: Hibah, regalos y Eidi no obligan Jums, aunque pagarlo sobre excedentes es mejor precaución.\nP. 852 y Tratado Educativo: Premios bancarios, ayudas a familias de mártires (P. 853), Diyah y Mahr están exentos.",
+        "hi": "प्र. 851: हिबा, उपहार और ईदी पर खुम्स अनिवार्य नहीं, यद्यपि अधिशेष पर देना बेहतर सावधानी है।\nप्र. 852 व शैक्षिक रिसाला: बैंक/क़र्ज़-ए-हसन पुरस्कार, शहीद परिवारों को अनुदान (प्र. 853), दियत व मेहर मुक्त हैं।"
+      }
+    },
+    {
+      "id": "kh_07b",
+      "nums": [
+        "859"
+      ],
+      "cat": "cat_income",
+      "type": "mixed",
+      "num": {
+        "fa": "استفتائات، س ۸۵۹ (ارث و هبه و حکم نگهداری آن به قصد تجارت و افزایش قیمت)",
+        "ar": "الاستفتاءات، س ٨٥٩ (الإرث والهبة وحكم حفظهما بقصد التجارة وارتفاع السعر)",
+        "ur": "استفتائات، س ۸۵۹ (میراث و ہبہ اور تجارت و قیمت بڑھنے کی نیت سے رکھنے کا حکم)",
+        "en": "Istifta'at, Q. 859 (Inheritance/Gifts & Holding Them for Trade/Price Appreciation)",
+        "es": "Istifta'at, P. 859 (Herencia/Regalos y Tenencia con Fin Comercial)",
+        "hi": "इस्तिफ़्ताआत, प्र. 859 (विरासत/उपहार और व्यापार हेतु रखने पर मूल्य वृद्धि का नियम)"
+      },
+      "text": {
+        "fa": "س ۸۵۹: ارث و هبه و پول فروش آن‌ها خمس ندارد، مگر نگهداری آن به قصد تجارت و زیاد شدن قیمت باشد که در این صورت پس از فروش، بنابر احتیاط واجب ارزش افزوده آن پس از کسر تورم جزو درآمد سال فروش است.",
+        "ar": "س ٨٥٩: لا خمس في الإرث والهبة وثمن بيعهما، إلا إذا حُفظا بقصد التجارة وارتفاع السعر؛ فعندئذ بعد البيع تدخل القيمة المضافة بعد خصم التضخم — على الأحوط وجوباً — في أرباح سنة البيع.",
+        "ur": "س ۸۵۹: میراث، ہبہ اور ان کی فروخت کی رقم پر خمس نہیں، مگر یہ کہ تجارت و قیمت بڑھنے کی نیت سے رکھے گئے ہوں تو فروخت کے بعد افراطِ زر منہا کر کے اضافی قدر پر احتیاطِ واجب سے خمس ہے۔",
+        "en": "Q. 859: Inheritance, gifts, and proceeds of their sale have no Khums, unless held for trade and price appreciation, in which case after sale the value increase above inflation counts by obligatory precaution as sale-year income.",
+        "es": "P. 859: Herencia, regalos y su venta están exentos, salvo tenencia con fin comercial, donde tras vender tributa el aumento sobre inflación por precaución obligatoria.",
+        "hi": "प्र. 859: विरासत, उपहार व उनकी बिक्री मुक्त हैं, जब तक व्यापार के इरादे से न रखे गए हों, जहाँ बिक्री पर मुद्रास्फीति से अधिक वृद्धि पर एहतियात-ए-वाजिब से खुम्स है।"
       }
     },
     {
@@ -1320,31 +1341,52 @@ window.MARJA_BANKS.khamenei = {
       }
     },
     {
-      "id": "kh_25",
-      "group": "suspicious",
-      "cat": "cat_susp",
-      "type": "ihtiyat",
-      "vol": 1,
+      "id": "kh_25a",
       "nums": [
-        "236",
+        "236"
+      ],
+      "cat": "cat_susp",
+      "type": "mixed",
+      "num": {
+        "fa": "کتاب احکام خمس، س ۲۳۶ (کسی که سال خمسی نداشته و اموال مشکوک)",
+        "ar": "كتاب أحكام الخمس، س ٢٣٦ (من لم تكن له سنة خمسية والأموال المشكوكة)",
+        "ur": "کتاب احکامِ خمس، س ۲۳۶ (جس کا سالِ خمس نہ رہا ہو اور مشکوک اموال)",
+        "en": "Book of Khums, Q. 236 (Having No Prior Khums Year & Doubtful Assets)",
+        "es": "Libro del Jums, P. 236 (Sin Año de Jums Previo y Bienes Dudosos)",
+        "hi": "खुम्स के अहकाम, प्र. 236 (बिना पूर्व खुम्स वर्ष और संदिग्ध संपत्तियाँ)"
+      },
+      "text": {
+        "fa": "س ۲۳۶: کسی که سال خمسی نداشته، اگر بداند مایحتاج را با درآمد پس‌اندازشده سال‌گذشته خریده باید خمس قیمت خرید همراه با تورم را بپردازد، و اگر نمی‌داند بنابر احتیاط واجب با ولی امر خمس یا وکیل ایشان مصالحه شود.",
+        "ar": "س ٢٣٦: من لم تكن له سنة خمسية، إن علم أنه اشترى الاحتياجات بمال مدّخر مرّت عليه السنة وجب دفع خمس سعر الشراء مع التضخم، وإن لم يعلم فالأحوط وجوباً المصالحة مع ولي أمر الخمس أو وكيله.",
+        "ur": "س ۲۳۶: جس کا سالِ خمس نہ رہا ہو، اگر جانتا ہو کہ سامان سال گزشتہ بچت سے خریدا تو قیمتِ خرید مع افراطِ زر کا خمس دے، اور اگر علم نہ ہو تو بنا بر احتیاطِ واجب ولیِ امر خمس یا وکیل سے مصالحت کرے۔",
+        "en": "Q. 236: One who had no Khums year: if certain necessities were bought with saved year-old income, must pay Khums on purchase price adjusted for inflation; if uncertain, must by obligatory precaution settle (Musalahah) with the Wali Amr of Khums or his representative.",
+        "es": "P. 236: Quien no tuvo año de Jums, si sabe que compró bienes necesarios con ahorros vencidos paga Jums del precio de compra ajustado por inflación; si duda, hace Musalahah por precaución obligatoria con el Wali Amr o representante.",
+        "hi": "प्र. 236: जिसका खुम्स वर्ष न रहा हो, यदि जानता हो कि सामान वर्ष-पुरानी बचत से खरीदा तो खरीद मूल्य व मुद्रास्फीति का खुम्स दे; संदेह हो तो एहतियात-ए-वाजिब से वली-ए-अम्र या प्रतिनिधि से मुसालहा करे।"
+      }
+    },
+    {
+      "id": "kh_25b",
+      "nums": [
         "263",
         "264"
       ],
+      "cat": "cat_susp",
+      "type": "fatwa",
       "num": {
-        "fa": "کتاب احکام خمس، س ۲۳۶، ۲۶۳، ۲۶۴ و رساله آموزشی بخش ۱۲ (مصالحه و تأخیر خمس)",
-        "ar": "كتاب أحكام الخمس، س ٢٣٦، ٢٦٣، ٢٦٤ والرسالة التعليمية قسم ١٢ (المصالحة وتأجيل الخمس)",
-        "en": "Book of Khums, Q. 236, 263, 264 & Educational Treatise Sec. 12 (Musalahah & Deferring Khums)",
-        "ur": "کتاب احکامِ خمس، س ۲۳۶، ۲۶۳، ۲۶۴ اور رسالہ آموزشی حصہ ۱۲ (مصالحت و تاخیر)",
-        "es": "Libro del Jums, P. 236, 263, 264 y Tratado Educativo Sec. 12 (Musalahah y Aplazamiento)",
-        "hi": "खुम्स के अहकाम, प्र. 236, 263, 264 व शैक्षिक रिसाला भाग 12 (मुसालहा व मोहलत)"
+        "fa": "رساله آموزشی (بخش ۱۲) و کتاب احکام خمس (س ۲۶۳) — ممنوعیت مصالحه خمس قطعی و مرجع اخذ مهلت",
+        "ar": "الرسالة التعليمية (قسم ١٢) وكتاب أحكام الخمس (س ٢٦٣) — عدم المصالحة في الخمس القطعي والاستمهال",
+        "ur": "رسالہ آموزشی (حصہ ۱۲) اور احکامِ خمس (س ۲۶۳) — قطعی خمس میں مصالحت کی ممانعت اور مہلت",
+        "en": "Educational Treatise (Sec. 12) & Book of Khums (Q. 263) — Certain Khums & Deferral Authority",
+        "es": "Tratado Educativo (Sec. 12) y Libro del Jums (P. 263) — Jums Certero y Aplazamiento",
+        "hi": "शैक्षिक रिसाला (भाग 12) व खुम्स के अहकाम (प्र. 263) — निश्चित खुम्स व मोहलत"
       },
       "text": {
-        "fa": "س ۲۳۶: کسی که سال خمسی نداشته، اگر بداند مایحتاج را با درآمد پس‌اندازشده سال‌گذشته خریده باید خمس قیمت خرید همراه با تورم را بپردازد، و اگر نمی‌داند بنابر احتیاط واجب با ولی امر خمس یا وکیل ایشان مصالحه شود.\nرساله آموزشی: خمس قطعی قابل مصالحه و بخشش نیست و مصالحه در موارد مشکوک است.\nس ۲۶۳: اجازه تأخیر و مهلت‌گیری باید از دفتر یا نماینده مرجع تقلید خود مکلف دریافت شود.",
-        "ar": "س ٢٣٦: من لم تكن له سنة خمسية، إن علم أنه اشترى الاحتياجات بمال مدّخر مرّت عليه السنة وجب دفع خمس سعر الشراء مع التضخم، وإن لم يعلم فالأحوط وجوباً المصالحة مع ولي أمر الخمس أو وكيله.\nالرسالة التعليمية: لا يجوز المصالحة ولا الإسقاط في الخمس القطعي، وإنما المصالحة في الموارد المشكوكة.\nس ٢٦٣: يجب أخذ إذن التأجيل والاستمهال من مكتب أو وكيل مرجع تقليد المكلّف نفسه.",
-        "en": "Q. 236: One who had no Khums year: if certain necessities were bought with saved year-old income, must pay Khums on purchase price adjusted for inflation; if uncertain, must by obligatory precaution settle (Musalahah) with the Wali Amr of Khums or his representative.\nEducational Treatise: Certain Khums cannot be settled or waived; Musalahah applies to doubtful cases.\nQ. 263: Permission for deferral must be obtained from the office or representative of one's own Marja'.",
-        "ur": "س ۲۳۶: جس کا سالِ خمس نہ رہا ہو، اگر جانتا ہو کہ سامان سال گزشتہ بچت سے خریدا تو قیمتِ خرید مع افراطِ زر کا خمس دے، اور اگر علم نہ ہو تو بنا بر احتیاطِ واجب ولیِ امر خمس یا وکیل سے مصالحت کرے۔\nرسالہ آموزشی: قطعی خمس میں مصالحت یا بخشش نہیں ہوتی، مصالحت صرف مشکوک موارد میں ہے۔\nس ۲۶۳: تاخیر اور مہلت کی اجازت صرف اپنے مرجع کے دفتر یا نمائندے سے لی جائے۔",
-        "es": "P. 236: Quien no tuvo año de Jums, si sabe que compró bienes necesarios con ahorros vencidos paga Jums del precio de compra ajustado por inflación; si duda, hace Musalahah por precaución obligatoria con el Wali Amr o representante.\nTratado Educativo: El Jums certero no admite acuerdo ni condonación; la Musalahah es para casos dudosos.\nP. 263: El aplazamiento requiere permiso de la oficina o representante de su propio Marja'.",
-        "hi": "प्र. 236: जिसका खुम्स वर्ष न रहा हो, यदि जानता हो कि सामान वर्ष-पुरानी बचत से खरीदा तो खरीद मूल्य व मुद्रास्फीति का खुम्स दे; संदेह हो तो एहतियात-ए-वाजिब से वली-ए-अम्र या प्रतिनिधि से मुसालहा करे।\nशैक्षिक रिसाला: निश्चित खुम्स में मुसालहा या माफ़ी नहीं होती।\nप्र. 263: मोहलत केवल अपने मर्जा के कार्यालय/प्रतिनिधि से ली जाए।"
+        "fa": "رساله آموزشی: خمس قطعی قابل مصالحه و بخشش نیست و مصالحه در موارد مشکوک است.\nس ۲۶۳: اجازه تأخیر و مهلت‌گیری باید از دفتر یا نماینده مرجع تقلید خود مکلف دریافت شود.",
+        "ar": "الرسالة التعليمية: لا يجوز المصالحة ولا الإسقاط في الخمس القطعي، وإنما المصالحة في الموارد المشكوكة.\nس ٢٦٣: يجب أخذ إذن التأجيل والاستمهال من مكتب أو وكيل مرجع تقليد المكلّف نفسه.",
+        "ur": "رسالہ آموزشی: قطعی خمس میں مصالحت یا بخشش نہیں ہوتی، مصالحت صرف مشکوک موارد میں ہے۔\nس ۲۶۳: تاخیر اور مہلت کی اجازت صرف اپنے مرجع کے دفتر یا نمائندے سے لی جائے۔",
+        "en": "Educational Treatise: Certain Khums cannot be settled or waived; Musalahah applies to doubtful cases.\nQ. 263: Permission for deferral must be obtained from the office or representative of one's own Marja'.",
+        "es": "Tratado Educativo: El Jums certero no admite acuerdo ni condonación; la Musalahah es para casos dudosos.\nP. 263: El aplazamiento requiere permiso de la oficina o representante de su propio Marja'.",
+        "hi": "शैक्षिक रिसाला: निश्चित खुम्स में मुसालहा या माफ़ी नहीं होती।\nप्र. 263: मोहलत केवल अपने मर्जा के कार्यालय/प्रतिनिधि से ली जाए।"
       }
     },
     {

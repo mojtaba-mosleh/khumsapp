@@ -1155,8 +1155,33 @@ tfoot tr.tfoot-net td {
   display: inline-flex;
 }
 [dir="ltr"] .bank-search-icon { right: auto; left: 12px; }
-.bank-search-wrap input[type="search"] { padding-right: 38px !important; }
-[dir="ltr"] .bank-search-wrap input[type="search"] { padding-right: 12px !important; padding-left: 38px !important; }
+.bank-search-wrap input[type="search"] {
+  width: 100%;
+  padding: 10px 38px 10px 14px !important;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.bank-search-wrap input[type="search"]::placeholder {
+  font-family: inherit;
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+.bank-search-wrap input[type="search"]:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+[dir="ltr"] .bank-search-wrap input[type="search"] {
+  padding: 10px 14px 10px 38px !important;
+}
 
 .support-card {
   border: 1.5px solid #d4af37 !important;
@@ -1621,4 +1646,304 @@ tfoot tr.tfoot-net td {
   margin-bottom: 14px;
   font-size: 0.82rem;
   line-height: 1.75;
+}
+
+/* ==================== v6.2 Brand Logo Header, 7-Tab Nav, Mixed Badge, Hadiths, FAQ & Official Site Footer ==================== */
+.header-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.header-brand-logo {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
+}
+@media (max-width: 600px) {
+  .header-brand-logo {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+.main-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: center;
+}
+.main-tabs .tab-btn {
+  flex: 1 1 auto;
+  min-width: 118px;
+  justify-content: center;
+  padding: 9px 12px;
+  font-size: 0.83rem;
+}
+@media (max-width: 640px) {
+  .main-tabs .tab-btn {
+    flex: 1 1 calc(50% - 8px);
+    min-width: 0;
+    font-size: 0.8rem;
+    padding: 8px 8px;
+  }
+}
+
+.badge-mixed {
+  background: linear-gradient(135deg, var(--primary-soft), var(--gold-soft));
+  color: var(--primary);
+  border: 1px solid var(--gold);
+}
+
+.hadith-cat-pills,
+.faq-cat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.cat-chip {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.cat-chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.cat-chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(12, 89, 71, 0.22);
+}
+
+.hadith-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.hadith-card {
+  position: relative;
+  border-radius: 15px;
+  border: 1.5px solid var(--border);
+  border-inline-start: 4px solid var(--gold);
+  background: var(--surface);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.hadith-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lg);
+}
+.hadith-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.hadith-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.hadith-num-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+.hadith-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+.hadith-speaker-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--amber-text);
+  border: 1px solid var(--amber-border);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+.hadith-arabic-box {
+  font-family: 'Noto Naskh Arabic', 'Vazirmatn', serif;
+  font-size: 1.06rem;
+  line-height: 2.15;
+  direction: rtl;
+  text-align: right;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary-soft) 0%, var(--surface-2) 100%);
+  border: 1px solid var(--border);
+  color: var(--text);
+  margin-bottom: 12px;
+}
+.hadith-tr-box {
+  font-size: 0.91rem;
+  line-height: 1.95;
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border-inline-start: 3px solid var(--primary);
+  margin-bottom: 12px;
+}
+.hadith-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.79rem;
+  color: var(--text-muted);
+}
+.hadith-ref-text {
+  font-weight: 700;
+  flex: 1;
+  min-width: 200px;
+}
+.hadith-sources-card {
+  margin-top: 22px;
+}
+.hadith-sources-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.hadith-sources-table th,
+.hadith-sources-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+}
+.hadith-sources-table th {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.faq-item {
+  border: 1.5px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.faq-item[open] {
+  border-color: var(--primary);
+  box-shadow: var(--shadow);
+}
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 16px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--text);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  user-select: none;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item summary::after {
+  content: '+';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+.faq-item[open] summary::after {
+  content: '−';
+  background: var(--primary);
+  color: #ffffff;
+}
+.faq-answer {
+  padding: 12px 16px 15px;
+  font-size: 0.88rem;
+  line-height: 1.9;
+  color: var(--text-muted);
+  border-top: 1px dashed var(--border);
+}
+
+.footer-site-row {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+.footer-site-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  text-decoration: none;
+  direction: ltr;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.footer-site-link:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+.print-site-footer {
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 1.5px solid #0c5947;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0c5947;
 }

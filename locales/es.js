@@ -1,7 +1,7 @@
-// UI Translations — Language: ES (952 keys, v6.1 6-Language Web)
+// UI Translations — Language: ES (976 keys, v6.2 6-Language Web)
 window.I18N = window.I18N || {};
 window.I18N.es = {
-  "appTitle": "Calculadora Integral de Jums y Libro Contable de Años de Jums",
+  "appTitle": "Calculadora de Jums",
   "appSubtitle": "De acuerdo con los veredictos del Gran Ayatolá Mártir Jamenei, Gran Ayatolá Sistani y Gran Ayatolá Makarem Shirazi",
   "disclaimerTop": "Aviso importante: Esta plataforma es completamente independiente y no tiene afiliación oficial con las oficinas de ninguno de los Grandes Maraji' de Taqleed. Partes de la recopilación, organización y adaptación de las normas prácticas (Risalah) e Istifta'at en esta plataforma se elaboraron con ayuda de tecnología de inteligencia artificial; por ello, se recomienda a los mukallafs verificar las normas y los cálculos finales con el texto original de la Risalah para total certeza. Además, dada la posibilidad de cambios en algunas fatwas o nuevos Istifta'at, se aconseja consultar las últimas opiniones jurisprudenciales, así como los asuntos de Musalahah (acuerdo) y Dastgardan, a través de la oficina oficial, el sitio web o los representantes autorizados de su Marja'.",
   "translationNotice": "Aviso de traducción: Los textos de la Risalah (leyes prácticas) e Istifta'at mostrados en este idioma han sido traducidos de la versión original en persa. Para total precisión jurisprudencial, consulte la oficina oficial o el sitio web de su Marja'.",
@@ -952,5 +952,29 @@ window.I18N.es = {
   "fref_diving_tool_t": "Dictamen: Gemas Extraídas con Herramientas sin Bucear",
   "fref_diving_tool_d": "Las gemas extraídas del mar con herramientas sin bucear tributan Jums por precaución obligatoria.",
   "bankStockProfitTitle_khamenei": "Ganancias Bancarias y Dividendos de Acciones",
-  "bankStockProfitTitle_makarem": "Ganancias Bancarias y Dividendos de Acciones"
+  "bankStockProfitTitle_makarem": "Ganancias Bancarias y Dividendos de Acciones",
+  "tabHadiths": "Hadices del Jums",
+  "tabFaq": "Preguntas Frecuentes",
+  "hadithsTitle": "Hadices Seleccionados sobre el Jums (38 Narraciones)",
+  "hadithsSubtitle": "Colección de 38 narraciones de Ahl al-Bayt (a.s.) sobre la filosofía, bendiciones y consecuencias del Jums con referencias clásicas exactas.",
+  "hadithSearchPh": "Buscar narraciones por tema o palabra clave...",
+  "hadithCatAll": "Todos los Temas (38)",
+  "hadithCountLabel": "Narraciones:",
+  "hadithNoResult": "No se encontraron narraciones con esa búsqueda.",
+  "hadithCopyBtn": "Copiar / Compartir Hadiz",
+  "toastHadithCopied": "Hadiz copiado con su fuente exacta y enlace khumsapp.ir.",
+  "hadithSourcesTitle": "Fuentes Clásicas y Datos Bibliográficos",
+  "hadithSrcColAuthor": "Autor",
+  "hadithSrcColBook": "Título del Libro",
+  "hadithSrcColPub": "Datos de Edición y Publicación",
+  "faqTitle": "Preguntas Frecuentes (FAQ)",
+  "faqSubtitle": "Respuestas claras sobre normas jurisprudenciales, privacidad, libro contable e instalación.",
+  "faqSearchPh": "Buscar en preguntas frecuentes...",
+  "faqCatAll": "Todas las Preguntas",
+  "faqNoResult": "No se encontraron preguntas con esa búsqueda.",
+  "siteUrlLabel": "Sitio Web Oficial:",
+  "printSiteLabel": "Generado en Calculadora de Jums — https://khumsapp.ir",
+  "mkMinorIhtiyatLabel": "Precaución Obligatoria sobre Ingresos de Menores (Norma 1521):",
+  "mkMineIhtiyatLabel": "Precaución Obligatoria de Minas sin Nisab (Normas 1526 y 1530):",
+  "mkMineOpt2": "Recurrir a otro Mujtahid (Nisab de 15 Mithqales de oro — debajo cuenta como ingreso anual)"
 };

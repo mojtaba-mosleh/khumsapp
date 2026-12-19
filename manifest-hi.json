@@ -1,7 +1,7 @@
 {
   "name": "खुम्स कैलकुलेटर",
   "short_name": "खुम्स कैलकुलेटर",
-  "description": "व्यापक खुम्स कैलकुलेटर और वार्षिक लेजर",
+  "description": "व्यापक खुम्स कैलकुलेटर, मसाइल बैंक, खुम्स हदीसें और वार्षिक लेजर",
   "start_url": "./hi.html",
   "display": "standalone",
   "background_color": "#f7f6f1",
@@ -10,13 +10,13 @@
   "dir": "ltr",
   "icons": [
     {
-      "src": "icons/icon-192-hi.png?v=6.1",
+      "src": "icons/icon-192.png?v=6.3",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "icons/icon-hi.png?v=6.1",
+      "src": "icons/icon-512.png?v=6.3",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

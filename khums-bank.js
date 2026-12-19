@@ -1,7 +1,7 @@
-// Grand Ayatollah Sistani Khums Bank — FA, AR, UR, EN, ES, HI (v5.5)
+// Grand Ayatollah Sistani Khums Bank — FA, AR, UR, EN, ES, HI (v6.2)
 window.RULING_GROUPS = {
   "ihtiyat_guide": {
-    "type": "ihtiyat",
+    "type": "fatwa",
     "cat": "cat_ihtiyat",
     "title": {
       "fa": "معنای احتیاط واجب (لازم) و نحوه رجوع به مجتهد فالأعلم",
@@ -690,7 +690,7 @@ window.KHUMS_BANK = [
     "id": "iss_02",
     "group": "ihtiyat_guide",
     "cat": "cat_ihtiyat",
-    "type": "ihtiyat",
+    "type": "fatwa",
     "vol": 1,
     "nums": [
       "10"
@@ -907,7 +907,7 @@ window.KHUMS_BANK = [
     "id": "iss_10",
     "group": "exemptions",
     "cat": "cat_income",
-    "type": "ihtiyat",
+    "type": "mixed",
     "vol": 2,
     "nums": [
       "587",
@@ -931,30 +931,51 @@ window.KHUMS_BANK = [
     }
   },
   {
-    "id": "iss_11",
-    "group": "exemptions",
-    "cat": "cat_income",
-    "type": "ihtiyat",
-    "vol": 2,
+    "id": "iss_11a",
     "nums": [
-      "594",
-      "595"
+      "594"
     ],
+    "cat": "cat_income",
+    "type": "fatwa",
     "num": {
-      "fa": "جلد ۲، مسأله ۵۹۴ و ۵۹۵",
-      "ar": "ج ٢، المسألتان ٥٩٤ و٥٩٥",
-      "en": "Vol. 2, Rulings 594 & 595",
-      "ur": "جلد ۲، مسائل ۵۹۴ و ۵۹۵",
-      "es": "Vol. 2, Normas 594 y 595",
-      "hi": "खंड 2, नियम 594 व 595"
+      "fa": "جلد ۲، مسأله ۵۹۴ (خمس و زکات دریافتی فقیر)",
+      "ar": "ج ٢، مسألة ٥٩٤ (الخمس والزكاة المستلمة للفقير)",
+      "ur": "جلد ۲، مسئلہ ۵۹۴ (فقیر کو ملنے والا خمس اور زکوٰۃ)",
+      "en": "Vol. 2, Ruling 594 (Khums & Zakat Received by the Poor)",
+      "es": "Vol. 2, Norma 594 (Jums y Zakat Recibidos por el Pobre)",
+      "hi": "खंड 2, नियम 594 (ग़रीब को मिला खुम्स व ज़कात)"
     },
     "text": {
-      "fa": "مسأله ۵۹۴: مالی که از روی استحقاق به عنوان خمس یا زکات به فقیر داده می‌شود، خمس ندارد؛ ولی منافع و درآمد حاصل از آن چنانچه از مخارج سالش زیاد بیاید خمس دارد.\nمسأله ۵۹۵: مالی را که فقیر بابت صدقه واجب مانند کفارات یا ردّ مظالم یا صدقات مستحبی دریافت کرده و مالک شده و از مخارج سالش زیاد آمده، بنابر احتیاط واجب باید خمس آن را بدهد.",
-      "ar": "مسألة ٥٩٤: المال الذي يُعطى للفقير استحقاقاً بعنوان الخمس أو الزكاة لا خمس فيه، لكن أرباحه ومنافعه اللاحقة فيها الخمس إن فاضت عن مؤونة السنة.\nمسألة ٥٩٥: المال الذي يستلمه الفقير بعنوان صدقة واجبة كالكفارات أو ردّ المظالم أو الصدقات المستحبة ويملكه ويفضل عن مؤونة سنته، يجب عليه خمسه على الأحوط وجوباً.",
-      "en": "Ruling 594: Wealth given to a poor person as entitled Khums or Zakat has no Khums, though profits derived from it later incur Khums if surplus.\nRuling 595: Wealth received and owned by a poor person from obligatory charity (Kaffarah, Radd al-Mazalim) or voluntary charity that exceeds annual living expenses carries Khums by obligatory precaution.",
-      "ur": "مسئلہ ۵۹۴: فقیر کو استحقاق کی بنا پر ملنے والا خمس یا زکوٰۃ معاف ہے، مگر اس سے حاصل ہونے والے بعد کے منافع زائد ہوں تو قابلِ خمس ہیں۔\nمسئلہ ۵۹۵: فقیر کو کفارات، ردِ مظالم یا مستحب صدقہ سے ملنے والا مال اگر سالانہ خرچ سے بچ جائے تو بنا بر احتیاطِ واجب خمس ادا کرے۔",
-      "es": "Norma 594: Jums o Zakat recibidos por un pobre están exentos, pero las ganancias posteriores derivadas de ellos tributan si sobran.\nNorma 595: Los sobrantes anuales recibidos por un pobre de Kaffarah, Radd al-Mazalim o caridad voluntaria tributan por precaución obligatoria.",
-      "hi": "नियम 594: ग़रीब को पात्रता से मिला खुम्स या ज़कात मुक्त है, पर उससे बाद में हुए लाभ अतिरिक्त होने पर खुम्स योग्य हैं।\nनियम 595: ग़रीब को कफ़्फ़ारा, रद्द-ए-मज़ालिम या ऐच्छिक सदक़ा से मिला अधिशेष एहतियात-ए-वाजिब से खुम्स योग्य है।"
+      "fa": "مسأله ۵۹۴: مالی که از روی استحقاق به عنوان خمس یا زکات به فقیر داده می‌شود، خمس ندارد؛ ولی منافع و درآمد حاصل از آن چنانچه از مخارج سالش زیاد بیاید خمس دارد.",
+      "ar": "مسألة ٥٩٤: المال الذي يُعطى للفقير استحقاقاً بعنوان الخمس أو الزكاة لا خمس فيه، لكن أرباحه ومنافعه اللاحقة فيها الخمس إن فاضت عن مؤونة السنة.",
+      "ur": "مسئلہ ۵۹۴: فقیر کو استحقاق کی بنا پر ملنے والا خمس یا زکوٰۃ معاف ہے، مگر اس سے حاصل ہونے والے بعد کے منافع زائد ہوں تو قابلِ خمس ہیں۔",
+      "en": "Ruling 594: Wealth given to a poor person as entitled Khums or Zakat has no Khums, though profits derived from it later incur Khums if surplus.",
+      "es": "Norma 594: Jums o Zakat recibidos por un pobre están exentos, pero las ganancias posteriores derivadas de ellos tributan si sobran.",
+      "hi": "नियम 594: ग़रीब को पात्रता से मिला खुम्स या ज़कात मुक्त है, पर उससे बाद में हुए लाभ अतिरिक्त होने पर खुम्स योग्य हैं।"
+    }
+  },
+  {
+    "id": "iss_11b",
+    "nums": [
+      "595"
+    ],
+    "cat": "cat_income",
+    "type": "ihtiyat",
+    "num": {
+      "fa": "جلد ۲، مسأله ۵۹۵ (مازاد کفارات و صدقات دریافتی فقیر)",
+      "ar": "ج ٢، مسألة ٥٩٥ (فائض الكفارات والصدقات المستلمة للفقير)",
+      "ur": "جلد ۲، مسئلہ ۵۹۵ (فقیر کو ملے کفارات و صدقات کا فاضل)",
+      "en": "Vol. 2, Ruling 595 (Surplus Kaffarah & Charity Received by the Poor)",
+      "es": "Vol. 2, Norma 595 (Excedente de Kaffarah y Caridad Recibido por el Pobre)",
+      "hi": "खंड 2, नियम 595 (ग़रीब को मिले कफ़्फ़ारा व सदक़ा का शेष)"
+    },
+    "text": {
+      "fa": "مسأله ۵۹۵: مالی را که فقیر بابت صدقه واجب مانند کفارات یا ردّ مظالم یا صدقات مستحبی دریافت کرده و مالک شده و از مخارج سالش زیاد آمده، بنابر احتیاط واجب باید خمس آن را بدهد.",
+      "ar": "مسألة ٥٩٥: المال الذي يستلمه الفقير بعنوان صدقة واجبة كالكفارات أو ردّ المظالم أو الصدقات المستحبة ويملكه ويفضل عن مؤونة سنته، يجب عليه خمسه على الأحوط وجوباً.",
+      "ur": "مسئلہ ۵۹۵: فقیر کو کفارات، ردِ مظالم یا مستحب صدقہ سے ملنے والا مال اگر سالانہ خرچ سے بچ جائے تو بنا بر احتیاطِ واجب خمس ادا کرے۔",
+      "en": "Ruling 595: Wealth received and owned by a poor person from obligatory charity (Kaffarah, Radd al-Mazalim) or voluntary charity that exceeds annual living expenses carries Khums by obligatory precaution.",
+      "es": "Norma 595: Los sobrantes anuales recibidos por un pobre de Kaffarah, Radd al-Mazalim o caridad voluntaria tributan por precaución obligatoria.",
+      "hi": "नियम 595: ग़रीब को कफ़्फ़ारा, रद्द-ए-मज़ालिम या ऐच्छिक सदक़ा से मिला अधिशेष एहतियात-ए-वाजिब से खुम्स योग्य है।"
     }
   },
   {
@@ -1395,31 +1416,52 @@ window.KHUMS_BANK = [
     }
   },
   {
-    "id": "iss_28",
-    "group": "jabr",
-    "cat": "cat_jabr",
-    "type": "ihtiyat",
-    "vol": 2,
+    "id": "iss_28a",
     "nums": [
       "691",
-      "692",
-      "701"
+      "692"
     ],
+    "cat": "cat_jabr",
+    "type": "fatwa",
     "num": {
-      "fa": "جلد ۲، مسأله ۶۹۱، ۶۹۲ و ۷۰۱",
-      "ar": "ج ٢، المسائل ٦٩١، ٦٩٢ و٧٠١",
-      "en": "Vol. 2, Rulings 691, 692 & 701",
-      "ur": "جلد ۲، مسائل ۶۹۱، ۶۹۲ و ۷۰۱",
-      "es": "Vol. 2, Normas 691, 692 y 701",
-      "hi": "खंड 2, नियम 691, 692 व 701"
+      "fa": "جلد ۲، مسأله ۶۹۱ و ۶۹۲ (کسر مال مخمّس صرف‌شده در مؤونه)",
+      "ar": "ج ٢، المسألتان ٦٩١ و٦٩٢ (خصم المال المخمّس المصروف في المؤونة)",
+      "ur": "جلد ۲، مسائل ۶۹۱ و ۶۹۲ (مؤونہ میں خرچ شدہ مخمّس مال کی کٹوتی)",
+      "en": "Vol. 2, Rulings 691 & 692 (Deducting Khums-Paid Wealth Spent on Ma'unah)",
+      "es": "Vol. 2, Normas 691 y 692 (Deducción de Dinero Purificado Gastado en Ma'unah)",
+      "hi": "खंड 2, नियम 691 व 692 (मऊना में खर्च खुम्स-चुकता धन की कटौती)"
     },
     "text": {
-      "fa": "مسأله ۶۹۱: اگر فرد شاغل مال مخمّس خود را در مؤونه زندگی یا کسب همان سال خرج کند، می‌تواند به همان مقدار از درآمد آن سال کسر کند (شامل اثاث ثابت مثل فرش نمی‌شود).\nمسأله ۶۹۲: فرد غیرشاغل فقط می‌تواند از درآمدی که در هنگام مصرف مال مخمّس موجود بوده کسر نماید.\nمسأله ۷۰۱: اگر دو کسب مختلف داشته باشد (مثل تجارت و زراعت) یا دو رشته تجاری با حساب دخل و خرج جداگانه داشته باشد، بنابر احتیاط واجب نمی‌تواند ضرر یکی را با سود دیگری جبران نماید.",
-      "ar": "مسألة ٦٩١: إذا أنفق صاحب المهنة ماله المخمّس في مؤونة المعيشة أو الكسب خلال نفس السنة، جاز له خصم نفس المقدار من أرباح تلك السنة (ولا يشمل الأثاث الثابت كالسجاد).\nمسألة ٦٩٢: غير ذي المهنة يخصم فقط من الأرباح التي كانت موجودة وقت صرف المال المخمّس.\nمسألة ٧٠١: إذا كان لديه مهنتان مختلفتان (كالتجارة والزراعة) أو نشاطان تجاريان بحسابات دخل ومصرف منفصلة، فلا يجوز له على الأحوط وجوباً جبر خسارة أحدهما من ربح الآخر.",
-      "en": "Ruling 691: If an employed person spends Khums-paid money on living or business expenses during that year, they may deduct the same amount from that year's profits (excludes durable furniture like carpets).\nRuling 692: Non-employed individuals may deduct only from income already existing when the Khums-paid money was spent.\nRuling 701: If one has two distinct occupations (e.g., trade and farming) or two commercial lines with separate accounts, offsetting one's loss against the other's profit is impermissible by obligatory precaution.",
-      "ur": "مسئلہ ۶۹۱: برسرِ روزگار فرد اگر مخمّس مال اسی سال کے مؤونہ میں خرچ کرے تو اسی مقدار کو سال کی آمدنی سے منہا کر سکتا ہے (ثابت فرنیچر شامل نہیں)۔\nمسئلہ ۶۹۲: غیر ملازم صرف اس آمدنی سے منہا کر سکتا ہے جو خرچ کے وقت موجود تھی۔\nمسئلہ ۷۰۱: الگ حساب والے دو مختلف پیشوں میں بنا بر احتیاطِ واجب ایک کا نقصان دوسرے کے منافع سے پورا نہیں کیا جا سکتا۔",
-      "es": "Norma 691: El trabajador puede deducir de los ingresos del año el dinero purificado gastado en Ma'unah ese año (excluye mobiliario duradero).\nNorma 692: El no empleado solo deduce de ingresos existentes al momento del gasto.\nNorma 701: En dos oficios con cuentas separadas, no compensar pérdidas entre ellos es precaución obligatoria.",
-      "hi": "नियम 691: नियोजित व्यक्ति उसी वर्ष मऊना में खर्च खुम्स-चुकता धन को उसी वर्ष की आय से घटा सकता है (स्थायी फ़र्नीचर नहीं)।\nनियम 692: गैर-नियोजित केवल खर्च के समय मौजूद आय से घटा सकता है।\nनियम 701: अलग खातों वाले दो भिन्न व्यवसायों में एहतियात-ए-वाजिब से एक की हानि दूसरे से पूरी नहीं की जा सकती।"
+      "fa": "مسأله ۶۹۱: اگر فرد شاغل مال مخمّس خود را در مؤونه زندگی یا کسب همان سال خرج کند، می‌تواند به همان مقدار از درآمد آن سال کسر کند (شامل اثاث ثابت مثل فرش نمی‌شود).\nمسأله ۶۹۲: فرد غیرشاغل فقط می‌تواند از درآمدی که در هنگام مصرف مال مخمّس موجود بوده کسر نماید.",
+      "ar": "مسألة ٦٩١: إذا أنفق صاحب المهنة ماله المخمّس في مؤونة المعيشة أو الكسب خلال نفس السنة، جاز له خصم نفس المقدار من أرباح تلك السنة (ولا يشمل الأثاث الثابت كالسجاد).\nمسألة ٦٩٢: غير ذي المهنة يخصم فقط من الأرباح التي كانت موجودة وقت صرف المال المخمّس.",
+      "ur": "مسئلہ ۶۹۱: برسرِ روزگار فرد اگر مخمّس مال اسی سال کے مؤونہ میں خرچ کرے تو اسی مقدار کو سال کی آمدنی سے منہا کر سکتا ہے (ثابت فرنیچر شامل نہیں)۔\nمسئلہ ۶۹۲: غیر ملازم صرف اس آمدنی سے منہا کر سکتا ہے جو خرچ کے وقت موجود تھی۔",
+      "en": "Ruling 691: If an employed person spends Khums-paid money on living or business expenses during that year, they may deduct the same amount from that year's profits (excludes durable furniture like carpets).\nRuling 692: Non-employed individuals may deduct only from income already existing when the Khums-paid money was spent.",
+      "es": "Norma 691: El trabajador puede deducir de los ingresos del año el dinero purificado gastado en Ma'unah ese año (excluye mobiliario duradero).\nNorma 692: El no empleado solo deduce de ingresos existentes al momento del gasto.",
+      "hi": "नियम 691: नियोजित व्यक्ति उसी वर्ष मऊना में खर्च खुम्स-चुकता धन को उसी वर्ष की आय से घटा सकता है (स्थायी फ़र्नीचर नहीं)।\nनियम 692: गैर-नियोजित केवल खर्च के समय मौजूद आय से घटा सकता है।"
+    }
+  },
+  {
+    "id": "iss_28b",
+    "nums": [
+      "701"
+    ],
+    "cat": "cat_jabr",
+    "type": "ihtiyat",
+    "num": {
+      "fa": "جلد ۲، مسأله ۷۰۱ (جبران ضرر یک کسب از سود کسب جداگانه)",
+      "ar": "ج ٢، مسألة ٧٠١ (جبر خسارة مهنة من ربح مهنة مستقلة)",
+      "ur": "جلد ۲، مسئلہ ۷۰۱ (الگ کاروبار کے نقصان کی دوسرے سے تلافی)",
+      "en": "Vol. 2, Ruling 701 (Offsetting Loss Between Two Separate Businesses)",
+      "es": "Vol. 2, Norma 701 (Compensación de Pérdidas entre Dos Negocios Separados)",
+      "hi": "खंड 2, नियम 701 (दो अलग व्यवसायों के बीच हानि की भरपाई)"
+    },
+    "text": {
+      "fa": "مسأله ۷۰۱: اگر دو کسب مختلف داشته باشد (مثل تجارت و زراعت) یا دو رشته تجاری با حساب دخل و خرج جداگانه داشته باشد، بنابر احتیاط واجب نمی‌تواند ضرر یکی را با سود دیگری جبران نماید.",
+      "ar": "مسألة ٧٠١: إذا كان لديه مهنتان مختلفتان (كالتجارة والزراعة) أو نشاطان تجاريان بحسابات دخل ومصرف منفصلة، فلا يجوز له على الأحوط وجوباً جبر خسارة أحدهما من ربح الآخر.",
+      "ur": "مسئلہ ۷۰۱: الگ حساب والے دو مختلف پیشوں میں بنا بر احتیاطِ واجب ایک کا نقصان دوسرے کے منافع سے پورا نہیں کیا جا سکتا۔",
+      "en": "Ruling 701: If one has two distinct occupations (e.g., trade and farming) or two commercial lines with separate accounts, offsetting one's loss against the other's profit is impermissible by obligatory precaution.",
+      "es": "Norma 701: En dos oficios con cuentas separadas, no compensar pérdidas entre ellos es precaución obligatoria.",
+      "hi": "नियम 701: अलग खातों वाले दो भिन्न व्यवसायों में एहतियात-ए-वाजिब से एक की हानि दूसरे से पूरी नहीं की जा सकती।"
     }
   },
   {
@@ -1617,33 +1659,77 @@ window.KHUMS_BANK = [
     }
   },
   {
-    "id": "iss_36",
-    "group": "seven_cats",
-    "cat": "cat_seven",
-    "type": "ihtiyat",
-    "vol": 2,
+    "id": "iss_36a",
     "nums": [
       "764",
-      "766",
-      "773",
+      "766"
+    ],
+    "cat": "cat_seven",
+    "type": "mixed",
+    "num": {
+      "fa": "جلد ۲، مسأله ۷۶۴ و ۷۶۶ (نصاب معدن و احتیاط لازم در گچ و آهک)",
+      "ar": "ج ٢، المسألتان ٧٦٤ و٧٦٦ (نصاب المعدن والاحتياط اللازم في الجص والنورة)",
+      "ur": "جلد ۲، مسائل ۷۶۴ و ۷۶۶ (معدن کا نصاب اور جپسم و چونے میں احتیاطِ لازم)",
+      "en": "Vol. 2, Rulings 764 & 766 (Mine Nisab & Necessary Precaution on Gypsum/Lime)",
+      "es": "Vol. 2, Normas 764 y 766 (Nisab de Minas y Precaución en Yeso/Cal)",
+      "hi": "खंड 2, नियम 764 व 766 (खदान निसाब और जिप्सम/चूने पर आवश्यक सावधानी)"
+    },
+    "text": {
+      "fa": "مسأله ۷۶۴ و ۷۶۶: نصاب معدن «۱۵ مثقال معمولی طلای مسکوک» پس از کسر هزینه استخراج است و فوراً خمس دارد. گچ و آهک بنابر احتیاط لازم حکم معدن را دارند.",
+      "ar": "مسألة ٧٦٤ و٧٦٦: نصاب المعدن «١٥ مثقالاً صيرفياً من الذهب المسكوك» بعد خصم نفقات الاستخراج ويجب خمسه فوراً. ويُلحق الجص والنورة بالمعدن على الأحوط لزوماً.",
+      "ur": "مسئلہ ۷۶۴ و ۷۶۶: معدن کا نصاب اخراجات نکال کر «۱۵ صیرفی مثقال مسکوک سونا» ہے (فوری خمس)۔ جپسم اور چونا احتیاطِ لازم سے معدن ہیں۔",
+      "en": "Rulings 764 & 766: Mine Nisab is 15 standard Mithqals of coined gold after extraction costs (immediate Khums). Gypsum and lime count as minerals by necessary precaution.",
+      "es": "Normas 764 y 766: Nisab de Minas = 15 Mithqales estándar de oro acuñado tras gastos (Jums inmediato). Yeso y cal por precaución necesaria.",
+      "hi": "नियम 764 व 766: खदान निसाब खर्च घटाकर 15 मानक मिस्क़ाल सिक्का सोना (तुरंत खुम्स); जिप्सम व चूना आवश्यक सावधानी से खदान हैं।"
+    }
+  },
+  {
+    "id": "iss_36b",
+    "nums": [
+      "773"
+    ],
+    "cat": "cat_seven",
+    "type": "fatwa",
+    "num": {
+      "fa": "جلد ۲، مسأله ۷۷۳ (نصاب گنج)",
+      "ar": "ج ٢، مسألة ٧٧٣ (نصاب الكنز)",
+      "ur": "جلد ۲، مسئلہ ۷۷۳ (خزانے کا نصاب)",
+      "en": "Vol. 2, Ruling 773 (Nisab of Treasure)",
+      "es": "Vol. 2, Norma 773 (Nisab del Tesoro)",
+      "hi": "खंड 2, नियम 773 (ख़ज़ाने का निसाब)"
+    },
+    "text": {
+      "fa": "مسأله ۷۷۳: نصاب گنج «۱۰۵ مثقال معمولی نقره مسکوک» یا «۱۵ مثقال معمولی طلای مسکوک» پس از کسر هزینه استخراج است.",
+      "ar": "مسألة ٧٧٣: نصاب الكنز «١٠٥ مثاقيل صيرفية من الفضة المسكوكة» أو «١٥ مثقالاً صيرفياً من الذهب المسكوك» بعد خصم نفقات الاستخراج.",
+      "ur": "مسئلہ ۷۷۳: خزانے کا نصاب «۱۰۵ مثقال مسکوک چاندی» یا «۱۵ مثقال مسکوک سونا» ہے۔",
+      "en": "Ruling 773: Treasure Nisab is 105 standard Mithqals of coined silver or 15 standard Mithqals of coined gold after extraction costs.",
+      "es": "Norma 773: Nisab de Tesoro = 105 Mithqales de plata o 15 de oro.",
+      "hi": "नियम 773: ख़ज़ाना निसाब 105 मिस्क़ाल चाँदी या 15 मिस्क़ाल सोना।"
+    }
+  },
+  {
+    "id": "iss_36c",
+    "nums": [
       "782",
       "784"
     ],
+    "cat": "cat_seven",
+    "type": "mixed",
     "num": {
-      "fa": "جلد ۲، مسأله ۷۶۴، ۷۶۶، ۷۷۳، ۷۸۲ و ۷۸۴ (معدن، گنج، غواصی)",
-      "ar": "ج ٢، المسائل ٧٦٤، ٧٦٦، ٧٧٣، ٧٨٢ و٧٨٤ (المعدن والكنز والغوص)",
-      "en": "Vol. 2, Rulings 764, 766, 773, 782 & 784 (Mines, Treasure & Diving)",
-      "ur": "جلد ۲، مسائل ۷۶۴، ۷۶۶، ۷۷۳، ۷۸۲ و ۷۸۴ (معدن، خزانہ، غواصی)",
-      "es": "Vol. 2, Normas 764, 766, 773, 782 y 784 (Minas, Tesoro y Buceo)",
-      "hi": "खंड 2, नियम 764, 766, 773, 782 व 784 (खदान, ख़ज़ाना व गोताखोरी)"
+      "fa": "جلد ۲، مسأله ۷۸۲ و ۷۸۴ (نصاب غواصی و استخراج با ابزار بدون فرورفتن)",
+      "ar": "ج ٢، المسألتان ٧٨٢ و٧٨٤ (نصاب الغوص والاستخراج بالآلات بدون غوص)",
+      "ur": "جلد ۲، مسائل ۷۸۲ و ۷۸۴ (غواصی کا نصاب اور آلات سے نکالنا)",
+      "en": "Vol. 2, Rulings 782 & 784 (Diving Nisab & Extracting with Tools Without Diving)",
+      "es": "Vol. 2, Normas 782 y 784 (Nisab de Buceo y Extracción con Herramientas)",
+      "hi": "खंड 2, नियम 782 व 784 (गोताखोरी निसाब और उपकरणों से प्राप्ति)"
     },
     "text": {
-      "fa": "مسأله ۷۶۴ و ۷۶۶: نصاب معدن «۱۵ مثقال معمولی طلای مسکوک» پس از کسر هزینه استخراج است و فوراً خمس دارد. گچ و آهک بنابر احتیاط لازم حکم معدن را دارند.\nمسأله ۷۷۳: نصاب گنج «۱۰۵ مثقال معمولی نقره مسکوک» یا «۱۵ مثقال معمولی طلای مسکوک» پس از کسر هزینه استخراج است.\nمسأله ۷۸۲ و ۷۸۴: نصاب جواهر غواصی «سه‌چهارم مثقال معمولی طلای مسکوک» است؛ و اگر بدون فرورفتن در دریا به وسیله اسباب و ابزار بیرون آورد، بنابر احتیاط واجب خمس دارد. (موارد زیر نصاب جزء درآمد سال محسوب می‌شوند).",
-      "ar": "مسألة ٧٦٤ و٧٦٦: نصاب المعدن «١٥ مثقالاً صيرفياً من الذهب المسكوك» بعد خصم نفقات الاستخراج ويجب خمسه فوراً. ويُلحق الجص والنورة بالمعدن على الأحوط لزوماً.\nمسألة ٧٧٣: نصاب الكنز «١٠٥ مثاقيل صيرفية من الفضة المسكوكة» أو «١٥ مثقالاً صيرفياً من الذهب المسكوك» بعد خصم نفقات الاستخراج.\nمسألة ٧٨٢ و٧٨٤: نصاب جواهر الغوص «ثلاثة أرباع مثقال صيرفي من الذهب المسكوك»؛ وإذا استُخرجت بالآلات بدون غوص في البحر ففيها الخمس على الأحوط وجوباً. (وما كان دون النصاب يُحسب من أرباح السنة).",
-      "en": "Rulings 764 & 766: Mine Nisab is 15 standard Mithqals of coined gold after extraction costs (immediate Khums). Gypsum and lime count as minerals by necessary precaution.\nRuling 773: Treasure Nisab is 105 standard Mithqals of coined silver or 15 standard Mithqals of coined gold after extraction costs.\nRulings 782 & 784: Diving Nisab is 0.75 standard Mithqal of coined gold; extracting with tools without diving carries Khums by obligatory precaution. (Amounts below Nisab count as annual income.)",
-      "ur": "مسئلہ ۷۶۴ و ۷۶۶: معدن کا نصاب اخراجات نکال کر «۱۵ صیرفی مثقال مسکوک سونا» ہے (فوری خمس)۔ جپسم اور چونا احتیاطِ لازم سے معدن ہیں۔\nمسئلہ ۷۷۳: خزانے کا نصاب «۱۰۵ مثقال مسکوک چاندی» یا «۱۵ مثقال مسکوک سونا» ہے۔\nمسئلہ ۷۸۲ و ۷۸۴: غواصی کا نصاب «۰.۷۵ مثقال مسکوک سونا» ہے؛ بغیر غوطہ لگائے آلات سے نکالنے پر احتیاطِ واجب سے خمس ہے (نصاب سے کم سالانہ آمدنی شمار ہو گا)۔",
-      "es": "Normas 764 y 766: Nisab de Minas = 15 Mithqales estándar de oro acuñado tras gastos (Jums inmediato). Yeso y cal por precaución necesaria.\nNorma 773: Nisab de Tesoro = 105 Mithqales de plata o 15 de oro.\nNormas 782 y 784: Nisab de Buceo = 0.75 Mithqal de oro; con herramientas sin bucear por precaución obligatoria (montos menores al Nisab cuentan como ingreso anual).",
-      "hi": "नियम 764 व 766: खदान निसाब खर्च घटाकर 15 मानक मिस्क़ाल सिक्का सोना (तुरंत खुम्स); जिप्सम व चूना आवश्यक सावधानी से खदान हैं।\nनियम 773: ख़ज़ाना निसाब 105 मिस्क़ाल चाँदी या 15 मिस्क़ाल सोना।\nनियम 782 व 784: गोताखोरी निसाब 0.75 मिस्क़ाल सोना; बिना गोता लगाए उपकरणों से प्राप्ति पर एहतियात-ए-वाजिब से खुम्स (निसाब से कम वार्षिक आय में)।"
+      "fa": "مسأله ۷۸۲ و ۷۸۴: نصاب جواهر غواصی «سه‌چهارم مثقال معمولی طلای مسکوک» است؛ و اگر بدون فرورفتن در دریا به وسیله اسباب و ابزار بیرون آورد، بنابر احتیاط واجب خمس دارد. (موارد زیر نصاب جزء درآمد سال محسوب می‌شوند).",
+      "ar": "مسألة ٧٨٢ و٧٨٤: نصاب جواهر الغوص «ثلاثة أرباع مثقال صيرفي من الذهب المسكوك»؛ وإذا استُخرجت بالآلات بدون غوص في البحر ففيها الخمس على الأحوط وجوباً. (وما كان دون النصاب يُحسب من أرباح السنة).",
+      "ur": "مسئلہ ۷۸۲ و ۷۸۴: غواصی کا نصاب «۰.۷۵ مثقال مسکوک سونا» ہے؛ بغیر غوطہ لگائے آلات سے نکالنے پر احتیاطِ واجب سے خمس ہے (نصاب سے کم سالانہ آمدنی شمار ہو گا)۔",
+      "en": "Rulings 782 & 784: Diving Nisab is 0.75 standard Mithqal of coined gold; extracting with tools without diving carries Khums by obligatory precaution. (Amounts below Nisab count as annual income.)",
+      "es": "Normas 782 y 784: Nisab de Buceo = 0.75 Mithqal de oro; con herramientas sin bucear por precaución obligatoria (montos menores al Nisab cuentan como ingreso anual).",
+      "hi": "नियम 782 व 784: गोताखोरी निसाब 0.75 मिस्क़ाल सोना; बिना गोता लगाए उपकरणों से प्राप्ति पर एहतियात-ए-वाजिब से खुम्स (निसाब से कम वार्षिक आय में)।"
     }
   },
   {
@@ -1702,65 +1788,107 @@ window.KHUMS_BANK = [
     }
   },
   {
-    "id": "iss_39",
-    "group": "distribution",
-    "cat": "cat_seven",
-    "type": "fatwa",
-    "vol": 2,
+    "id": "iss_39a",
     "nums": [
-      "796",
-      "797"
+      "796"
     ],
+    "cat": "cat_seven",
+    "type": "mixed",
     "num": {
-      "fa": "جلد ۲، مسأله ۷۹۶ و ۷۹۷",
-      "ar": "ج ٢، المسألتان ٧٩٦ و٧٩٧",
-      "en": "Vol. 2, Rulings 796 & 797",
-      "ur": "جلد ۲، مسائل ۷۹۶ و ۷۹۷",
-      "es": "Vol. 2, Normas 796 y 797",
-      "hi": "खंड 2, नियम 796 व 797"
+      "fa": "جلد ۲، مسأله ۷۹۶ (مصرف سهم سادات و سهم امام ع)",
+      "ar": "ج ٢، مسألة ٧٩٦ (مصرف سهم السادة وسهم الإمام عج)",
+      "ur": "جلد ۲، مسئلہ ۷۹۶ (سہمِ سادات اور سہمِ امام ع کا مصرف)",
+      "en": "Vol. 2, Ruling 796 (Distribution of Share of Sadat & Share of Imam a.s.)",
+      "es": "Vol. 2, Norma 796 (Distribución de Parte de Sadat y Parte del Imam a.s.)",
+      "hi": "खंड 2, नियम 796 (सहम-ए-सादात और सहम-ए-इमाम अ.स. का वितरण)"
     },
     "text": {
-      "fa": "مسأله ۷۹۶: خمس به دو بخش تقسیم می‌شود: یک قسمت آن «سهم سادات» است و انسان باید آن را به «سید فقیر»، یا «سید یتیم»، یا به «سیدی که در سفر درمانده شده» بدهد؛ البته احتیاط مستحب آن است که سهم سادات را به مجتهد جامع‌الشرایط داده تا به مصرف آن برساند یا با اجازه وی آن را به مصرف سهم سادات برساند. قسمت دیگر آن «سهم امام (ع)» است که باید در زمان ما به مجتهد جامع‌الشرایط داد یا با اجازه وی در مصارفی که اجازه می‌دهد هزینه کرد و بنابر احتیاط لازم آن مجتهد، مرجع اعلم و مطلع بر جهات عامه (نیازهای عمومی مؤمنین) باشد.\nمسأله ۷۹۷: در خمس حلال مخلوط به حرام، بنابر احتیاط لازم باید به قصد اعم از خمس و صدقه از طرف مالک به مستحق هر دو و با کسب اجازه از مرجع اعلم پرداخت شود.",
-      "ar": "مسألة ٧٩٦: يُقسّم الخمس إلى نصفين: نصف «سهم السادة» ويُعطى للسيّد الفقير أو اليتيم أو ابن السبيل، والأحوط استحباباً تسليمه للمجتهد الجامع للشرائط أو صرفه بإذنه. والنصف الآخر «سهم الإمام (عج)» ويجب في زماننا تسليمه للمجتهد الجامع للشرائط أو صرفه فيما يأذن فيه، والأحوط لزوماً أن يكون المرجع الأعلم والمطلع على الجهات العامة (الحاجات العامة للمؤمنين).\nمسألة ٧٩٧: في خمس الحلال المختلط بالحرام، الأحوط لزوماً صرفه بقصد الأعم من الخمس والصدقة عن المالك إلى من يستحق كليهما وبإذن المرجع الأعلم.",
-      "en": "Ruling 796: Khums is divided into two halves: Share of Sadat, given to a poor, orphan, or stranded Sayyid (recommended precaution is giving it to a qualified Mujtahid or spending with his permission); and Share of Imam (a.s.), which must be delivered to a qualified Mujtahid or spent with his permission—by necessary precaution, the most knowledgeable Marja' aware of public affairs.\nRuling 797: Khums on Halal mixed with Haram must by necessary precaution be given with dual intention of Khums and charity on the owner's behalf to someone eligible for both, with the most knowledgeable Marja's permission.",
-      "ur": "مسئلہ ۷۹۶: خمس کے دو حصے ہیں: نصف «سہمِ سادات» جو فقیر، یتیم یا مسافر سید کو دیا جائے (احتیاطِ مستحب ہے کہ جامع الشرائط مجتہد کو دے یا ان کی اجازت سے دے)؛ اور نصف «سہمِ امام (عج)» جو جامع الشرائط مجتہد (بنا بر احتیاطِ لازم اعلم و جہاتِ عامہ پر مطلع مرجع) کو دیا جائے یا ان کی اجازت سے خرچ کیا جائے۔\nمسئلہ ۷۹۷: حرام سے ملے حلال مال کا خمس احتیاطِ لازم سے اعلم مرجع کی اجازت سے اعم از خمس و صدقہ کی نیت سے دیا جائے۔",
-      "es": "Norma 796: El Jums se divide en Parte de Sadat para un Sayyid pobre, huérfano o varado (entregarla al Mujtahid o con su permiso es precaución recomendada) y Parte del Imam (a.s.) para el Mujtahid calificado (por precaución necesaria, el más sabio).\nNorma 797: El Jums de halal mezclado con haram se da con intención dual y permiso del Marja' más sabio.",
-      "hi": "नियम 796: खुम्स के दो हिस्से हैं: सहम-ए-सादात ग़रीब, अनाथ या फंसे सैय्यद को (मुजतहिद को देना या अनुमति अनुशंसित सावधानी); और सहम-ए-इमाम (अ.स.) योग्य मुजतहिद (आवश्यक सावधानी से सबसे ज्ञानी व जनहित से अवगत मर्जा) को सौंपें या उनकी अनुमति से खर्च करें।\nनियम 797: मिश्रित हलाल-हराम का खुम्स आवश्यक सावधानी से दोहरी नियत व सबसे ज्ञानी मर्जा की अनुमति से दें।"
+      "fa": "مسأله ۷۹۶: خمس به دو بخش تقسیم می‌شود: یک قسمت آن «سهم سادات» است و انسان باید آن را به «سید فقیر»، یا «سید یتیم»، یا به «سیدی که در سفر درمانده شده» بدهد؛ البته احتیاط مستحب آن است که سهم سادات را به مجتهد جامع‌الشرایط داده تا به مصرف آن برساند یا با اجازه وی آن را به مصرف سهم سادات برساند. قسمت دیگر آن «سهم امام (ع)» است که باید در زمان ما به مجتهد جامع‌الشرایط داد یا با اجازه وی در مصارفی که اجازه می‌دهد هزینه کرد و بنابر احتیاط لازم آن مجتهد، مرجع اعلم و مطلع بر جهات عامه (نیازهای عمومی مؤمنین) باشد.",
+      "ar": "مسألة ٧٩٦: يُقسّم الخمس إلى نصفين: نصف «سهم السادة» ويُعطى للسيّد الفقير أو اليتيم أو ابن السبيل، والأحوط استحباباً تسليمه للمجتهد الجامع للشرائط أو صرفه بإذنه. والنصف الآخر «سهم الإمام (عج)» ويجب في زماننا تسليمه للمجتهد الجامع للشرائط أو صرفه فيما يأذن فيه، والأحوط لزوماً أن يكون المرجع الأعلم والمطلع على الجهات العامة (الحاجات العامة للمؤمنين).",
+      "ur": "مسئلہ ۷۹۶: خمس کے دو حصے ہیں: نصف «سہمِ سادات» جو فقیر، یتیم یا مسافر سید کو دیا جائے (احتیاطِ مستحب ہے کہ جامع الشرائط مجتہد کو دے یا ان کی اجازت سے دے)؛ اور نصف «سہمِ امام (عج)» جو جامع الشرائط مجتہد (بنا بر احتیاطِ لازم اعلم و جہاتِ عامہ پر مطلع مرجع) کو دیا جائے یا ان کی اجازت سے خرچ کیا جائے۔",
+      "en": "Ruling 796: Khums is divided into two halves: Share of Sadat, given to a poor, orphan, or stranded Sayyid (recommended precaution is giving it to a qualified Mujtahid or spending with his permission); and Share of Imam (a.s.), which must be delivered to a qualified Mujtahid or spent with his permission—by necessary precaution, the most knowledgeable Marja' aware of public affairs.",
+      "es": "Norma 796: El Jums se divide en Parte de Sadat para un Sayyid pobre, huérfano o varado (entregarla al Mujtahid o con su permiso es precaución recomendada) y Parte del Imam (a.s.) para el Mujtahid calificado (por precaución necesaria, el más sabio).",
+      "hi": "नियम 796: खुम्स के दो हिस्से हैं: सहम-ए-सादात ग़रीब, अनाथ या फंसे सैय्यद को (मुजतहिद को देना या अनुमति अनुशंसित सावधानी); और सहम-ए-इमाम (अ.स.) योग्य मुजतहिद (आवश्यक सावधानी से सबसे ज्ञानी व जनहित से अवगत मर्जा) को सौंपें या उनकी अनुमति से खर्च करें।"
     }
   },
   {
-    "id": "iss_40",
-    "group": "distribution",
+    "id": "iss_39b",
+    "nums": [
+      "797"
+    ],
     "cat": "cat_seven",
     "type": "ihtiyat",
-    "vol": 2,
-    "nums": [
-      "798",
-      "799",
-      "851"
-    ],
     "num": {
-      "fa": "جلد ۲، مسأله ۷۹۸، ۷۹۹ و ۸۵۱ (اجازه در دستگردان، طلب و کارت‌به‌کارت)",
-      "ar": "ج ٢، المسائل ٧٩٨، ٧٩٩ و٨٥١ (الإذن في المداورة والدين والتحويل المصرفي)",
-      "en": "Vol. 2, Rulings 798, 799 & 851 (Permission for Dastgardan, Debt Offset & Bank Transfers)",
-      "ur": "جلد ۲، مسائل ۷۹۸، ۷۹۹ و ۸۵۱ (دستگردان، قرض اور بینک ٹرانسفر میں اجازت)",
-      "es": "Vol. 2, Normas 798, 799 y 851 (Permiso en Dastgardan, Deuda y Transferencias)",
-      "hi": "खंड 2, नियम 798, 799 व 851 (दस्तगरदान, ऋण व बैंक ट्रांसफ़र अनुमति)"
+      "fa": "جلد ۲، مسأله ۷۹۷ (مصرف خمس مال حلال مخلوط به حرام)",
+      "ar": "ج ٢، مسألة ٧٩٧ (مصرف خمس الحلال المختلط بالحرام)",
+      "ur": "جلد ۲، مسئلہ ۷۹۷ (حرام سے ملے حلال مال کے خمس کا مصرف)",
+      "en": "Vol. 2, Ruling 797 (Distribution of Khums on Halal Mixed with Haram)",
+      "es": "Vol. 2, Norma 797 (Distribución del Jums de Halal Mezclado con Haram)",
+      "hi": "खंड 2, नियम 797 (मिश्रित हलाल-हराम के खुम्स का वितरण)"
     },
     "text": {
-      "fa": "مسأله ۷۹۸: اگر فرد خمس را با حاکم شرع یا وکیل وی مصالحه یا دستگردان نماید تا به ذمّه او منتقل شود، باید برای پرداخت آن به مستحقین — چه سهم سادات و چه سهم امام (ع) — از حاکم شرع یا وکیل وی اجازه بگیرد. (پاورقی ۲: معظم‌له در موارد مصالحه یا دستگردان برای پرداخت سهم سادات به سادات مستحق واجد شرایط، به مقلدین خویش اجازه داده‌اند).\nمسأله ۷۹۹: کسی که از سید فقیر طلبکار است و می‌خواهد طلب خود را بابت سهم سادات حساب کند، بنابر احتیاط واجب باید از حاکم شرع یا نماینده او اجازه بگیرد (یا مبلغ را به مستحق بدهد و پس بگیرد یا وکالت بگیرد).\nمسأله ۸۵۱: اگر فرد بخواهد خمسی را که در عین اموال است از طریق کارت اعتباری، چک یا انتقال اعتباری (کارت‌به‌کارت) بپردازد، می‌تواند با مراجعه یا تماس با حاکم شرع یا وکیل وی آن را دستگردان یا مصالحه کرده و سپس با اذن حاکم شرع یا وکیل وی آن را به حساب مستحق یا حساب معرفی‌شده واریز نماید.",
-      "ar": "مسألة ٧٩٨: إذا صالح الشخص أو داور الخمس مع الحاكم الشرعي أو وكيله لينتقل إلى ذمّته، وجب استئذان الحاكم الشرعي أو وكيله لصرفه على المستحقين — سواء سهم السادة أو سهم الإمام (عج). (هامش ٢: أذن سماحته لمقلّديه في موارد المصالحة والمداورة بدفع سهم السادة إلى السادة المستحقين الجامعين للشرائط).\nمسألة ٧٩٩: من كان دائناً لسيّد فقير وأراد احتساب دينه من سهم السادة، يجب عليه على الأحوط وجوباً استئذان الحاكم الشرعي أو وكيله (أو دفع المال للمستحق واسترداده أو أخذ وكالة).\nمسألة ٨٥١: من أراد دفع خمس متعلق بعين الأموال عبر البطاقة أو الشيك أو التحويل المصرفي، يمكنه مراجعة الحاكم الشرعي أو وكيله لإجراء المداورة أو المصالحة ثم تحويله بإذنه لحساب المستحق أو الحساب المعتمد.",
-      "en": "Ruling 798: Once Khums is transferred to liability via Musalahah/Dastgardan, permission from the religious authority or representative is required to distribute both Share of Sadat and Share of Imam (Footnote 2: His Eminence has granted followers permission in such settled cases to pay Share of Sadat to eligible Sadat).\nRuling 799: Offsetting a debt owed by a poor Sayyid against Share of Sadat requires permission by obligatory precaution.\nRuling 851: To pay Khums via card, check, or bank transfer, arrange Dastgardan/Musalahah with the religious authority or representative and transfer with their permission.",
-      "ur": "مسئلہ ۷۹۸: دستگردان یا مصالحت کے بعد مستحقین کو دینے کے لیے — چاہے سہمِ سادات ہو یا سہمِ امام — حاکمِ شرع یا وکیل کی اجازت ضروری ہے (حاشیہ ۲: معظم لہ نے ایسے موارد میں سہمِ سادات مستحق سادات کو دینے کی اجازت دی ہے)۔\nمسئلہ ۷۹۹: سید فقیر سے قرض کو سہمِ سادات میں شمار کرنے کے لیے بنا بر احتیاطِ واجب اجازت لینی چاہیے۔\nمسئلہ ۸۵۱: کارڈ، چیک یا بینک ٹرانسفر سے ادائیگی کے لیے حاکمِ شرع یا وکیل سے دستگردان/مصالحت کر کے اجازت سے واریز کرے۔",
-      "es": "Norma 798: Tras Dastgardan/Musalahah, distribuir cualquiera de las dos partes requiere permiso (Nota 2: Su Eminencia ha autorizado a sus seguidores pagar la Parte de Sadat a Sadat elegibles en tales acuerdos).\nNorma 799: Compensar deuda de un Sayyid pobre requiere permiso por precaución obligatoria.\nNorma 851: Para pagar vía tarjeta, cheque o transferencia bancaria, acordar Dastgardan y transferir con permiso.",
-      "hi": "नियम 798: दस्तगरदान/मुसालहा के बाद दोनों हिस्सों के वितरण हेतु अनुमति आवश्यक है (फ़ुटनोट 2: ऐसे समझौतों में सादात हिस्सा पात्र सादात को देने की अनुमति दी गई है)।\nनियम 799: ग़रीब सैय्यद का ऋण समायोजित करने हेतु एहतियात-ए-वाजिब से अनुमति आवश्यक।\nनियम 851: कार्ड, चेक या बैंक ट्रांसफ़र हेतु पहले दस्तगरदान/मुसालहा कर अनुमति से ट्रांसफ़र करें।"
+      "fa": "مسأله ۷۹۷: در خمس حلال مخلوط به حرام، بنابر احتیاط لازم باید به قصد اعم از خمس و صدقه از طرف مالک به مستحق هر دو و با کسب اجازه از مرجع اعلم پرداخت شود.",
+      "ar": "مسألة ٧٩٧: في خمس الحلال المختلط بالحرام، الأحوط لزوماً صرفه بقصد الأعم من الخمس والصدقة عن المالك إلى من يستحق كليهما وبإذن المرجع الأعلم.",
+      "ur": "مسئلہ ۷۹۷: حرام سے ملے حلال مال کا خمس احتیاطِ لازم سے اعلم مرجع کی اجازت سے اعم از خمس و صدقہ کی نیت سے دیا جائے۔",
+      "en": "Ruling 797: Khums on Halal mixed with Haram must by necessary precaution be given with dual intention of Khums and charity on the owner's behalf to someone eligible for both, with the most knowledgeable Marja's permission.",
+      "es": "Norma 797: El Jums de halal mezclado con haram se da con intención dual y permiso del Marja' más sabio.",
+      "hi": "नियम 797: मिश्रित हलाल-हराम का खुम्स आवश्यक सावधानी से दोहरी नियत व सबसे ज्ञानी मर्जा की अनुमति से दें।"
+    }
+  },
+  {
+    "id": "iss_40a",
+    "nums": [
+      "798",
+      "851"
+    ],
+    "cat": "cat_seven",
+    "type": "fatwa",
+    "num": {
+      "fa": "جلد ۲، مسأله ۷۹۸ و ۸۵۱ (اجازه در دستگردان/مصالحه و پرداخت کارت‌به‌کارت و چک)",
+      "ar": "ج ٢، المسألتان ٧٩٨ و٨٥١ (الإذن في المداورة/المصالحة والدفع بالتحويل المصرفي والشيك)",
+      "ur": "جلد ۲، مسائل ۷۹۸ و ۸۵۱ (دستگردان/مصالحت اور بینک ٹرانسفر/چیک میں اجازت)",
+      "en": "Vol. 2, Rulings 798 & 851 (Permission in Dastgardan/Musalahah & Bank Transfers/Checks)",
+      "es": "Vol. 2, Normas 798 y 851 (Permiso en Dastgardan/Musalahah y Transferencias/Cheques)",
+      "hi": "खंड 2, नियम 798 व 851 (दस्तगरदान/मुसालहा और बैंक ट्रांसफ़र/चेक हेतु अनुमति)"
+    },
+    "text": {
+      "fa": "مسأله ۷۹۸: اگر فرد خمس را با حاکم شرع یا وکیل وی مصالحه یا دستگردان نماید تا به ذمّه او منتقل شود، باید برای پرداخت آن به مستحقین — چه سهم سادات و چه سهم امام (ع) — از حاکم شرع یا وکیل وی اجازه بگیرد. (پاورقی ۲: معظم‌له در موارد مصالحه یا دستگردان برای پرداخت سهم سادات به سادات مستحق واجد شرایط، به مقلدین خویش اجازه داده‌اند).\nمسأله ۸۵۱: اگر فرد بخواهد خمسی را که در عین اموال است از طریق کارت اعتباری، چک یا انتقال اعتباری (کارت‌به‌کارت) بپردازد، می‌تواند با مراجعه یا تماس با حاکم شرع یا وکیل وی آن را دستگردان یا مصالحه کرده و سپس با اذن حاکم شرع یا وکیل وی آن را به حساب مستحق یا حساب معرفی‌شده واریز نماید.",
+      "ar": "مسألة ٧٩٨: إذا صالح الشخص أو داور الخمس مع الحاكم الشرعي أو وكيله لينتقل إلى ذمّته، وجب استئذان الحاكم الشرعي أو وكيله لصرفه على المستحقين — سواء سهم السادة أو سهم الإمام (عج). (هامش ٢: أذن سماحته لمقلّديه في موارد المصالحة والمداورة بدفع سهم السادة إلى السادة المستحقين الجامعين للشرائط).\nمسألة ٨٥١: من أراد دفع خمس متعلق بعين الأموال عبر البطاقة أو الشيك أو التحويل المصرفي، يمكنه مراجعة الحاكم الشرعي أو وكيله لإجراء المداورة أو المصالحة ثم تحويله بإذنه لحساب المستحق أو الحساب المعتمد.",
+      "ur": "مسئلہ ۷۹۸: دستگردان یا مصالحت کے بعد مستحقین کو دینے کے لیے — چاہے سہمِ سادات ہو یا سہمِ امام — حاکمِ شرع یا وکیل کی اجازت ضروری ہے (حاشیہ ۲: معظم لہ نے ایسے موارد میں سہمِ سادات مستحق سادات کو دینے کی اجازت دی ہے)۔\nمسئلہ ۸۵۱: کارڈ، چیک یا بینک ٹرانسفر سے ادائیگی کے لیے حاکمِ شرع یا وکیل سے دستگردان/مصالحت کر کے اجازت سے واریز کرے۔",
+      "en": "Ruling 798: Once Khums is transferred to liability via Musalahah/Dastgardan, permission from the religious authority or representative is required to distribute both Share of Sadat and Share of Imam (Footnote 2: His Eminence has granted followers permission in such settled cases to pay Share of Sadat to eligible Sadat).\nRuling 851: To pay Khums via card, check, or bank transfer, arrange Dastgardan/Musalahah with the religious authority or representative and transfer with their permission.",
+      "es": "Norma 798: Tras Dastgardan/Musalahah, distribuir cualquiera de las dos partes requiere permiso (Nota 2: Su Eminencia ha autorizado a sus seguidores pagar la Parte de Sadat a Sadat elegibles en tales acuerdos).\nNorma 851: Para pagar vía tarjeta, cheque o transferencia bancaria, acordar Dastgardan y transferir con permiso.",
+      "hi": "नियम 798: दस्तगरदान/मुसालहा के बाद दोनों हिस्सों के वितरण हेतु अनुमति आवश्यक है (फ़ुटनोट 2: ऐसे समझौतों में सादात हिस्सा पात्र सादात को देने की अनुमति दी गई है)।\nनियम 851: कार्ड, चेक या बैंक ट्रांसफ़र हेतु पहले दस्तगरदान/मुसालहा कर अनुमति से ट्रांसफ़र करें।"
+    }
+  },
+  {
+    "id": "iss_40b",
+    "nums": [
+      "799"
+    ],
+    "cat": "cat_seven",
+    "type": "ihtiyat",
+    "num": {
+      "fa": "جلد ۲، مسأله ۷۹۹ (احتساب طلب از سید فقیر بابت سهم سادات)",
+      "ar": "ج ٢، مسألة ٧٩٩ (احتساب الدين على السيّد الفقير من سهم السادة)",
+      "ur": "جلد ۲، مسئلہ ۷۹۹ (سید فقیر سے قرض کو سہمِ سادات میں شمار کرنا)",
+      "en": "Vol. 2, Ruling 799 (Offsetting a Debt Owed by a Poor Sayyid Against Share of Sadat)",
+      "es": "Vol. 2, Norma 799 (Compensar Deuda de un Sayyid Pobre contra la Parte de Sadat)",
+      "hi": "खंड 2, नियम 799 (ग़रीब सैय्यद का ऋण सहम-ए-सादात में समायोजित करना)"
+    },
+    "text": {
+      "fa": "مسأله ۷۹۹: کسی که از سید فقیر طلبکار است و می‌خواهد طلب خود را بابت سهم سادات حساب کند، بنابر احتیاط واجب باید از حاکم شرع یا نماینده او اجازه بگیرد (یا مبلغ را به مستحق بدهد و پس بگیرد یا وکالت بگیرد).",
+      "ar": "مسألة ٧٩٩: من كان دائناً لسيّد فقير وأراد احتساب دينه من سهم السادة، يجب عليه على الأحوط وجوباً استئذان الحاكم الشرعي أو وكيله (أو دفع المال للمستحق واسترداده أو أخذ وكالة).",
+      "ur": "مسئلہ ۷۹۹: سید فقیر سے قرض کو سہمِ سادات میں شمار کرنے کے لیے بنا بر احتیاطِ واجب اجازت لینی چاہیے۔",
+      "en": "Ruling 799: Offsetting a debt owed by a poor Sayyid against Share of Sadat requires permission by obligatory precaution.",
+      "es": "Norma 799: Compensar deuda de un Sayyid pobre requiere permiso por precaución obligatoria.",
+      "hi": "नियम 799: ग़रीब सैय्यद का ऋण समायोजित करने हेतु एहतियात-ए-वाजिब से अनुमति आवश्यक।"
     }
   },
   {
     "id": "iss_41",
     "group": "owner",
     "cat": "cat_owner",
-    "type": "fatwa",
+    "type": "mixed",
     "vol": 2,
     "nums": [
       "559"
@@ -1783,30 +1911,51 @@ window.KHUMS_BANK = [
     }
   },
   {
-    "id": "iss_42",
-    "group": "khums_year",
-    "cat": "cat_year",
-    "type": "ihtiyat",
-    "vol": 2,
+    "id": "iss_42a",
     "nums": [
-      "581",
-      "582"
+      "581"
     ],
+    "cat": "cat_year",
+    "type": "fatwa",
     "num": {
-      "fa": "جلد ۲، مسأله ۵۸۱ و ۵۸۲ (فوت در بین سال و پرداخت زودهنگام)",
-      "ar": "ج ٢، المسألتان ٥٨١ و٥٨٢ (الوفاة أثناء السنة والتعجيل في الدفع)",
-      "en": "Vol. 2, Rulings 581 & 582 (Death Mid-Year & Early Payment)",
-      "ur": "جلد ۲، مسائل ۵۸۱ و ۵۸۲ (درمیانِ سال وفات اور جلد ادائیگی)",
-      "es": "Vol. 2, Normas 581 y 582 (Fallecimiento a Mitad de Año y Pago Anticipado)",
-      "hi": "खंड 2, नियम 581 व 582 (वर्ष के मध्य मृत्यु व अग्रिम भुगतान)"
+      "fa": "جلد ۲، مسأله ۵۸۱ (فوت مکلف در بین سال خمسی)",
+      "ar": "ج ٢، مسألة ٥٨١ (وفاة المكلّف أثناء السنة الخمسية)",
+      "ur": "جلد ۲، مسئلہ ۵۸۱ (سالِ خمس کے دوران وفات)",
+      "en": "Vol. 2, Ruling 581 (Death of the Mukallaf Mid-Year)",
+      "es": "Vol. 2, Norma 581 (Fallecimiento del Mukallaf a Mitad de Año)",
+      "hi": "खंड 2, नियम 581 (खुम्स वर्ष के मध्य मुकल्लफ़ की मृत्यु)"
     },
     "text": {
-      "fa": "مسأله ۵۸۱: اگر فرد در بین سال بمیرد، مخارج تا هنگام فوت خمس ندارد ولی خمس درآمد باقیمانده باید فوراً پرداخت شود (مخارج کفن و دفن از آن کسر نمی‌شود؛ مگر میت عمداً خمس نمی‌داده و وصیت نکرده باشد).\nمسأله ۵۸۲: انسان می‌تواند پرداخت خمس را تا آخر سال به تأخیر بیندازد؛ ولی اگر بداند آن درآمد تا آخر سال باقی مانده و به آن نیاز پیدا نمی‌کند، بنابر احتیاط واجب باید فوراً خمس آن را بدهد.",
-      "ar": "مسألة ٥٨١: إذا مات الشخص أثناء السنة، لا خمس في مصاريفه حتى الوفاة لكن يجب فوراً دفع خمس الأرباح المتبقية (ولا تُخصم تكاليف التجهيز والدفن منها؛ إلا إذا كان الميت لا يخمس عمداً ولم يوصِ).\nمسألة ٥٨٢: يجوز تأخير دفع الخمس حتى نهاية السنة؛ لكن إذا علم أن ذلك الدخل سيبقى حتى آخر السنة ولن يحتاج إليه، فالأحوط وجوباً أداء خمسه فوراً.",
-      "en": "Ruling 581: If a person dies mid-year, expenses up to death are exempt, but Khums on remaining income is due immediately (burial costs are not deducted from it, unless the deceased intentionally never paid Khums and left no will).\nRuling 582: Paying Khums may be delayed until year-end; however, if certain an earning will remain unneeded until year-end, obligatory precaution is to pay its Khums immediately.",
-      "ur": "مسئلہ ۵۸۱: اگر کوئی سال کے درمیان فوت ہو جائے تو وفات تک کے اخراجات معاف ہیں مگر باقی آمدنی کا خمس فوراً ادا کرنا واجب ہے (تجہیز و تکفین کے اخراجات اس سے منہا نہیں ہوتے؛ سوائے اس کے کہ میت عمداً خمس نہ دیتا ہو اور وصیت نہ کی ہو)۔\nمسئلہ ۵۸۲: سال کے آخر تک تاخیر جائز ہے، مگر یقین ہو کہ وہ رقم آخر تک بچی رہے گی تو احتیاطِ واجب سے فوراً خمس دے۔",
-      "es": "Norma 581: Si alguien fallece a mitad de año, los gastos hasta su muerte están exentos pero el Jums restante es inmediato (los costos funerarios no se deducen, salvo que el fallecido omitiera deliberadamente el Jums sin dejar testamento).\nNorma 582: Puede esperarse al cierre, pero si sabe con certeza que sobrará, precaución obligatoria es pagarlo de inmediato.",
-      "hi": "नियम 581: वर्ष के मध्य मृत्यु पर तब तक के खर्च मुक्त हैं, पर शेष आय पर तुरंत खुम्स देय है (दफ़न खर्च नहीं घटते, सिवाय जानबूझकर खुम्स न देने वाले बिना वसीयत मृतक के)।\nनियम 582: वर्षांत तक प्रतीक्षा वैध है, पर निश्चय हो कि राशि वर्षांत तक बचेगी तो एहतियात-ए-वाजिब से तुरंत खुम्स दें।"
+      "fa": "مسأله ۵۸۱: اگر فرد در بین سال بمیرد، مخارج تا هنگام فوت خمس ندارد ولی خمس درآمد باقیمانده باید فوراً پرداخت شود (مخارج کفن و دفن از آن کسر نمی‌شود؛ مگر میت عمداً خمس نمی‌داده و وصیت نکرده باشد).",
+      "ar": "مسألة ٥٨١: إذا مات الشخص أثناء السنة، لا خمس في مصاريفه حتى الوفاة لكن يجب فوراً دفع خمس الأرباح المتبقية (ولا تُخصم تكاليف التجهيز والدفن منها؛ إلا إذا كان الميت لا يخمس عمداً ولم يوصِ).",
+      "ur": "مسئلہ ۵۸۱: اگر کوئی سال کے درمیان فوت ہو جائے تو وفات تک کے اخراجات معاف ہیں مگر باقی آمدنی کا خمس فوراً ادا کرنا واجب ہے (تجہیز و تکفین کے اخراجات اس سے منہا نہیں ہوتے؛ سوائے اس کے کہ میت عمداً خمس نہ دیتا ہو اور وصیت نہ کی ہو)۔",
+      "en": "Ruling 581: If a person dies mid-year, expenses up to death are exempt, but Khums on remaining income is due immediately (burial costs are not deducted from it, unless the deceased intentionally never paid Khums and left no will).",
+      "es": "Norma 581: Si alguien fallece a mitad de año, los gastos hasta su muerte están exentos pero el Jums restante es inmediato (los costos funerarios no se deducen, salvo que el fallecido omitiera deliberadamente el Jums sin dejar testamento).",
+      "hi": "नियम 581: वर्ष के मध्य मृत्यु पर तब तक के खर्च मुक्त हैं, पर शेष आय पर तुरंत खुम्स देय है (दफ़न खर्च नहीं घटते, सिवाय जानबूझकर खुम्स न देने वाले बिना वसीयत मृतक के)।"
+    }
+  },
+  {
+    "id": "iss_42b",
+    "nums": [
+      "582"
+    ],
+    "cat": "cat_year",
+    "type": "ihtiyat",
+    "num": {
+      "fa": "جلد ۲، مسأله ۵۸۲ (تأخیر یا پرداخت فوری درآمدی که یقین دارد تا سر سال باقی می‌ماند)",
+      "ar": "ج ٢، مسألة ٥٨٢ (التعجيل في دفع خمس دخل يُتيقّن بقاؤه إلى آخر السنة)",
+      "ur": "جلد ۲، مسئلہ ۵۸۲ (جس آمدنی کے سال کے آخر تک بچنے کا یقین ہو اس کا فوری خمس)",
+      "en": "Vol. 2, Ruling 582 (Early Payment When Certain Income Will Remain Surplus)",
+      "es": "Vol. 2, Norma 582 (Pago Anticipado al Saber con Certeza que Sobrará)",
+      "hi": "खंड 2, नियम 582 (निश्चित अतिरिक्त आय का तत्काल खुम्स भुगतान)"
+    },
+    "text": {
+      "fa": "مسأله ۵۸۲: انسان می‌تواند پرداخت خمس را تا آخر سال به تأخیر بیندازد؛ ولی اگر بداند آن درآمد تا آخر سال باقی مانده و به آن نیاز پیدا نمی‌کند، بنابر احتیاط واجب باید فوراً خمس آن را بدهد.",
+      "ar": "مسألة ٥٨٢: يجوز تأخير دفع الخمس حتى نهاية السنة؛ لكن إذا علم أن ذلك الدخل سيبقى حتى آخر السنة ولن يحتاج إليه، فالأحوط وجوباً أداء خمسه فوراً.",
+      "ur": "مسئلہ ۵۸۲: سال کے آخر تک تاخیر جائز ہے، مگر یقین ہو کہ وہ رقم آخر تک بچی رہے گی تو احتیاطِ واجب سے فوراً خمس دے۔",
+      "en": "Ruling 582: Paying Khums may be delayed until year-end; however, if certain an earning will remain unneeded until year-end, obligatory precaution is to pay its Khums immediately.",
+      "es": "Norma 582: Puede esperarse al cierre, pero si sabe con certeza que sobrará, precaución obligatoria es pagarlo de inmediato.",
+      "hi": "नियम 582: वर्षांत तक प्रतीक्षा वैध है, पर निश्चय हो कि राशि वर्षांत तक बचेगी तो एहतियात-ए-वाजिब से तुरंत खुम्स दें।"
     }
   },
   {
