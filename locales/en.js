@@ -1,4 +1,4 @@
-// UI Translations — Language: EN (1011 keys, v6.2 6-Language Web)
+// UI Translations — Language: EN (1039 keys, v6.5 6-Language Web)
 window.I18N = window.I18N || {};
 window.I18N.en = {
   "appTitle": "Khums Calculator",
@@ -990,7 +990,7 @@ window.I18N.en = {
   "bankStockProfitTitle_makarem": "Bank Profit & Stock Dividends",
   "tabHadiths": "Khums Hadiths",
   "tabFaq": "FAQ",
-  "hadithsTitle": "Selected Authentic Hadiths on Khums (38 Narrations)",
+  "hadithsTitle": "Selected Hadiths on Khums",
   "hadithsSubtitle": "A curated collection of 38 narrations from the Ahl al-Bayt (a.s.) on the philosophy, blessings, rewards, and consequences of Khums with exact classical citations.",
   "hadithSearchPh": "Search narrations by keyword or topic (e.g., sustenance, blessing, Paradise, Imam Rida)...",
   "hadithCatAll": "All Topics (38)",
@@ -1011,5 +1011,33 @@ window.I18N.en = {
   "printSiteLabel": "Generated via Khums Calculator — https://khumsapp.ir",
   "mkMinorIhtiyatLabel": "Obligatory Precaution on a Minor's Surplus Income (Tawdih al-Masa'il, Ruling 1521):",
   "mkMineIhtiyatLabel": "Obligatory Precaution of No Fixed Mine Nisab (Tawdih al-Masa'il, Rulings 1526 & 1530):",
-  "mkMineOpt2": "Refer to another Mujtahid (15-Mithqal gold Nisab — below Nisab counts as annual income)"
+  "mkMineOpt2": "Refer to another Mujtahid (15-Mithqal gold Nisab — below Nisab counts as annual income)",
+  "headerSalawatLine1": "Offer a Salawat for the health and hastened reappearance of Imam al-Mahdi (a.j.)",
+  "headerSalawatLine2": "Allahumma Salli 'ala Muhammad wa Aali Muhammad wa 'Ajjil Farajahum",
+  "step6SupportTitle": "",
+  "step6SupportText": "",
+  "step6SupportBtn": "",
+  "tabShariaAi": "Sharia AI Assistant",
+  "shariaAiTitle": "AI Sharia & Khums Q&A Assistant (3 Maraji' Library)",
+  "shariaAiSubtitle": "Connect directly to our curated Google NotebookLM library containing the Tawdih al-Masa'il and selected Istifta'at of Grand Ayatollahs Martyr Khamenei, Sistani, and Makarem Shirazi to ask your religious and Khums questions.",
+  "shariaAiSourcesTitle": "Sources Loaded in This Notebook",
+  "shariaAiSourcesDesc": "Includes the practical treatises (Tawdih al-Masa'il) and selected official Istifta'at of Grand Ayatollah Martyr Khamenei, Grand Ayatollah Sistani, and Grand Ayatollah Makarem Shirazi.",
+  "shariaAiHowTitle": "How to Ask an Accurate Question (3 Quick Tips)",
+  "shariaAiStep1": "1. Always state your Marja's name at the start of your question (e.g., 'According to Grand Ayatollah Sistani...' or 'Per Grand Ayatollah Khamenei...').",
+  "shariaAiStep2": "2. Clearly describe your situation (whether you have a Khums year and whether the funds are income, gift, or inheritance).",
+  "shariaAiStep3": "3. You may also ask to compare the rulings of all three Maraji' side by side.",
+  "shariaAiSamplesTitle": "Ready-to-Use Sample Questions (Click to Copy)",
+  "shariaAiSample1": "According to Grand Ayatollah Martyr Khamenei, what is the Khums ruling on cash savings for buying a home or marriage?",
+  "shariaAiSample2": "According to Grand Ayatollah Sistani, if I spend Khums-paid money on this year's living expenses, can I deduct it from this year's income?",
+  "shariaAiSample3": "According to Grand Ayatollah Makarem Shirazi, what is the Khums ruling on stocks and a rental security deposit (Rahn)?",
+  "shariaAiCopyBtn": "Copy Prompt",
+  "toastSampleCopied": "Sample question copied! Paste it directly inside NotebookLM.",
+  "shariaAiOpenBtn": "Open Sharia AI Assistant (NotebookLM)",
+  "shariaAiGoogleNote": "Note: Signing in with a Google (Gmail) account is required to chat inside Google NotebookLM.",
+  "shariaAiDisclaimer": "Jurisprudential Notice: This AI assistant answers strictly based on the loaded sources and is independent of the official offices of the Maraji'. Always verify sensitive rulings or Musalahah with your Marja's office or authorized representatives.",
+  "bankAiPromoText": "Did not find your specific ruling? Ask our AI Sharia Assistant grounded in the treatises of all three Maraji'.",
+  "bankAiPromoBtn": "Ask Sharia AI Assistant",
+  "footerHadithsLink": "Khums Hadiths Page",
+  "footerShariaAiLink": "Sharia AI Assistant Page",
+  "hadithsStandaloneLink": "Standalone Hadiths Page"
 };

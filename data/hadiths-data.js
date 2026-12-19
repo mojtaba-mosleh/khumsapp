@@ -1,4 +1,4 @@
-// Khums Hadiths Bank — 38 Authentic Narrations — ALL 6 LANGUAGES (FA, AR, UR, EN, ES, HI) (v6.3)
+// Khums Hadiths Bank — 38 Narrations — ALL 6 LANGUAGES (v6.5)
 window.KHUMS_HADITHS = {
   "categories": [
     {
@@ -48,12 +48,12 @@ window.KHUMS_HADITHS = {
     },
     {
       "id": "tafsir",
-      "fa": "روایات تفسیری و نبوی",
-      "ar": "الروايات التفسيرية والنبوية",
-      "en": "Quranic Exegesis & Prophetic",
-      "ur": "خمس سے متعلق تفسیری اور نبوی روایات",
-      "es": "Exégesis Coránica y Narraciones Proféticas",
-      "hi": "खुम्स पर तफ़्सीरी और नबवी रिवायतें"
+      "fa": "روایات تفسیری درباره خمس",
+      "ar": "الروايات التفسيرية في الخمس",
+      "en": "Quranic Exegesis on Khums",
+      "ur": "خمس سے متعلق تفسیری روایات",
+      "es": "Exégesis Coránica sobre el Jums",
+      "hi": "खुम्स पर क़ुरआनी तफ़्सीरी रिवायतें"
     }
   ],
   "items": [
@@ -1431,36 +1431,36 @@ window.KHUMS_HADITHS = {
       "num": 38,
       "cat": "tafsir",
       "speaker": {
-        "fa": "پیامبر اکرم (ص) و تفسیر قمی",
-        "ar": "النبي الأكرم (ص) وتفسير القمي",
-        "en": "Prophet Muhammad (s) & Tafsir al-Qummi",
-        "ur": "پیغمبر اکرم (ص) و تفسیر قمی",
-        "es": "Profeta Muhammad (s) y Tafsir al-Qummi",
-        "hi": "पैग़ंबर मुहम्मद (स.) और तफ़्सीरे क़ुम्मी"
+        "fa": "تفسیر علی بن ابراهیم قمی",
+        "ar": "تفسير علي بن إبراهيم القمي",
+        "ur": "تفسیر علی بن ابراہیم قمی",
+        "en": "Tafsir Ali ibn Ibrahim al-Qummi",
+        "es": "Tafsir Ali ibn Ibrahim al-Qummi",
+        "hi": "तफ़्सीरे अली इब्न इब्राहीम क़ुम्मी"
       },
       "title": {
-        "fa": "بازگشت خیر خمس به امت و نهی از پنهان کردن حتی نخ و سوزن",
-        "ar": "عودة خير الخمس للأمة والنهي عن كتمان الخيط والمخيط",
-        "en": "Khums Returns to Benefit the Community — Conceal Not Even Thread & Needle",
-        "ur": "خمس کی خیر کا امت کی طرف پلٹنا اور سوئی دھاگہ تک نہ چھپانے کی تاکید",
-        "es": "El Jums revierte en bien de la comunidad: no ocultar ni hilo ni aguja",
-        "hi": "खुम्स की भलाई समुदाय को ही लौटती है: सुई-धागा भी न छिपाएँ"
+        "fa": "تفسیر «اطعام مسکین» (سوره مدثر) به ادای حقوق آل محمد (ص) از خمس",
+        "ar": "تفسير «إطعام المسكين» بحقوق آل محمد (ص) من الخمس",
+        "ur": "«مسکین کو کھانا کھلانے» کی تفسیر آلِ محمد (ص) کے خمس کے حقوق سے",
+        "en": "Exegesis of ‘Feeding the Needy’ as the Khums Rights of the Prophet's Family",
+        "es": "Exégesis de ‘Alimentar al Necesitado’ como los Derechos de Jums",
+        "hi": "'ग़रीब को भोजन न कराने' की व्याख्या आले मुहम्मद (स.) के खुम्स के अधिकारों से"
       },
-      "arabic": "رَسُولُ اللهِ (صلى الله عليه وآله): «إِنَّهُ لَيْسَ لِي مِنْ هَذَا الْفَيْءِ شَيْءٌ وَلَا هَذَا - وَأَشَارَ إِلَى وَبَرَةٍ مِنْ سَنَامِ بَعِيرٍ - إِلَّا الْخُمُسُ، وَالْخُمُسُ مَرْدُودٌ عَلَيْكُمْ، فَأَدُّوا الْخَيْطَ وَالْمِخْيَطَ». وَتَفْسِيرُ عَلِيِّ بْنِ إِبْرَاهِيمَ: ﴿وَلَمْ نَكُ نُطْعِمُ الْمِسْكِينَ﴾، قَالَ: «حُقُوقُ آلِ مُحَمَّدٍ (صلى الله عليه وآله) مِنَ الْخُمُسِ لِذَوِي الْقُرْبَى وَالْيَتَامَى وَالْمَسَاكِينِ وَابْنِ السَّبِيلِ».",
+      "arabic": "تَفْسِيرُ عَلِيِّ بْنِ إِبْرَاهِيمَ: فِي قَوْلِهِ تَعَالَى ﴿وَلَمْ نَكُ نُطْعِمُ الْمِسْكِينَ﴾، قَالَ: «حُقُوقُ آلِ مُحَمَّدٍ (صلى الله عليه وآله) مِنَ الْخُمُسِ لِذَوِي الْقُرْبَى وَالْيَتَامَى وَالْمَسَاكِينِ وَابْنِ السَّبِيلِ».",
       "tr": {
-        "fa": "رسول خدا (ص) با اشاره به تار مویی از کوهان شتر فرمودند: «برای من از این اموال هیچ سهمی نیست — حتی به اندازه این تار مو — جز خمس، و همان خمس نیز به سوی خود شما بازگردانده می‌شود؛ پس حتی نخ و سوزن را نیز ادا کنید.» و در تفسیر علی بن ابراهیم ذیل آیه «و ما به مسکین طعام نمی‌دادیم» آمده است: «مقصود حقوق آل محمد (ص) از خمس برای خویشاوندان و یتیمان و مساکین و در راه‌ماندگان است.»",
-        "en": "The Messenger of God (s), pointing to a strand of hair from a camel's hump, said: “Nothing from this belongs to me—not even this—except Khums, and Khums itself is returned for your benefit; therefore render even the thread and the needle.” And in Tafsir Ali ibn Ibrahim on ‘Nor did we feed the needy’: “It refers to the rights of the family of Muhammad (s) from Khums for the near of kin, orphans, the needy, and the wayfarer.”",
-        "ur": "رسول اللہ (ص) نے اونٹ کے کوہان کے ایک بال کی طرف اشارہ کرتے ہوئے فرمایا: «اس مال میں سے میرے لیے اتنا بھی نہیں سوائے خمس کے، اور وہ خمس بھی تمہاری ہی بھلائی کے لیے لوٹا دیا جاتا ہے؛ پس سوئی اور دھاگے تک کا حساب ادا کرو۔» اور تفسیر قمی میں ﴿اور ہم مسکین کو کھانا نہیں کھلاتے تھے﴾ کی تفسیر میں آیا ہے کہ اس سے مراد خمس میں آلِ محمد (ص) کے قرابت داروں، یتیموں، مسکینوں اور مسافروں کے حقوق ہیں۔",
-        "es": "El Mensajero de Dios (s), señalando un pelo de la joroba de un camello, dijo: «Nada de esto me pertenece —ni siquiera esto— excepto el Jums, y el mismo Jums se devuelve en vuestro beneficio; entregad, pues, hasta el hilo y la aguja». Y en Tafsir al-Qummi sobre «Y no dábamos de comer al necesitado»: «Se refiere a los derechos de la familia de Muhammad (s) provenientes del Jums».",
-        "hi": "रसूलुल्लाह (स.) ने ऊँट के कूबड़ के एक बाल की ओर संकेत कर फ़रमाया: “इस धन में से मेरे लिए इतना भी नहीं सिवाय खुम्स के, और वह खुम्स भी तुम्हारे ही हित में लौटा दिया जाता है; अतः सुई और धागे तक का हिसाब अदा करो।” और तफ़्सीरे क़ुम्मी में 'हम ग़रीब को भोजन नहीं कराते थे' की व्याख्या आले मुहम्मद के खुम्स के अधिकारों से की गई है।"
+        "fa": "در تفسیر علی بن ابراهیم قمی ذیل آیه شریفه «و ما به مسکین طعام نمی‌دادیم» (سوره مدثر، آیه ۴۴) آمده است: «مقصود از آن، حقوق آل محمد (ص) از خمس برای خویشاوندان، یتیمان، مساکین و در راه‌ماندگان است.»",
+        "ur": "تفسیر علی بن ابراہیم قمی میں آیتِ کریمہ ﴿اور ہم مسکین کو کھانا نہیں کھلاتے تھے﴾ (سورۂ مدثر، آیت ۴۴) کے ذیل میں آیا ہے: «اس سے مراد خمس میں آلِ محمد (ص) کے قرابت داروں، یتیموں، مسکینوں اور مسافروں کے حقوق ہیں۔»",
+        "en": "In Tafsir Ali ibn Ibrahim al-Qummi on God's words ‘Nor did we feed the needy’ (Surah al-Muddaththir, 74:44): “It refers to the rights of the family of Muhammad (s) from Khums for the near of kin, orphans, the needy, and the wayfarer.”",
+        "es": "En Tafsir Ali ibn Ibrahim al-Qummi sobre el versículo «Y no dábamos de comer al necesitado» (Sura al-Muddaththir, 74:44): «Se refiere a los derechos de la familia de Muhammad (s) provenientes del Jums para los parientes cercanos, huérfanos, necesitados y viajeros».",
+        "hi": "तफ़्सीरे अली इब्न इब्राहीम क़ुम्मी में आयत 'और हम ग़रीब को भोजन नहीं कराते थे' (सूरह मुद्दस्सिर, 74:44) की व्याख्या में कहा गया है: “इससे तात्पर्य निकट संबंधियों, अनाथों, ज़रूरतमंदों और यात्रियों के लिए खुम्स में आले मुहम्मद (स.) के अधिकार हैं।”"
       },
       "ref": {
-        "fa": "محمد محمدی ری‌شهری، میزان الحکمة، ج ۱، ص ۸۱۸؛ علامه مجلسی، بحار الأنوار، ج ۹۳، ص ۱۸۵، ح ۴ و ۵",
-        "ar": "ميزان الحكمة، ج ١، ص ٨١٨؛ بحار الأنوار، ج ٩٣، ص ١٨٥، ح ٤ و٥",
-        "en": "Al-Rayshahri, Mizan al-Hikmah, Vol. 1, p. 818; Bihar al-Anwar, Vol. 93, p. 185, #4 & #5",
-        "ur": "محمدی ری شہری، میزان الحکمۃ، ج ۱، ص ۸۱۸؛ بحار الانوار، ج ۹۳، ص ۱۸۵، ح ۴ و ۵",
-        "es": "Al-Rayshahri, Mizan al-Hikmah, Vol. 1, p. 818; Bihar al-Anwar, Vol. 93, p. 185, #4 y #5",
-        "hi": "मीज़ानुल हिकमा, खंड 1, पृ. 818; बिहारुल अनवार, खंड 93, पृ. 185, #4 व #5"
+        "fa": "علامه مجلسی، بحار الأنوار، ج ۹۳، ص ۱۸۵، ح ۴ و ۵",
+        "ar": "العلامة المجلسي، بحار الأنوار، ج ٩٣، ص ١٨٥، ح ٤ و٥",
+        "ur": "علامہ مجلسی، بحار الانوار، ج ۹۳، ص ۱۸۵، ح ۴ و ۵",
+        "en": "Al-Majlisi, Bihar al-Anwar, Vol. 93, p. 185, #4 & #5",
+        "es": "Al-Majlisi, Bihar al-Anwar, Vol. 93, p. 185, #4 y #5",
+        "hi": "अल्लामा मजलिसि, बिहारुल अनवार, खंड 93, पृ. 185, #4 व #5"
       }
     }
   ],
@@ -1671,32 +1671,6 @@ window.KHUMS_HADITHS = {
         "ur": "تحقیق و اشاعت مؤسسہ آل البیت (ع) لاحیاء التراث، قم، دوم ایڈیشن، ۱۴۰۸ ھ",
         "es": "Mu'assasat Al al-Bayt, Qom, 2.ª Ed., 1408 H",
         "hi": "मुअस्ससतु आलिल बैत, क़ोम, द्वितीय संस्करण, 1408 हि."
-      }
-    },
-    {
-      "author": {
-        "fa": "محمد محمدی ری‌شهری (م ۱۴۴۳ ق)",
-        "ar": "محمد المحمدي الريشهري (ت ١٤٤٣ هـ)",
-        "en": "M. al-Rayshahri (d. 1443 AH)",
-        "ur": "محمد محمدی ری شہری (وفات ۱۴۴۳ ھ)",
-        "es": "M. al-Rayshahri (m. 1443 H)",
-        "hi": "मुहम्मद रे-शहरी (मृ. 1443 हि.)"
-      },
-      "book": {
-        "fa": "میزان الحکمة (ج ۱)",
-        "ar": "ميزان الحكمة (ج ١)",
-        "en": "Mizan al-Hikmah (Vol. 1)",
-        "ur": "میزان الحکمۃ (جلد ۱)",
-        "es": "Mizan al-Hikmah (Vol. 1)",
-        "hi": "मीज़ानुल हिकमा (खंड 1)"
-      },
-      "pub": {
-        "fa": "تحقیق و نشر دار الحدیث، قم، چاپ اول",
-        "ar": "تحقيق ونشر دار الحديث، قم، ط ١",
-        "en": "Dar al-Hadith, Qom, 1st Ed.",
-        "ur": "تحقیق و اشاعت دار الحدیث، قم، اول ایڈیشن",
-        "es": "Dar al-Hadith, Qom, 1.ª Ed.",
-        "hi": "दारुल हदीस, क़ोम, प्रथम संस्करण"
       }
     }
   ]

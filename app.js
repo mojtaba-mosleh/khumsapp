@@ -15,7 +15,8 @@ const MESSENGER_CHANNELS = {
   rubika: 'https://rubika.ir/khumsapp',
   telegram: 'https://t.me/khumsapp'
 };
-const APP_ASSET_VERSION = '6.4';
+const NOTEBOOKLM_SHARIA_URL = 'https://notebooklm.link.google/KEwQnKgDPGGb';
+const APP_ASSET_VERSION = '6.5';
 
 (function () {
   'use strict';
@@ -1732,6 +1733,9 @@ const APP_ASSET_VERSION = '6.4';
     if (chCard) chCard.classList.toggle('hidden', !isFa);
     const s6IntWrap = document.getElementById('step6IntermediaryWrap');
     if (s6IntWrap) s6IntWrap.classList.toggle('hidden', !isFa);
+    const s6SupWrap = document.getElementById('step6SupportWrap');
+    if (s6SupWrap) s6SupWrap.classList.toggle('hidden', !isFa);
+    document.querySelectorAll('a[data-notebook-url]').forEach(a => { a.href = NOTEBOOKLM_SHARIA_URL; });
     const ledTopInt = document.getElementById('btnLedgerTopIntermediary');
     if (ledTopInt) ledTopInt.classList.toggle('hidden', !isFa);
     if (!isFa) closeIntermediaryModal();
@@ -3201,6 +3205,23 @@ const APP_ASSET_VERSION = '6.4';
     document.addEventListener('click', async e => {
       const hCatBtn = e.target.closest('[data-hadith-cat]');
       if (hCatBtn) { activeHadithCat = hCatBtn.getAttribute('data-hadith-cat'); renderHadiths(); return; }
+      const copySampleBtn = e.target.closest('[data-copy-ai-sample]');
+      if (copySampleBtn) {
+        const targetEl = document.getElementById(copySampleBtn.getAttribute('data-copy-ai-sample'));
+        const txt = targetEl ? (targetEl.textContent || '').trim() : '';
+        if (txt) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(() => showToast(t('toastSampleCopied'))).catch(() => showToast(t('toastSampleCopied')));
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = txt; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); } catch (err) {}
+            document.body.removeChild(ta);
+            showToast(t('toastSampleCopied'));
+          }
+        }
+        return;
+      }
       const copyHBtn = e.target.closest('[data-copy-hadith]');
       if (copyHBtn) { copyHadithById(copyHBtn.getAttribute('data-copy-hadith')); return; }
       const fCatBtn = e.target.closest('[data-faq-cat]');
@@ -4133,6 +4154,21 @@ const APP_ASSET_VERSION = '6.4';
     document.getElementById('refModalCloseBtn').addEventListener('click', closeRefModal);
     document.getElementById('refModal').addEventListener('click', e => { if (e.target.id === 'refModal') closeRefModal(); });
     document.getElementById('btnStep6Intermediary').addEventListener('click', openIntermediaryModal);
+    const btnS6Sup = document.getElementById('btnStep6Support');
+    if (btnS6Sup) {
+      btnS6Sup.addEventListener('click', () => {
+        switchTab('feedback', false);
+        const sc = document.getElementById('supportCard');
+        if (sc) {
+          sc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          sc.classList.remove('support-highlight-pulse');
+          void sc.offsetWidth;
+          sc.classList.add('support-highlight-pulse');
+        }
+      });
+    }
+    const btnBankAi = document.getElementById('btnBankOpenAi');
+    if (btnBankAi) btnBankAi.addEventListener('click', () => switchTab('sharia-ai', true));
     document.getElementById('btnLedgerTopIntermediary').addEventListener('click', openIntermediaryModal);
     document.getElementById('intermediaryModalCloseX').addEventListener('click', closeIntermediaryModal);
     document.getElementById('intermediaryModalCloseBtn').addEventListener('click', closeIntermediaryModal);

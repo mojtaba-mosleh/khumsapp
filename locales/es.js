@@ -1,4 +1,4 @@
-// UI Translations — Language: ES (976 keys, v6.2 6-Language Web)
+// UI Translations — Language: ES (1004 keys, v6.5 6-Language Web)
 window.I18N = window.I18N || {};
 window.I18N.es = {
   "appTitle": "Calculadora de Jums",
@@ -955,7 +955,7 @@ window.I18N.es = {
   "bankStockProfitTitle_makarem": "Ganancias Bancarias y Dividendos de Acciones",
   "tabHadiths": "Hadices del Jums",
   "tabFaq": "Preguntas Frecuentes",
-  "hadithsTitle": "Hadices Seleccionados sobre el Jums (38 Narraciones)",
+  "hadithsTitle": "Hadices Seleccionados sobre el Jums",
   "hadithsSubtitle": "Colección de 38 narraciones de Ahl al-Bayt (a.s.) sobre la filosofía, bendiciones y consecuencias del Jums con referencias clásicas exactas.",
   "hadithSearchPh": "Buscar narraciones por tema o palabra clave...",
   "hadithCatAll": "Todos los Temas (38)",
@@ -976,5 +976,33 @@ window.I18N.es = {
   "printSiteLabel": "Generado en Calculadora de Jums — https://khumsapp.ir",
   "mkMinorIhtiyatLabel": "Precaución Obligatoria sobre Ingresos de Menores (Norma 1521):",
   "mkMineIhtiyatLabel": "Precaución Obligatoria de Minas sin Nisab (Normas 1526 y 1530):",
-  "mkMineOpt2": "Recurrir a otro Mujtahid (Nisab de 15 Mithqales de oro — debajo cuenta como ingreso anual)"
+  "mkMineOpt2": "Recurrir a otro Mujtahid (Nisab de 15 Mithqales de oro — debajo cuenta como ingreso anual)",
+  "headerSalawatLine1": "Ofrezca un Salawat por la salud y pronta reaparición del Imam al-Mahdi (a.j.)",
+  "headerSalawatLine2": "Allahumma Salli 'ala Muhammad wa Aali Muhammad wa 'Ajjil Farajahum",
+  "step6SupportTitle": "",
+  "step6SupportText": "",
+  "step6SupportBtn": "",
+  "tabShariaAi": "Asistente Jurídico IA",
+  "shariaAiTitle": "Asistente Inteligente de Normas Religiosas y Jums (3 Maraji')",
+  "shariaAiSubtitle": "Conéctese directamente a nuestra biblioteca en Google NotebookLM con los tratados prácticos e Istifta'at de los Grandes Ayatolás Mártir Jamenei, Sistani y Makarem Shirazi para hacer sus preguntas religiosas y sobre el Jums.",
+  "shariaAiSourcesTitle": "Fuentes Cargadas en Esta Biblioteca",
+  "shariaAiSourcesDesc": "Incluye los tratados prácticos (Tawdih al-Masa'il) y selecciones de Istifta'at del Gran Ayatolá Mártir Jamenei, Gran Ayatolá Sistani y Gran Ayatolá Makarem Shirazi.",
+  "shariaAiHowTitle": "Cómo Hacer una Pregunta Precisa (3 Consejos)",
+  "shariaAiStep1": "1. Mencione siempre el nombre de su Marja' al inicio de la pregunta (ej.: 'Según el Gran Ayatolá Sistani...' o 'Según el Gran Ayatolá Jamenei...').",
+  "shariaAiStep2": "2. Describa claramente su caso (si tiene año de Jums y si el dinero proviene de ingresos, regalo o herencia).",
+  "shariaAiStep3": "3. También puede pedir una comparación entre los veredictos de los tres Maraji'.",
+  "shariaAiSamplesTitle": "Ejemplos de Preguntas (Haga clic para copiar)",
+  "shariaAiSample1": "Según el Gran Ayatolá Mártir Jamenei, ¿cuál es el dictamen del Jums sobre los ahorros para vivienda o matrimonio?",
+  "shariaAiSample2": "Según el Gran Ayatolá Sistani, si gasto dinero ya purificado con Jums en gastos de este año, ¿puedo deducirlo de mis ingresos actuales?",
+  "shariaAiSample3": "Según el Gran Ayatolá Makarem Shirazi, ¿cuál es la norma del Jums sobre acciones bursátiles y depósito de alquiler (Rahn)?",
+  "shariaAiCopyBtn": "Copiar Ejemplo",
+  "toastSampleCopied": "¡Pregunta copiada! Péguela directamente dentro de NotebookLM.",
+  "shariaAiOpenBtn": "Abrir Asistente Jurídico IA (NotebookLM)",
+  "shariaAiGoogleNote": "Nota: Se requiere iniciar sesión con una cuenta de Google (Gmail) para chatear en NotebookLM.",
+  "shariaAiDisclaimer": "Aviso Jurisprudencial: Este asistente responde según las fuentes cargadas y es independiente de las oficinas oficiales de los Maraji'. Verifique casos sensibles o Musalahah con la oficina oficial o representantes autorizados.",
+  "bankAiPromoText": "¿No encontró su consulta específica? Pregunte al Asistente Jurídico IA basado en los tratados de los tres Maraji'.",
+  "bankAiPromoBtn": "Preguntar al Asistente IA",
+  "footerHadithsLink": "Página de Hadices del Jums",
+  "footerShariaAiLink": "Página del Asistente IA",
+  "hadithsStandaloneLink": "Página Independiente de Hadices"
 };

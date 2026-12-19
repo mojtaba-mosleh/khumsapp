@@ -2065,3 +2065,209 @@ tfoot tr.tfoot-net td {
     grid-row: 1 !important;
   }
 }
+
+/* ==================== v6.5 Two-Line Red Salawat, Step 6 Support CTA, Sharia AI Tab & Standalone SEO Pages ==================== */
+.salawat-banner {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 5px !important;
+  padding: 12px 16px !important;
+}
+.salawat-banner .salawat-line1 {
+  display: block;
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: #6b4700;
+  line-height: 1.65;
+}
+.salawat-banner .salawat-line2 {
+  display: block;
+  font-size: 1.03rem;
+  font-weight: 800;
+  color: #b91c1c !important;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+}
+[data-theme="dark"] .salawat-banner .salawat-line1 {
+  color: #fce296;
+}
+[data-theme="dark"] .salawat-banner .salawat-line2 {
+  color: #f87171 !important;
+}
+@media print {
+  .salawat-banner .salawat-line1 {
+    color: #5c3d00 !important;
+    display: block !important;
+  }
+  .salawat-banner .salawat-line2 {
+    color: #b91c1c !important;
+    display: block !important;
+  }
+}
+
+/* Step 6 Support Encouragement Card & Distinct Burgundy Button (FA Only) */
+.step6-support-cta {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1.5px solid #be185d;
+  background: linear-gradient(135deg, #fdf2f8 0%, #fff1f2 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+[data-theme="dark"] .step6-support-cta {
+  background: linear-gradient(135deg, rgba(190, 24, 93, 0.16) 0%, rgba(157, 23, 77, 0.22) 100%);
+  border-color: #f472b6;
+}
+.step6-support-cta p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.85;
+  color: var(--text);
+  max-width: 680px;
+}
+.btn-support-cta {
+  background: linear-gradient(135deg, #be185d 0%, #881337 100%);
+  color: #ffffff;
+  border: 1.5px solid #9d174d;
+  padding: 11px 22px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  box-shadow: 0 5px 16px rgba(190, 24, 93, 0.28);
+}
+.btn-support-cta:hover {
+  background: linear-gradient(135deg, #9d174d 0%, #701a3a 100%);
+  color: #ffffff;
+  border-color: #831843;
+  transform: translateY(-1px);
+  box-shadow: 0 7px 20px rgba(190, 24, 93, 0.36);
+}
+.support-highlight-pulse {
+  animation: supportPulse 1.4s ease;
+}
+@keyframes supportPulse {
+  0% { box-shadow: 0 0 0 0 rgba(190, 24, 93, 0.55); }
+  50% { box-shadow: 0 0 0 10px rgba(190, 24, 93, 0.12); }
+  100% { box-shadow: var(--shadow); }
+}
+
+/* Sharia AI Assistant (NotebookLM) Tab */
+.sharia-ai-hero {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary-soft) 0%, rgba(37, 99, 235, 0.08) 100%);
+  border: 1.5px solid var(--primary);
+  margin-bottom: 16px;
+}
+.sharia-ai-steps {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sharia-ai-steps li {
+  padding: 9px 13px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.87rem;
+  line-height: 1.8;
+  font-weight: 600;
+}
+.sharia-samples-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+.sharia-sample-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 11px;
+  border: 1px dashed var(--primary);
+  background: var(--surface-2);
+  font-size: 0.86rem;
+  line-height: 1.75;
+}
+.sharia-sample-item span {
+  flex: 1;
+  min-width: 220px;
+}
+.sharia-ai-cta-box {
+  margin: 18px 0 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.btn-sharia-ai {
+  background: linear-gradient(135deg, #0c5947 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: 1.5px solid #0c5947;
+  padding: 13px 26px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(12, 89, 71, 0.25);
+  justify-content: center;
+}
+.btn-sharia-ai:hover {
+  background: linear-gradient(135deg, #073e31 0%, #1e40af 100%);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(29, 78, 216, 0.3);
+}
+.bank-ai-promo {
+  margin-top: 18px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1.5px dashed var(--primary);
+  background: var(--primary-soft);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.footer-seo-links {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+}
+.footer-seo-links a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 700;
+}
+.footer-seo-links a:hover {
+  text-decoration: underline;
+}
+.standalone-nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+.standalone-nav-bar a {
+  text-decoration: none;
+}
