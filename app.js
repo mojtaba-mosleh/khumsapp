@@ -15,7 +15,7 @@ const MESSENGER_CHANNELS = {
   rubika: 'https://rubika.ir/khumsapp',
   telegram: 'https://t.me/khumsapp'
 };
-const APP_ASSET_VERSION = '6.3';
+const APP_ASSET_VERSION = '6.4';
 
 (function () {
   'use strict';
