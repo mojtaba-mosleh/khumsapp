@@ -1,4 +1,4 @@
-// UI Translations — Language: UR (1008 keys, v6.6 6-Language Web)
+// UI Translations — Language: UR (1014 keys, v6.7 6-Language Web)
 window.I18N = window.I18N || {};
 window.I18N.ur = {
   "appTitle": "خمس کیلکولیٹر",
@@ -1008,5 +1008,11 @@ window.I18N.ur = {
   "shariaAiStep4": "۴۔ جواب کی صحت کے اطمینان کے لیے آپ مصنوعی ذہانت سے رسالہ عملیہ یا استفتاء کا عین متن بھی طلب کر سکتے ہیں۔",
   "footerRulingsKhamenei": "احکامِ خمس — آیت اللہ خامنہ ای",
   "footerRulingsSistani": "احکامِ خمس — آیت اللہ سیستانی",
-  "footerRulingsMakarem": "احکامِ خمس — آیت اللہ مکارم شیرازی"
+  "footerRulingsMakarem": "احکامِ خمس — آیت اللہ مکارم شیرازی",
+  "supportCardNumberLabel": "اختیاری ہدیہ کے لیے کارڈ نمبر (کارڈ ٹو کارڈ):",
+  "supportCopyCardBtn": "کارڈ نمبر کاپی کریں",
+  "supportCopyCardDone": "کاپی ہو گیا ✓",
+  "supportCardHint": "«کارڈ نمبر کاپی کریں» پر کلک کریں اور اپنی بینکنگ ایپ میں پیسٹ کر کے اپنی مرضی کی رقم منتقل کریں۔",
+  "supportCardCopiedMsg": "کارڈ نمبر 6063731249291643 کاپی ہو گیا؛ آپ اسے اپنی بینکنگ ایپ میں درج کر کے منتقلی کر سکتے ہیں۔ آپ کے تعاون کا شکریہ!",
+  "supportCardCopyFallback": "براہِ کرم کارڈ نمبر 6063731249291643 دستی طور پر کاپی کریں۔"
 };

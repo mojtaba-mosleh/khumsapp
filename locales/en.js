@@ -1,4 +1,4 @@
-// UI Translations — Language: EN (1043 keys, v6.6 6-Language Web)
+// UI Translations — Language: EN (1049 keys, v6.7 6-Language Web)
 window.I18N = window.I18N || {};
 window.I18N.en = {
   "appTitle": "Khums Calculator",
@@ -1043,5 +1043,11 @@ window.I18N.en = {
   "shariaAiStep4": "4. To verify accuracy, you can also ask the AI to quote the exact verbatim text of the treatise or official Istifta'.",
   "footerRulingsKhamenei": "Khums Rulings — Khamenei",
   "footerRulingsSistani": "Khums Rulings — Sistani",
-  "footerRulingsMakarem": "Khums Rulings — Makarem Shirazi"
+  "footerRulingsMakarem": "Khums Rulings — Makarem Shirazi",
+  "supportCardNumberLabel": "Card number for voluntary support (card-to-card):",
+  "supportCopyCardBtn": "Copy Card Number",
+  "supportCopyCardDone": "Copied ✓",
+  "supportCardHint": "Tap 'Copy Card Number', then paste it into your banking app to transfer any voluntary amount you wish.",
+  "supportCardCopiedMsg": "Card number 6063731249291643 copied! You can paste it in your banking app to complete your transfer. Thank you for your support!",
+  "supportCardCopyFallback": "Please copy card number 6063731249291643 manually."
 };

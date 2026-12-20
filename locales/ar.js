@@ -1,4 +1,4 @@
-// UI Translations — Language: AR (1008 keys, v6.6 6-Language Web)
+// UI Translations — Language: AR (1014 keys, v6.7 6-Language Web)
 window.I18N = window.I18N || {};
 window.I18N.ar = {
   "appTitle": "حاسبة الخمس",
@@ -1008,5 +1008,11 @@ window.I18N.ar = {
   "shariaAiStep4": "٤. للتأكد من دقة الإجابة، يمكنك أيضاً أن تطلب من الذكاء الاصطناعي نقل النص الحرفي من الرسالة العملية أو الاستفتاء.",
   "footerRulingsKhamenei": "أحكام الخمس — السيد الخامنئي",
   "footerRulingsSistani": "أحكام الخمس — السيد السيستاني",
-  "footerRulingsMakarem": "أحكام الخمس — الشيخ مكارم الشيرازي"
+  "footerRulingsMakarem": "أحكام الخمس — الشيخ مكارم الشيرازي",
+  "supportCardNumberLabel": "رقم البطاقة للتحويل البنكي (هدية اختيارية):",
+  "supportCopyCardBtn": "نسخ رقم البطاقة",
+  "supportCopyCardDone": "تم النسخ ✓",
+  "supportCardHint": "انقر على «نسخ رقم البطاقة» ثم الصق الرقم في تطبيقك المصرفي لإرسال أي مبلغ تختاره.",
+  "supportCardCopiedMsg": "تم نسخ رقم البطاقة 6063731249291643؛ يمكنك لصقه في تطبيقك المصرفي للتحويل. شكراً لدعمك!",
+  "supportCardCopyFallback": "يرجى نسخ رقم البطاقة 6063731249291643 يدوياً."
 };

@@ -4,10 +4,8 @@
    را داخل کوتیشن زیر قرار دهید. هیچ نشانی ایمیلی در این فایل قرار نمی‌گیرد.
    ========================================================================== */
 const FEEDBACK_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwrPjBqpTgglRyYngevKu-LUy_tlcu-A8mFrEYV_lAcY7ikvRQsIuxCOhbAa-dMykAZDA/exec';
-// اتصال به زرین‌پال (حالت ۱ - ساده‌ترین): آدرس زرین‌لینک خود را وارد کنید (مثلاً 'https://zarinp.al/yourid')
-const WEB_SUPPORT_ZARINLINK_URL = '';
-// اتصال به زرین‌پال (حالت ۲ - درگاه مستقیم API با مبلغ دقیق): در صورت ثبت ZARINPAL_MERCHANT_ID در فایل google-apps-script.gs، مقدار زیر را true کنید
-const USE_ZARINPAL_APPS_SCRIPT_API = false;
+// شماره کارت حمایت اختیاری (کارت به کارت — بدون خط فاصله جهت کپی مستقیم در اپلیکیشن‌های بانکی)
+const SUPPORT_CARD_NUMBER = '6063731249291643';
 // کانال‌های ارتباطی و راهنمای پرداخت با واسطه (صرفاً در نسخه فارسی سایت نمایش داده می‌شوند)
 const MESSENGER_CHANNELS = {
   eitaa: 'https://eitaa.com/khumsapp',
@@ -16,7 +14,7 @@ const MESSENGER_CHANNELS = {
   telegram: 'https://t.me/khumsapp'
 };
 const NOTEBOOKLM_SHARIA_URL = 'https://notebooklm.link.google/KEwQnKgDPGGb';
-const APP_ASSET_VERSION = '6.6';
+const APP_ASSET_VERSION = '6.7';
 
 (function () {
   'use strict';
@@ -4179,93 +4177,67 @@ const APP_ASSET_VERSION = '6.6';
     document.getElementById('intermediaryModal').addEventListener('click', e => { if (e.target.id === 'intermediaryModal') closeIntermediaryModal(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeRefModal(); closeIntermediaryModal(); } });
 
-    // Optional Web Support: Custom Amount + 4 Suggested Pills + Dual-Mode ZarinPal
-    const supInput = document.getElementById('supportCustomAmount');
-    const supWordsEl = document.getElementById('supportAmountWords');
-    const supPillsWrap = document.getElementById('supportSuggestPills');
-    const updateSupportWords = () => {
-      const amt = num(supInput.value);
-      if (amt > 0) {
-        supWordsEl.textContent = amountToWords(amt, 'IRR', true);
-      } else {
-        supWordsEl.textContent = '';
-      }
-      supPillsWrap.querySelectorAll('.support-suggest-pill').forEach(b => {
-        b.classList.toggle('active', Number(b.getAttribute('data-suggest-amt')) === amt);
-      });
-    };
-    supInput.addEventListener('input', updateSupportWords);
-    supPillsWrap.addEventListener('click', e => {
-      const btn = e.target.closest('button[data-suggest-amt]');
-      if (!btn) return;
-      const amt = Number(btn.getAttribute('data-suggest-amt')) || 0;
-      supInput.value = fmtInputMoney(amt);
-      updateSupportWords();
-      supInput.focus();
-    });
-
-    document.getElementById('btnPaySupportWeb').addEventListener('click', async () => {
-      const amtToman = Math.round(num(supInput.value));
+    // Optional Web Support: Card-to-Card Copy Button & Selectable Card Number
+    const copySupportCard = async () => {
       const box = document.getElementById('supportStatusBox');
-      if (!amtToman || amtToman < 1000) {
-        box.className = 'banner banner-warn';
-        box.textContent = t('supportInvalidAmount');
-        box.classList.remove('hidden');
-        supInput.focus();
-        return;
-      }
+      const copyBtn = document.getElementById('btnCopySupportCard');
+      const copyBtnTxt = document.getElementById('btnCopySupportCardText');
+      let copied = false;
 
-      // Mode 2: Direct ZarinPal API via Google Apps Script (Exact Toman Amount -> Shaparak)
-      if (USE_ZARINPAL_APPS_SCRIPT_API && FEEDBACK_SCRIPT_URL && FEEDBACK_SCRIPT_URL.trim()) {
-        const payBtn = document.getElementById('btnPaySupportWeb');
-        payBtn.disabled = true;
-        box.className = 'banner banner-info';
-        box.textContent = t('supportApiConnecting');
-        box.classList.remove('hidden');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
         try {
-          const apiUrl = FEEDBACK_SCRIPT_URL.trim()
-            + (FEEDBACK_SCRIPT_URL.includes('?') ? '&' : '?')
-            + 'action=zarinpal&amount_toman=' + encodeURIComponent(String(amtToman));
-          const resp = await fetch(apiUrl);
-          const data = await resp.json();
-          if (data && data.ok && data.payment_url) {
-            box.className = 'banner banner-success';
-            box.textContent = t('supportWebOpening');
-            window.location.href = data.payment_url;
-            return;
-          }
-          throw new Error((data && data.error) || 'ZarinPal error');
-        } catch (err) {
+          await navigator.clipboard.writeText(SUPPORT_CARD_NUMBER);
+          copied = true;
+        } catch (_) {}
+      }
+      if (!copied) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = SUPPORT_CARD_NUMBER;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          ta.style.top = '0';
+          ta.style.left = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, SUPPORT_CARD_NUMBER.length);
+          copied = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (_) {}
+      }
+
+      if (copied) {
+        if (box) {
+          box.className = 'banner banner-success';
+          box.textContent = t('supportCardCopiedMsg');
+          box.classList.remove('hidden');
+        }
+        if (copyBtn && copyBtnTxt) {
+          copyBtn.classList.add('copied');
+          copyBtnTxt.textContent = t('supportCopyCardDone');
+          clearTimeout(copyBtn._resetTimer);
+          copyBtn._resetTimer = setTimeout(() => {
+            copyBtn.classList.remove('copied');
+            copyBtnTxt.textContent = t('supportCopyCardBtn');
+          }, 2600);
+        }
+        showToast(t('supportCardCopiedMsg'));
+      } else {
+        if (box) {
           box.className = 'banner banner-warn';
-          box.textContent = t('supportApiError');
-          payBtn.disabled = false;
-          return;
+          box.textContent = t('supportCardCopyFallback');
+          box.classList.remove('hidden');
         }
+        showToast(t('supportCardCopyFallback'));
       }
+    };
 
-      // Mode 1: ZarinLink (e.g. https://zarinp.al/yourid)
-      if (WEB_SUPPORT_ZARINLINK_URL && WEB_SUPPORT_ZARINLINK_URL.trim()) {
-        const base = WEB_SUPPORT_ZARINLINK_URL.trim();
-        const url = base + (base.includes('?') ? '&' : '?') + 'amount=' + encodeURIComponent(String(amtToman));
-        let msg = t('supportWebOpening');
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          try {
-            await navigator.clipboard.writeText(String(amtToman));
-            msg = t('supportZarinLinkCopied').replace('{amt}', amtToman.toLocaleString('en-US'));
-          } catch (_) {}
-        }
-        box.className = 'banner banner-info';
-        box.textContent = msg;
-        box.classList.remove('hidden');
-        window.open(url, '_blank', 'noopener,noreferrer');
-        return;
-      }
-
-      box.className = 'banner banner-warn';
-      box.textContent = t('supportWebNotConfigured');
-      box.classList.remove('hidden');
-      showToast(t('supportWebNotConfigured'));
-    });
+    const btnCopyCard = document.getElementById('btnCopySupportCard');
+    if (btnCopyCard) btnCopyCard.addEventListener('click', copySupportCard);
+    const cardDisplayBtn = document.getElementById('supportCardNumberDisplay');
+    if (cardDisplayBtn) cardDisplayBtn.addEventListener('click', copySupportCard);
 
     document.getElementById('feedbackForm').addEventListener('submit', async e => {
       e.preventDefault();

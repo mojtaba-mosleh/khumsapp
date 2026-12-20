@@ -1,4 +1,4 @@
-// UI Translations — Language: ES (1008 keys, v6.6 6-Language Web)
+// UI Translations — Language: ES (1014 keys, v6.7 6-Language Web)
 window.I18N = window.I18N || {};
 window.I18N.es = {
   "appTitle": "Calculadora de Jums",
@@ -1008,5 +1008,11 @@ window.I18N.es = {
   "shariaAiStep4": "4. Para verificar la exactitud de la respuesta, también puede pedirle a la IA que cite textualmente el tratado práctico o el Istifta'.",
   "footerRulingsKhamenei": "Normas de Jums — Jamenei",
   "footerRulingsSistani": "Normas de Jums — Sistani",
-  "footerRulingsMakarem": "Normas de Jums — Makarem Shirazi"
+  "footerRulingsMakarem": "Normas de Jums — Makarem Shirazi",
+  "supportCardNumberLabel": "Número de tarjeta para apoyo voluntario:",
+  "supportCopyCardBtn": "Copiar número de tarjeta",
+  "supportCopyCardDone": "Copiado ✓",
+  "supportCardHint": "Pulse 'Copiar número de tarjeta' y péguelo en su aplicación bancaria para enviar el importe que desee.",
+  "supportCardCopiedMsg": "¡Número de tarjeta 6063731249291643 copiado! Puede pegarlo en su app bancaria. ¡Muchas gracias por su apoyo!",
+  "supportCardCopyFallback": "Por favor, copie manualmente el número de tarjeta 6063731249291643."
 };

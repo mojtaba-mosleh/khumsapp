@@ -1,4 +1,4 @@
-// UI Translations — Language: HI (1008 keys, v6.6 6-Language Web)
+// UI Translations — Language: HI (1014 keys, v6.7 6-Language Web)
 window.I18N = window.I18N || {};
 window.I18N.hi = {
   "appTitle": "खुम्स कैलकुलेटर",
@@ -1008,5 +1008,11 @@ window.I18N.hi = {
   "shariaAiStep4": "4. उत्तर की सटीकता की पुष्टि के लिए आप एआई से रिसाले या इस्तिफ़्ता का मूल पाठ (Verbatim Text) भी माँग सकते हैं।",
   "footerRulingsKhamenei": "खुम्स नियम — ख़ामेनेई",
   "footerRulingsSistani": "खुम्स नियम — सीस्तानी",
-  "footerRulingsMakarem": "खुम्स नियम — मकारिम शीराज़ी"
+  "footerRulingsMakarem": "खुम्स नियम — मकारिम शीराज़ी",
+  "supportCardNumberLabel": "स्वैच्छिक सहयोग के लिए कार्ड नंबर:",
+  "supportCopyCardBtn": "कार्ड नंबर कॉपी करें",
+  "supportCopyCardDone": "कॉपी हो गया ✓",
+  "supportCardHint": "'कार्ड नंबर कॉपी करें' पर क्लिक करें और अपने बैंकिंग ऐप में पेस्ट करके अपनी इच्छानुसार राशि भेजें।",
+  "supportCardCopiedMsg": "कार्ड नंबर 6063731249291643 कॉपी हो गया है! आप इसे अपने बैंकिंग ऐप में पेस्ट कर सकते हैं। आपके सहयोग के लिए धन्यवाद!",
+  "supportCardCopyFallback": "कृपया कार्ड नंबर 6063731249291643 को मैन्युअल रूप से कॉपी करें।"
 };
