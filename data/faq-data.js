@@ -1,4 +1,4 @@
-// Khums Calculator FAQ — 15 Q&As — ALL 6 LANGUAGES (FA, AR, UR, EN, ES, HI) (v6.3)
+// Khums Calculator FAQ — 16 Q&As — ALL 6 LANGUAGES (FA, AR, UR, EN, ES, HI) (v6.6)
 window.KHUMS_FAQ = {
   "categories": [
     {
@@ -188,6 +188,26 @@ window.KHUMS_FAQ = {
         "ur": "اگر خمس اسی مال یا مخمّس رقم سے ادا کیا جائے تو ۲۰٪ (پانچواں حصہ) کافی ہے۔ لیکن اگر اس سال کا خمس نئے سال کی غیر مخمّس آمدنی سے ادا کر کے پورا مال مکمل مخمّس کرنا چاہیں تو ۲۵٪ (چوتھائی) دینا ہوتا ہے؛ مرحلہ ۶ میں دونوں اعداد دکھائے جاتے ہیں۔",
         "es": "Pagar el 20% desde el mismo bien o con dinero ya purificado es suficiente. Si paga el Jums de este año con ingresos nuevos aún sin purificar y desea purificar el 100% del bien, se requiere pagar el 25% (un cuarto); el Paso 6 muestra ambas cifras.",
         "hi": "उसी संपत्ति या खुम्स-चुकता धन से 20% देना पर्याप्त है। किंतु यदि आप इस वर्ष का खुम्स नए वर्ष की बिना खुम्स वाली आय से देकर पूरी संपत्ति को 100% खुम्स-चुकता करना चाहें, तो 25% (एक-चौथाई) देना होता है; चरण 6 में दोनों आँकड़े दिखते हैं।"
+      }
+    },
+    {
+      "id": "faq16",
+      "cat": "fiqh",
+      "q": {
+        "fa": "بخش «پاسخگوی هوشمند شرعی» چگونه کار می‌کند و چه سؤالاتی می‌توان در آن پرسید؟",
+        "ar": "كيف يعمل «المجيب الشرعي الذكي» وما هي الأسئلة التي يمكن طرحها فيه؟",
+        "ur": "«ذہین شرعی معاون» کیسے کام کرتا ہے اور اس میں کون سے سوالات پوچھے جا سکتے ہیں؟",
+        "en": "How does the 'Sharia AI Assistant' work, and what questions can I ask?",
+        "es": "¿Cómo funciona el 'Asistente Jurídico IA' y qué preguntas puedo hacer?",
+        "hi": "'शरई एआई सहायक' कैसे काम करता है और मैं इसमें कौन से प्रश्न पूछ सकता हूँ?"
+      },
+      "a": {
+        "fa": "این بخش شما را به کتابخانه اختصاصی Google NotebookLM شامل توضیح‌المسائل و گزیده استفتائات حضرات آیات عظام شهید خامنه‌ای، سیستانی و مکارم شیرازی متصل می‌کند. علاوه بر مسائل خمس، می‌توانید سایر سؤالات شرعی خود را نیز بپرسید؛ کافی است نام مرجع تقلیدتان را در ابتدای سؤال بنویسید و برای اطمینان بیشتر، «عین متن رساله» را هم از هوش مصنوعی بخواهید. (ورود به NotebookLM نیازمند حساب گوگل بوده و در ایران به جهت تحریم، نیاز به تحریم‌شکن یا فیلترشکن دارد.)",
+        "ar": "يربطك هذا القسم بمكتبة مخصّصة على Google NotebookLM تضم الرسائل العملية ومجموعة من استفتاءات المراجع الثلاثة (السيد الخامنئي والسيد السيستاني والشيخ مكارم الشيرازي). يمكنك طرح مسائل الخمس وسائر الأسئلة الشرعية؛ فقط اذكر اسم مرجع تقليدك في بداية السؤال، وللمزيد من الاطمئنان يمكنك طلب «نص المسألة الحرفي من الرسالة العملية». (يتطلب الدخول حساب Google.)",
+        "ur": "یہ حصہ آپ کو Google NotebookLM کی مخصوص لائبریری سے جوڑتا ہے جس میں تینوں مراجع (آیت اللہ شہید خامنہ ای، سیستانی اور مکارم شیرازی) کی توضیح المسائل اور منتخب استفتائات شامل ہیں۔ آپ خمس کے علاوہ دیگر شرعی مسائل بھی پوچھ سکتے ہیں؛ سوال کے آغاز میں اپنے مرجع کا نام لکھیں اور اطمینان کے لیے «رسالہ عملیہ کا عین متن» بھی طلب کریں۔ (لاگ ان کے لیے گوگل اکاؤنٹ درکار ہے۔)",
+        "en": "This section connects you to our dedicated Google NotebookLM library containing the practical treatises (Tawdih al-Masa'il) and selected Istifta'at of Grand Ayatollahs Martyr Khamenei, Sistani, and Makarem Shirazi. Beyond Khums, you can ask general Islamic jurisprudence questions too—simply state your Marja's name at the start of your question, and for full verification you can ask the AI to quote the exact verbatim text of the treatise. (Requires signing in with a Google account.)",
+        "es": "Esta sección le conecta con nuestra biblioteca en Google NotebookLM que reúne los tratados prácticos e Istifta'at de los Grandes Ayatolás Mártir Jamenei, Sistani y Makarem Shirazi. Además del Jums, puede consultar otras normas religiosas; indique el nombre de su Marja' al inicio y, para mayor seguridad, pida que cite textualmente la norma del tratado. (Requiere iniciar sesión con una cuenta de Google.)",
+        "hi": "यह अनुभाग आपको हमारी विशेष Google NotebookLM लाइब्रेरी से जोड़ता है जिसमें ग्रैंड आयतुल्लाह शहीद ख़ामेनेई, सीस्तानी और मकारिम शीराज़ी की तौज़ीह अल-मसाइल और चुनिंदा इस्तिफ़्ताआत शामिल हैं। खुम्स के अलावा अन्य शरई प्रश्न भी पूछे जा सकते हैं; बस प्रश्न की शुरुआत में अपने मर्जा का नाम लिखें और पुष्टि के लिए 'रिसाले का मूल पाठ' भी माँग सकते हैं। (इसके लिए Google खाते से लॉग इन आवश्यक है।)"
       }
     },
     {

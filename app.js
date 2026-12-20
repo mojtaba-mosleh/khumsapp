@@ -16,7 +16,7 @@ const MESSENGER_CHANNELS = {
   telegram: 'https://t.me/khumsapp'
 };
 const NOTEBOOKLM_SHARIA_URL = 'https://notebooklm.link.google/KEwQnKgDPGGb';
-const APP_ASSET_VERSION = '6.5';
+const APP_ASSET_VERSION = '6.6';
 
 (function () {
   'use strict';
@@ -3087,7 +3087,11 @@ const APP_ASSET_VERSION = '6.5';
     });
 
     // Tabs & Stepper
-    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab'))));
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+      const targetTab = btn.getAttribute('data-tab');
+      switchTab(targetTab);
+      if (targetTab === 'calc') switchStep(1, true);
+    }));
     document.querySelectorAll('.step-pill').forEach(btn => btn.addEventListener('click', () => switchStep(btn.getAttribute('data-step'))));
     document.getElementById('btnPrevStep').addEventListener('click', () => {
       let prev = state.activeStep - 1;

@@ -1,4 +1,4 @@
-// UI Translations — Language: EN (1039 keys, v6.5 6-Language Web)
+// UI Translations — Language: EN (1043 keys, v6.6 6-Language Web)
 window.I18N = window.I18N || {};
 window.I18N.en = {
   "appTitle": "Khums Calculator",
@@ -1022,13 +1022,13 @@ window.I18N.en = {
   "shariaAiSubtitle": "Connect directly to our curated Google NotebookLM library containing the Tawdih al-Masa'il and selected Istifta'at of Grand Ayatollahs Martyr Khamenei, Sistani, and Makarem Shirazi to ask your religious and Khums questions.",
   "shariaAiSourcesTitle": "Sources Loaded in This Notebook",
   "shariaAiSourcesDesc": "Includes the practical treatises (Tawdih al-Masa'il) and selected official Istifta'at of Grand Ayatollah Martyr Khamenei, Grand Ayatollah Sistani, and Grand Ayatollah Makarem Shirazi.",
-  "shariaAiHowTitle": "How to Ask an Accurate Question (3 Quick Tips)",
+  "shariaAiHowTitle": "How to Ask an Accurate Question (4 Quick Tips)",
   "shariaAiStep1": "1. Always state your Marja's name at the start of your question (e.g., 'According to Grand Ayatollah Sistani...' or 'Per Grand Ayatollah Khamenei...').",
   "shariaAiStep2": "2. Clearly describe your situation (whether you have a Khums year and whether the funds are income, gift, or inheritance).",
   "shariaAiStep3": "3. You may also ask to compare the rulings of all three Maraji' side by side.",
   "shariaAiSamplesTitle": "Ready-to-Use Sample Questions (Click to Copy)",
   "shariaAiSample1": "According to Grand Ayatollah Martyr Khamenei, what is the Khums ruling on cash savings for buying a home or marriage?",
-  "shariaAiSample2": "According to Grand Ayatollah Sistani, if I spend Khums-paid money on this year's living expenses, can I deduct it from this year's income?",
+  "shariaAiSample2": "According to Grand Ayatollah Sistani, if I spend Khums-paid money on this year's living expenses, can I deduct it from this year's income? Please also quote the exact text of the treatise.",
   "shariaAiSample3": "According to Grand Ayatollah Makarem Shirazi, what is the Khums ruling on stocks and a rental security deposit (Rahn)?",
   "shariaAiCopyBtn": "Copy Prompt",
   "toastSampleCopied": "Sample question copied! Paste it directly inside NotebookLM.",
@@ -1039,5 +1039,9 @@ window.I18N.en = {
   "bankAiPromoBtn": "Ask Sharia AI Assistant",
   "footerHadithsLink": "Khums Hadiths Page",
   "footerShariaAiLink": "Sharia AI Assistant Page",
-  "hadithsStandaloneLink": "Standalone Hadiths Page"
+  "hadithsStandaloneLink": "Standalone Hadiths Page",
+  "shariaAiStep4": "4. To verify accuracy, you can also ask the AI to quote the exact verbatim text of the treatise or official Istifta'.",
+  "footerRulingsKhamenei": "Khums Rulings — Khamenei",
+  "footerRulingsSistani": "Khums Rulings — Sistani",
+  "footerRulingsMakarem": "Khums Rulings — Makarem Shirazi"
 };

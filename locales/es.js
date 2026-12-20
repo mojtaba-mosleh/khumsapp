@@ -1,4 +1,4 @@
-// UI Translations — Language: ES (1004 keys, v6.5 6-Language Web)
+// UI Translations — Language: ES (1008 keys, v6.6 6-Language Web)
 window.I18N = window.I18N || {};
 window.I18N.es = {
   "appTitle": "Calculadora de Jums",
@@ -987,13 +987,13 @@ window.I18N.es = {
   "shariaAiSubtitle": "Conéctese directamente a nuestra biblioteca en Google NotebookLM con los tratados prácticos e Istifta'at de los Grandes Ayatolás Mártir Jamenei, Sistani y Makarem Shirazi para hacer sus preguntas religiosas y sobre el Jums.",
   "shariaAiSourcesTitle": "Fuentes Cargadas en Esta Biblioteca",
   "shariaAiSourcesDesc": "Incluye los tratados prácticos (Tawdih al-Masa'il) y selecciones de Istifta'at del Gran Ayatolá Mártir Jamenei, Gran Ayatolá Sistani y Gran Ayatolá Makarem Shirazi.",
-  "shariaAiHowTitle": "Cómo Hacer una Pregunta Precisa (3 Consejos)",
+  "shariaAiHowTitle": "Cómo Hacer una Pregunta Precisa (4 Consejos)",
   "shariaAiStep1": "1. Mencione siempre el nombre de su Marja' al inicio de la pregunta (ej.: 'Según el Gran Ayatolá Sistani...' o 'Según el Gran Ayatolá Jamenei...').",
   "shariaAiStep2": "2. Describa claramente su caso (si tiene año de Jums y si el dinero proviene de ingresos, regalo o herencia).",
   "shariaAiStep3": "3. También puede pedir una comparación entre los veredictos de los tres Maraji'.",
   "shariaAiSamplesTitle": "Ejemplos de Preguntas (Haga clic para copiar)",
   "shariaAiSample1": "Según el Gran Ayatolá Mártir Jamenei, ¿cuál es el dictamen del Jums sobre los ahorros para vivienda o matrimonio?",
-  "shariaAiSample2": "Según el Gran Ayatolá Sistani, si gasto dinero ya purificado con Jums en gastos de este año, ¿puedo deducirlo de mis ingresos actuales?",
+  "shariaAiSample2": "Según el Gran Ayatolá Sistani, si gasto dinero ya purificado con Jums en gastos de este año, ¿puedo deducirlo de mis ingresos actuales? Cita también el texto exacto del tratado.",
   "shariaAiSample3": "Según el Gran Ayatolá Makarem Shirazi, ¿cuál es la norma del Jums sobre acciones bursátiles y depósito de alquiler (Rahn)?",
   "shariaAiCopyBtn": "Copiar Ejemplo",
   "toastSampleCopied": "¡Pregunta copiada! Péguela directamente dentro de NotebookLM.",
@@ -1004,5 +1004,9 @@ window.I18N.es = {
   "bankAiPromoBtn": "Preguntar al Asistente IA",
   "footerHadithsLink": "Página de Hadices del Jums",
   "footerShariaAiLink": "Página del Asistente IA",
-  "hadithsStandaloneLink": "Página Independiente de Hadices"
+  "hadithsStandaloneLink": "Página Independiente de Hadices",
+  "shariaAiStep4": "4. Para verificar la exactitud de la respuesta, también puede pedirle a la IA que cite textualmente el tratado práctico o el Istifta'.",
+  "footerRulingsKhamenei": "Normas de Jums — Jamenei",
+  "footerRulingsSistani": "Normas de Jums — Sistani",
+  "footerRulingsMakarem": "Normas de Jums — Makarem Shirazi"
 };
