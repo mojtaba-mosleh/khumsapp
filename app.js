@@ -14,7 +14,7 @@ const MESSENGER_CHANNELS = {
   telegram: 'https://t.me/khumsapp'
 };
 const NOTEBOOKLM_SHARIA_URL = 'https://notebooklm.link.google/KEwQnKgDPGGb';
-const APP_ASSET_VERSION = '6.7';
+const APP_ASSET_VERSION = '6.8';
 
 (function () {
   'use strict';
@@ -40,7 +40,7 @@ const APP_ASSET_VERSION = '6.7';
       minorExemptTaqleed: 'no',
       empType: 'single',
       khumsHistory: 'regular',
-      yearName: '1405',
+      yearName: '',
       calType: 'shamsi',
       khumsDate: '',
       prevBase: 0,
@@ -148,13 +148,10 @@ const APP_ASSET_VERSION = '6.7';
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
           parsed.profiles.forEach(p => {
-            p.form = Object.assign(defaultForm(), p.form || {});
-            p.form.ihtiyat = Object.assign(defaultForm().ihtiyat, (p.form && p.form.ihtiyat) || {});
-            p.form.assets = Array.isArray(p.form.assets) ? p.form.assets : [];
-            p.form.debts = Array.isArray(p.form.debts) ? p.form.debts : [];
-            p.form.suspicious = Array.isArray(p.form.suspicious) ? p.form.suspicious : [];
-            p.gold = Object.assign(defaultGold(), p.gold || {});
-            if (p.gold.unit === 'aed' || p.gold.unit === 'iqd') p.gold.unit = 'usd';
+            // Fresh blank calculator & gold fields on every reopen/refresh (v6.8),
+            // while preserving annual ledger, last selected Marja, currency/Toman, lang, theme & mode.
+            p.form = defaultForm();
+            p.gold = defaultGold();
             p.ledger = Array.isArray(p.ledger) ? p.ledger : [];
             if (p.currency === 'IRT') { p.currency = 'IRR'; p.useToman = true; }
             if (!CURRENCIES[p.currency] || p.currency === 'TOMAN') p.currency = 'IRR';
@@ -166,6 +163,8 @@ const APP_ASSET_VERSION = '6.7';
           }
           parsed.feedback = Array.isArray(parsed.feedback) ? parsed.feedback : [];
           if (!parsed.mode) parsed.mode = 'full';
+          parsed.activeTab = 'calc';
+          parsed.activeStep = 1;
           return parsed;
         }
       }
@@ -1500,8 +1499,20 @@ const APP_ASSET_VERSION = '6.7';
     if (m === 'khamenei' && f.ownerType === 'minor') {
       ownerHint.textContent = t('ownerMinorHint_khamenei');
       ownerHint.classList.remove('hidden');
+    } else if (m === 'khamenei' && (f.ownerType === 'majnun' || f.ownerType === 'safih')) {
+      ownerHint.textContent = t('ownerIncapableHint_khamenei');
+      ownerHint.classList.remove('hidden');
     } else if (m === 'makarem' && f.ownerType === 'minor') {
       ownerHint.textContent = t('ownerMinorHint_makarem');
+      ownerHint.classList.remove('hidden');
+    } else if (m === 'makarem' && f.ownerType === 'majnun') {
+      ownerHint.textContent = t('ownerMajnunHint_makarem');
+      ownerHint.classList.remove('hidden');
+    } else if (m === 'makarem' && f.ownerType === 'safih') {
+      ownerHint.textContent = t('ownerSafihHint_makarem');
+      ownerHint.classList.remove('hidden');
+    } else if (m === 'sistani' && f.ownerType !== 'self' && !((f.ownerType === 'minor' || f.ownerType === 'safih') && f.minorExemptTaqleed === 'yes')) {
+      ownerHint.textContent = t('ownerIncapableHint_sistani');
       ownerHint.classList.remove('hidden');
     } else {
       ownerHint.classList.add('hidden');
@@ -1513,7 +1524,7 @@ const APP_ASSET_VERSION = '6.7';
     const empHint = document.getElementById('empMarjaHint');
     if (m === 'khamenei') { empHint.textContent = t('empHint_khamenei'); empHint.classList.remove('hidden'); }
     else if (m === 'makarem') { empHint.textContent = t('empHint_makarem'); empHint.classList.remove('hidden'); }
-    else { empHint.classList.add('hidden'); }
+    else { empHint.textContent = t('empHint_sistani'); empHint.classList.remove('hidden'); }
 
     document.getElementById('exemptInfoNoteBox').textContent = tMarja('exemptInfoNote', m);
     document.getElementById('subsidySistaniWrap').classList.toggle('hidden', F.subsidyMode !== 'unwithdrawn_exempt');
@@ -4269,10 +4280,13 @@ const APP_ASSET_VERSION = '6.7';
       btn.disabled = false; btn.textContent = t('fbSubmitBtn');
     });
 
+    if ('scrollRestoration' in history) {
+      try { history.scrollRestoration = 'manual'; } catch (_) {}
+    }
     resetBankFiltersToDefault();
     applyLangThemeMode();
-    switchTab(state.activeTab || 'calc', false);
-    switchStep(state.activeStep || 1, false);
+    switchTab('calc', false);
+    switchStep(1, false);
     window.scrollTo(0, 0);
   });
 })();
