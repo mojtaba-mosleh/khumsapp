@@ -1,4 +1,4 @@
-// Grand Ayatollah Sistani Khums Bank — FA, AR, UR, EN, ES, HI (v6.2)
+// Grand Ayatollah Sistani Khums Bank (55 issues + 18 ruling groups, ALL 6 LANGUAGES, v6.9)
 window.RULING_GROUPS = {
   "ihtiyat_guide": {
     "type": "fatwa",
@@ -12,20 +12,20 @@ window.RULING_GROUPS = {
       "hi": "एहतियात-ए-वाजिब (आवश्यक सावधानी) का अर्थ और अल-आलम फ़ल-आलम की ओर रुजू"
     },
     "citation": {
-      "fa": "توضیح‌المسائل جامع، جلد ۱، مسائل ۹ و ۱۰ (ص ۴۷–۴۹)",
-      "ar": "توضيح المسائل الجامع، ج ١، المسألتان ٩ و١٠ (ص ٤٧–٤٩)",
-      "en": "Tawdih al-Masa'il al-Jami', Vol. 1, Rulings 9 & 10 (pp. 47–49)",
-      "ur": "توضیح المسائل جامع، جلد ۱، مسائل ۹ و ۱۰ (ص ۴۷–۴۹)",
-      "es": "Tawdih al-Masa'il al-Jami', Vol. 1, Normas 9 y 10 (pp. 47–49)",
-      "hi": "तौज़ीह अल-मसाइल अल-जामे, खंड 1, नियम 9 व 10 (पृ. 47–49)"
+      "fa": "توضیح‌المسائل جامع، جلد ۱، مسائل ۶، ۷، ۹ و ۱۰ (ص ۴۳–۴۹)",
+      "ar": "توضيح المسائل الجامع، ج ١، المسائل ٦ و٧ و٩ و١٠ (ص ٤٣–٤٩)",
+      "en": "Tawdih al-Masa'il al-Jami', Vol. 1, Rulings 6, 7, 9 & 10 (pp. 43–49)",
+      "ur": "توضیح المسائل جامع، جلد ۱، مسائل ۶، ۷، ۹ اور ۱۰ (ص ۴۳–۴۹)",
+      "es": "Tawdih al-Masa'il al-Jami', Vol. 1, Normas 6, 7, 9 y 10 (pp. 43–49)",
+      "hi": "तौज़ीह अल-मसाइल अल-जामे, खंड 1, नियम 6, 7, 9 व 10 (पृ. 43–49)"
     },
     "summary": {
-      "fa": "در مواردی که مرجع اعلم به جای فتویٰ، عبارت «بنابر احتیاط واجب»، «احتیاط لازم»، «محل اشکال است» یا «محل تأمل است» را به کار می‌برد، مکلف مخیر است یا به همان احتیاط عمل کند یا در آن مسأله خاص به فتوای مجتهد جامع‌الشرایط دیگری با رعایت «الأعلم فالأعلم» رجوع نماید.",
-      "ar": "في الموارد التي يستعمل فيها المرجع الأعلم بدلاً من الفتوى عبارة «على الأحوط وجوباً» أو «الأحوط لزوماً» أو «محل إشكال» أو «محل تأمل»، يتخيّر المكلّف بين العمل بهذا الاحتياط أو الرجوع في تلك المسألة الخاصة إلى فتوى مجتهد جامع للشرائط آخر مع مراعاة «الأعلم فالأعلم».",
-      "en": "Wherever the most knowledgeable Marja' uses 'based on obligatory precaution', 'necessary precaution', 'problematic', or 'requires reflection' instead of a fatwa, the follower may either act on that precaution or refer on that specific issue to another qualified Mujtahid observing al-A'lam fa-l-A'lam.",
-      "ur": "جن مسائل میں مرجعِ اعلم فتویٰ کے بجائے «بنا بر احتیاطِ واجب»، «احتیاطِ لازم»، «محلِ اشکال» یا «محلِ تأمل» فرمائیں، مقلد کو اختیار ہے کہ یا اسی احتیاط پر عمل کرے یا اس خاص مسئلے میں «الاعلم فالاعلم» کی رعایت کرتے ہوئے دوسرے جامع الشرائط مجتہد کی طرف رجوع کرے۔",
-      "es": "Donde el Marja' más sabio emplea 'precaución obligatoria', 'necesaria', 'problemático' o 'requiere reflexión' en vez de fatwa, el seguidor puede seguir esa precaución o recurrir en ese punto a otro Mujtahid calificado observando al-A'lam fa-l-A'lam.",
-      "hi": "जहाँ सबसे ज्ञानी मर्जा स्पष्ट फ़तवे के बजाय 'एहतियात-ए-वाजिब', 'आवश्यक सावधानी', 'महल्ल-ए-इश्काल' या 'विचारणीय' कहें, वहाँ मुकल्लिद या तो उस सावधानी पर अमल कर सकता है या उस विशेष मसले में 'अल-आलम फ़ल-आलम' का पालन करते हुए किसी अन्य योग्य मुजतहिद की ओर रुजू कर सकता है।"
+      "fa": "در مواردی که مرجع اعلم به جای فتویٰ، عبارت «بنابر احتیاط واجب»، «احتیاط لازم»، «محل اشکال» یا «محل تأمل» را به کار می‌برد، مکلف مخیر است یا به همان احتیاط عمل کند یا با رعایت «الأعلم فالأعلم» به فتوای مجتهد دیگری رجوع نماید. شناخت مجتهد اعلم و اعلم بعدی از سه راه ممکن است: ۱. علم و یقین شخصی (اهل علم بودن)، ۲. گواهی دو عالم عادل و اهل خبره بدون معارض (یا قول یک اهل خبره موثق در صورت حصول اطمینان)، ۳. شیوع مفید اطمینان در میان اهل علم (ج ۱، م ۶، ۷ و ۱۰).",
+      "ar": "في الموارد التي يستعمل فيها المرجع الأعلم عبارة «على الأحوط وجوباً» أو «الاحتياط اللازم» أو «محل إشكال/تأمل»، يتخيّر المكلف بين العمل بالاحتياط أو الرجوع إلى فتوى مجتهد آخر مع مراعاة «الأعلم فالأعلم». ويُعرف الأعلم والأعلم التالي بثلاث طرق: ١. اليقين الشخصي (لأهل العلم)، ٢. شهادة عالمَين عادلَين من أهل الخبرة بلا معارض (أو قول خبير موثوق يفيد الاطمئنان)، ٣. الشياع المفيد للاطمئنان بين أهل العلم (ج ١، م ٦ و٧ و١٠).",
+      "ur": "جن مسائل میں مرجعِ اعلم فتویٰ کے بجائے «احتیاطِ واجب»، «احتیاطِ لازم» یا «محلِ اشکال/تأمل» فرمائیں، مکلف کو اختیار ہے کہ احتیاط پر عمل کرے یا «الاعلم فالاعلم» کی رعایت سے دوسرے مجتہد کے فتویٰ کی طرف رجوع کرے۔ مجتہدِ اعلم اور اگلے اعلم کی پہچان تین طریقوں سے ہوتی ہے: ۱۔ ذاتی علم و یقین، ۲۔ دو عادل عالم اہلِ خبرہ کی گواہی بغیر معارض (یا ایک موثق اہلِ خبرہ سے اطمینان)، ۳۔ اہلِ علم میں اطمینان بخش شہرت و شیوع (ج ۱، م ۶، ۷ اور ۱۰)۔",
+      "en": "Where the most knowledgeable Marja gives an 'obligatory precaution' or 'problematic' ruling instead of an explicit fatwa, one may either observe the precaution or refer to another Mujtahid following 'A'lam fa-l-A'lam' (next most knowledgeable). The A'lam is identified via: 1. Personal scholarly certainty, 2. Testimony of two just expert scholars without contradiction (or one trustworthy expert yielding confidence), or 3. Widespread scholarly recognition yielding confidence (Vol. 1, Rulings 6, 7 & 10).",
+      "es": "Cuando el Marja' más sabio dicta una 'precaución obligatoria' o cuestión 'problemática', el creyente puede cumplir la precaución o remitirse a otro Mujtahid siguiendo 'A'lam fa-l-A'lam'. El A'lam se identifica mediante: 1. Certeza erudita personal, 2. Testimonio de dos eruditos justos expertos sin oposición (o un experto confiable que genere confianza), o 3. Notoriedad entre eruditos que genere confianza (Vol. 1, Normas 6, 7 y 10).",
+      "hi": "जहाँ आलम मर्जा स्पष्ट फ़तवे के बजाय 'एहतियात-ए-वाजिब' या 'महल्ल-ए-इश्काल' कहते हैं, वहाँ मुक़ल्लिद या तो एहतियात पर अमल करे या 'अल-आलम फ़ल-आलम' के क्रम से दूसरे मुजतहिद के फ़तवे की ओर रुजू करे। आलम की पहचान तीन तरीकों से होती है: 1. व्यक्तिगत विद्वत्तापूर्ण निश्चितता, 2. बिना विरोध के दो न्यायप्रिय विशेषज्ञ विद्वानों की गवाही (या एक विश्वसनीय विशेषज्ञ से विश्वास), या 3. विद्वानों में विश्वास दिलाने वाली प्रसिद्धि (खंड 1, नियम 6, 7 व 10)।"
     },
     "crossRef": {
       "fa": "جلد ۱، مسأله ۶ (شرایط مرجع تقلید)؛ جلد ۱، مسأله ۱۱ (فرق با احتیاط مستحب)؛ جلد ۳، مسائل ۲۷۲ و ۲۷۴ (جواز رجوع به فالأعلم در موارد توقف مانند رمزارز و فارکس).",
@@ -710,6 +710,33 @@ window.KHUMS_BANK = [
       "ur": "اگر مجتہدِ اعلم صریح فتویٰ نہ دے اور فرمائے «احتیاط یہ ہے» تو مقلد یا اس احتیاطِ واجب پر عمل کرے یا «الاعلم فالاعلم» کی رعایت کرتے ہوئے دوسرے مجتہد کے فتویٰ پر عمل کرے۔ «محلِ تأمل»، «محلِ اشکال» اور «خالی از اشکال نہیں» کا بھی یہی حکم ہے۔\nحاشیہ ۱: «الاعلم فالاعلم» سے مراد علم میں برابر مجتہد، ورنہ مرجع سے کم اور باقی سب مجتہدین سے زیادہ علم والے مجتہد کی طرف رجوع ہے۔",
       "es": "Si el Mujtahid más sabio no dicta fatwa sino 'precaución', 'requiere reflexión' o 'problemático', el seguidor actúa según esa precaución obligatoria o recurre a otro Mujtahid observando al-A'lam fa-l-A'lam.\nNota 1: Significa acudir a un Mujtahid igual en saber o, si no existe, al siguiente más sabio sobre todos los demás.",
       "hi": "जहाँ सबसे ज्ञानी मुजतहिद फ़तवा न देकर 'एहतियात-ए-वाजिब', 'विचारणीय' या 'महल्ल-ए-इश्काल' कहें, वहाँ अनुयायी उस सावधानी पर अमल करे या अल-आलम फ़ल-आलम का पालन करते हुए अन्य मुजतहिद की ओर रुजू करे।\nफ़ुटनोट 1: अर्थात ज्ञान में समान मुजतहिद, अन्यथा अपने मर्जा के बाद सबसे ज्ञानी मुजतहिद की ओर रुजू करे।"
+    }
+  },
+  {
+    "id": "iss_02b",
+    "group": "ihtiyat_guide",
+    "cat": "cat_ihtiyat",
+    "type": "fatwa",
+    "vol": 1,
+    "nums": [
+      "6",
+      "7"
+    ],
+    "num": {
+      "fa": "جلد ۱، مسائل ۶ و ۷ (راه‌های شناخت مجتهد و اعلم)",
+      "ar": "ج ١، المسألتان ٦ و٧ (طرق معرفة المجتهد والأعلم)",
+      "ur": "جلد ۱، مسائل ۶ اور ۷ (مجتہد اور اعلم کو پہچاننے کے طریقے)",
+      "en": "Vol. 1, Rulings 6 & 7 (Ways to Identify a Mujtahid & the A'lam)",
+      "es": "Vol. 1, Normas 6 y 7 (Formas de identificar al Mujtahid y al A'lam)",
+      "hi": "खंड 1, नियम 6 व 7 (मुजतहिद और आलम की पहचान के तरीके)"
+    },
+    "text": {
+      "fa": "مسأله ۶: مجتهد و اعلم از سه راه شناخته می‌شود:\n۱. خود انسان اهل علم باشد و بتواند مجتهد و اعلم را بشناسد و یقین (یا اطمینان) پیدا کند.\n۲. دو نفر عالم عادل که می‌توانند مجتهد و اعلم را تشخیص دهند، مجتهد بودن یا اعلم بودن کسی را تصدیق کنند، به شرط آنکه دو نفر عالم عادل دیگر با گفته آنان مخالفت ننمایند (و در صورت معارضه، قول خبره‌تر مقدم است؛ همچنین با گفته یک نفر اهل خبره مورد اطمینان نیز اگر اطمینان حاصل شود ثابت می‌گردد).\n۳. شیوع و شهرت در میان اهل علم به گونه‌ای که برای انسان اطمینان حاصل شود.\nمسأله ۷ (و م ۱۰): اگر تشخیص اعلم (یا اعلم بعدی در موارد احتیاط واجب) ممکن نباشد یا دو یا چند نفر از نظر اعلمیت مساوی باشند، در صورت تساوی یا عدم امکان تشخیص، مکلف در رجوعِ مسأله احتیاطی می‌تواند به فتوای هر یک از آنان که احتمال اعلمیت او می‌رود رجوع نماید.",
+      "ar": "مسألة ٦: يُعرف المجتهد والأعلم بثلاث طرق:\n١. أن يكون الإنسان نفسه من أهل العلم ويتمكن من تشخيص المجتهد والأعلم فيحصل له اليقين أو الاطمئنان.\n٢. شهادة عالمَين عادلَين قادرَين على تشخيص المجتهد والأعلم، بشرط عدم معارضة عالمَين عادلَين آخرين (وعند المعارضة يُقدَّم قول الأعرف؛ كما يثبت بقول خبير واحد موثوق إذا حصل به الاطمئنان).\n٣. الشياع والشهرة بين أهل العلم بحيث يحصل للمكلف الاطمئنان.\nمسألة ٧ (وم ١٠): إذا لم يمكن تشخيص الأعلم (أو الأعلم التالي في موارد الاحتياط الوجوبي) أو تساوى اثنان أو أكثر في الأعلمية، جاز للمكلف في الرجوع الاحتياطي الأخذ بفتوى أيّ منهم ممّن يُحتمل أعلميته.",
+      "ur": "مسئلہ ۶: مجتہد اور اعلم تین طریقوں سے پہچانا جاتا ہے:\n۱۔ انسان خود اہلِ علم ہو اور مجتہد و اعلم کو پہچان کر یقین یا اطمینان حاصل کر سکے۔\n۲۔ دو عادل عالم جو مجتہد اور اعلم کی تشخیص کر سکتے ہوں، کسی کے مجتہد یا اعلم ہونے کی تصدیق کریں، بشرطیکہ دو دیگر عادل عالم ان کے قول کی مخالفت نہ کریں (معارضہ کی صورت میں زیادہ ماہر کا قول مقدم ہے؛ نیز ایک موثق اہلِ خبرہ کے قول سے اطمینان حاصل ہو جائے تب بھی ثابت ہو جاتا ہے)۔\n۳۔ اہلِ علم میں اس قدر شہرت و شیوع کہ انسان کو اطمینان حاصل ہو جائے۔\nمسئلہ ۷ (اور م ۱۰): اگر اعلم (یا احتیاطِ واجب میں اگلے اعلم) کی تشخیص ممکن نہ ہو یا دو یا زیادہ مجتہد اعلمیت میں برابر ہوں، تو مکلف احتیاطی مسئلے میں ان میں سے کسی بھی ایسے مجتہد کے فتویٰ کی طرف رجوع کر سکتا ہے جس کی اعلمیت کا احتمال ہو۔",
+      "en": "Ruling 6: A Mujtahid and the A'lam (most knowledgeable) are identified in three ways:\n1. Oneself is a qualified scholar capable of recognizing the Mujtahid and A'lam and attains certainty or confidence.\n2. Two just expert scholars capable of identifying a Mujtahid and A'lam confirm it, provided two other just expert scholars do not contradict them (if there is a conflict, the more expert opinion prevails; testimony of a single trustworthy expert also suffices if it yields confidence).\n3. Widespread recognition among scholars such that confidence is attained.\nRuling 7 (& 10): If identifying the A'lam (or the next A'lam for obligatory precautions) is impossible or two or more are equal in knowledge, one may refer in that precautionary ruling to any of them who might be the most knowledgeable.",
+      "es": "Norma 6: El Mujtahid y el A'lam (el más sabio) se identifican de tres maneras:\n1. Ser uno mismo un erudito capacitado y alcanzar certeza o confianza.\n2. Que dos eruditos justos y expertos confirmen su condición, siempre que otros dos eruditos justos no los contradigan (ante conflicto prevalece el más experto; también basta un experto confiable si genera confianza).\n3. Notoriedad generalizada entre eruditos que produzca confianza.\nNorma 7 (y 10): Si es imposible identificar al A'lam (o al siguiente A'lam en precauciones obligatorias) o varios son iguales, en esa norma precautoria puede remitirse a cualquiera de quienes puedan ser el más sabio.",
+      "hi": "नियम 6: मुजतहिद और आलम (सबसे ज्ञानी) की पहचान तीन तरीकों से होती है:\n1. व्यक्ति स्वयं विद्वान हो और पहचानकर निश्चितता या विश्वास प्राप्त करे।\n2. दो न्यायप्रिय विशेषज्ञ विद्वान इसकी पुष्टि करें, बशर्ते दो अन्य न्यायप्रिय विद्वान इसका विरोध न करें (विरोध में अधिक विशेषज्ञ की राय मान्य है; एक विश्वसनीय विशेषज्ञ की बात से भी विश्वास हो जाए तो पर्याप्त है)।\n3. विद्वानों के बीच ऐसी प्रसिद्धि जिससे व्यक्ति को विश्वास प्राप्त हो।\nनियम 7 (व 10): यदि आलम (या एहतियात-ए-वाजिब में अगले आलम) की पहचान संभव न हो या दो या अधिक मुजतहिद बराबर हों, तो उस एहतियाती मसले में उनमें से किसी भी संभावित आलम के फ़तवे की ओर रुजू किया जा सकता है।"
     }
   },
   {

@@ -1,4 +1,4 @@
-// UI Translations — Language: ES (1082 keys, v6.8 6-Language Web)
+// UI Translations — Language: ES (1093 keys, v6.9 6-Language Web)
 window.I18N = window.I18N || {};
 window.I18N.es = {
   "appTitle": "Calculadora de Jums",
@@ -119,8 +119,8 @@ window.I18N.es = {
   "stockDelayedLabel": "Dividendos confirmados que la empresa pagará el próximo año (Norma 683.2):",
   "stockDelayOptWait": "Posponer hasta cobrar de la empresa (cero ahora; Jums inmediato al cobrar)",
   "stockDelayOptNow": "Pagar Jums en efectivo ahora según el valor actual en efectivo del dividendo",
-  "basicCapitalExemptLabel": "Capital Comercial Esencial o Herramientas Exentas:",
-  "basicCapitalHint": "Ingrese el monto del capital esencial exento de Jums.",
+  "basicCapitalExemptLabel": "Valor del capital comercial esencial o herramientas adquiridas con ingresos del año:",
+  "basicCapitalHint": "Por defecto, el monto ingresado tributa Jums y solo queda exento si marca la casilla de dificultad extrema (no lo duplique en efectivo ni en la lista de activos).",
   "cryptoForexTitle": "Criptomonedas y Mercado Forex",
   "cryptoForexNotice": "Dictamen religioso sobre criptomonedas y Forex según el Marja' activo.",
   "cryptoValueLabel": "Valor actual de criptomonedas / ganancia neta en Forex (excedente sobre Ma'unah):",
@@ -671,8 +671,8 @@ window.I18N.es = {
   "bankProfitDefLabel_sistani": "Ganancia confirmada de depósito bancario Wakalah y dividendos cobrados/retenidos (Normas 677a, 683.1 y 683.3):",
   "bankProfitDefLabel_khamenei": "Ganancia de depósitos bancarios y dividendos cobrados o exigibles al cierre (Libro del Jums, P. 25; Istifta'at, P. 896):",
   "bankProfitDefLabel_makarem": "Ganancia de depósitos bancarios islámicos y dividendos cobrados en el año (Normas 2420–2421):",
-  "basicCapitalExemptLabel_sistani": "Capital comercial esencial o herramientas exentas por dificultad severa (Normas 640a y 641):",
-  "basicCapitalHint_sistani": "Si pagar Jums sobre el capital esencial causa dificultad severa (Usr wa Haraj) para mantener una vida digna, esa porción está exenta (Normas 640–641).",
+  "basicCapitalExemptLabel_sistani": "Valor del capital esencial o herramientas adquiridas con ingresos del año (si no se registraron en efectivo del Paso 2 ni en la lista superior — Normas 640a y 641):",
+  "basicCapitalHint_sistani": "Según las Normas 640–641, el capital esencial y las herramientas adquiridas con ingresos del año tributan Jums por defecto; solo quedan exentos al marcar la casilla de dificultad extrema. Para evitar doble conteo, no repita este monto en el efectivo del Paso 2 ni en la lista superior.",
   "cryptoForexTitle_sistani": "Criptomonedas y Mercado Forex — Dictamen de Tawaqquf / Suspensión (Vol. 3, Normas 272 y 274)",
   "cryptoForexNotice_sistani": "Nota Jurisprudencial: El Gran Ayatolá Sistani ha suspendido el dictamen (Tawaqquf) sobre criptomonedas (como Bitcoin — Vol. 3, Norma 272) y Forex (Vol. 3, Norma 274); el seguidor puede recurrir a otro Mujtahid calificado observando al-A'lam fa-l-A'lam. Las operaciones ficticias por diferencias y contratos de interés o juego son nulos y prohibidos por fatwa (Normas 273 y 275).",
   "statusLawReview": "Excluido (Pendiente de Revisión Legal/Islámica)",
@@ -889,8 +889,8 @@ window.I18N.es = {
   "fref_maunah_sold_d": "Tawdih al-Masa'il al-Jami', Vol. 2, Norma 633: Si una Ma'unah se vende en su primer año y el dinero sobra al cierre, tributa el precio original por precaución obligatoria.",
   "fref_maunah_unused_t": "Dictamen: Ma'unah No Necesitada en el Primer Año",
   "fref_maunah_unused_d": "Tawdih al-Masa'il al-Jami', Vol. 2, Norma 634: Si deja de necesitarse por completo en el primer año, tributa por precaución obligatoria.",
-  "fref_basic_capital_t": "Dictamen: Capital Comercial Esencial Exento",
-  "fref_basic_capital_d": "Ingrese el monto del capital comercial esencial o herramientas exentas según su Marja'.",
+  "fref_basic_capital_t": "Dictamen: Capital Esencial y Herramientas de Ingresos del Año",
+  "fref_basic_capital_d": "Ingrese el valor del capital esencial o herramientas adquiridas con ingresos del año (si no figuran en efectivo o activos). Tributa por defecto y solo se exime al marcar dificultad extrema.",
   "fref_share_imam_t": "Deber Religioso: Parte del Imam (a.s.) — 50%",
   "fref_share_imam_d": "La mitad del Jums corresponde a la bendita Parte del Imam (a.s.); entréguela a su Marja' o representante autorizado, o gástela solo con su permiso.",
   "fref_share_sadat_t": "Deber Religioso: Parte de los Sadat — 50%",
@@ -1028,7 +1028,7 @@ window.I18N.es = {
   "fref_bank_profit_def_d_khamenei": "Libro de Normas del Jums, P. 25 e Istifta'at, P. 896: Las ganancias bancarias y dividendos cobrados o exigibles al cierre del año tributan Jums si son excedentes.",
   "fref_bank_profit_def_d_makarem": "Tawdih al-Masa'il, Normas 2420–2421: Las ganancias bancarias bajo contratos islámicos reales y los dividendos recibidos son lícitos y tributan Jums si sobran.",
   "fref_bank_profit_def_d_sistani": "Tawdih al-Masa'il al-Jami', Vol. 2, Normas 677a y 683.1,3: La ganancia bancaria definitiva con contrato Wakalah y los dividendos cobrados o retenidos son ingresos anuales sujetos a Jums si sobran.",
-  "fref_basic_capital_d_sistani": "Tawdih al-Masa'il al-Jami', Vol. 2, Normas 640–641: El capital o herramientas esenciales solo se eximen si pagar su Jums (incluso a plazos o con Dastgardan) causa dificultad extrema para sostener una vida digna.",
+  "fref_basic_capital_d_sistani": "Tawdih al-Masa'il al-Jami', Vol. 2, Normas 640 y 641: El capital esencial (mínimo para sostener una vida digna), herramientas y local adquiridos con ingresos del año no son Ma'unah y tributan Jums por defecto; solo se eximen si pagar su Jums (incluso con Dastgardan y plazos de varios años) causa dificultad extrema para vivir con dignidad. Este campo incluye el monto por defecto y solo lo exime al marcar la casilla de dificultad extrema (nota: no lo duplique en el efectivo del Paso 2 ni en la lista superior).",
   "fref_consumables_d_khamenei": "Libro de Normas del Jums, P. 124: Los víveres y consumibles comprados para usarse después del cierre del año del Jums tributan Jums.",
   "fref_consumables_d_makarem": "Tawdih al-Masa'il, Norma 1505: Las provisiones sobrantes al final del año tributan Jums según su valor de mercado al cierre del año.",
   "fref_consumables_d_sistani": "Tawdih al-Masa'il al-Jami', Vol. 2, Normas 603–604: Si sobran consumibles con valor económico al cierre y se pudo adquirir menos, deben Jums a su valor de fin de año.",
@@ -1082,5 +1082,16 @@ window.I18N.es = {
   "fref_unexpected_inherit_d_sistani": "Tawdih al-Masa'il al-Jami', Vol. 2, Norma 588b: La herencia inesperada de alguien que no sea padre ni hijo tributa Jums por precaución obligatoria si supera los gastos anuales.",
   "fref_unused_items_d_khamenei": "Libro de Normas del Jums, P. 115–118: Los artículos duraderos no habituales sin usar al cierre del año tributan Jums (la preparación gradual de un ajuar habitual está exenta).",
   "fref_unused_items_d_makarem": "Tawdih al-Masa'il, Normas 1501 y 1522: Los artículos innecesarios o superiores a la propia condición, así como tumbas o mortajas compradas anticipadamente que pasen el año, tributan Jums.",
-  "fref_unused_items_d_sistani": "Tawdih al-Masa'il al-Jami', Vol. 2, Norma 605: Los artículos duraderos que permanezcan sin uso al cierre del año tributan Jums a su valor actual de mercado."
+  "fref_unused_items_d_sistani": "Tawdih al-Masa'il al-Jami', Vol. 2, Norma 605: Los artículos duraderos que permanezcan sin uso al cierre del año tributan Jums a su valor actual de mercado.",
+  "basicCapitalHarajLabel": "Pagar Jums sobre este monto causa dificultad extrema para sostener una vida digna (exento de Jums)",
+  "basicCapitalHarajLabel_sistani": "Pagar Jums sobre este monto (incluso mediante Dastgardan y cuotas de varios años) causa dificultad extrema para sostener una vida digna (exento de Jums — Normas 640a y 641)",
+  "rowBasicCapTaxable": "Capital Esencial y Herramientas (Sujeto a Jums — Sin Dificultad Extrema)",
+  "alamWaysTitle": "Formas de identificar al Mujtahid más sabio (A'lam / Siguiente A'lam):",
+  "alamWaysTitle_khamenei": "Cómo identificar al A'lam y siguiente A'lam (Tratado Educativo, Taqleed; Istifta'at, P. 12, 13, 17 y 33):",
+  "alamWaysTitle_sistani": "Cómo identificar al A'lam y siguiente A'lam (Tawdih al-Masa'il Integral, Vol. 1, Normas 6, 7 y 10):",
+  "alamWaysTitle_makarem": "Formas de identificar al Mujtahid y al A'lam (Tawdih al-Masa'il, Normas 6 y 7):",
+  "alamWaysText": "1. Certeza personal (si uno mismo es erudito); 2. Testimonio de dos eruditos justos expertos sin contradicción; 3. Reconocimiento generalizado entre eruditos que genere certeza.",
+  "alamWaysText_khamenei": "1. Certeza personal (si el creyente es un erudito capacitado para evaluar).\n2. Testimonio de dos eruditos justos y expertos sin contradicción (en caso de conflicto prevalece el más experto).\n3. Notoriedad entre eruditos y seminarios que genere certeza o confianza.\n• Si tras investigar no puede determinarse el siguiente A'lam o varios son iguales, puede remitirse en esa norma precautoria a cualquiera de los posibles más sabios.",
+  "alamWaysText_sistani": "1. Ser erudito uno mismo y alcanzar certeza o confianza.\n2. Testimonio de dos eruditos justos y expertos sin oposición de otros dos justos expertos (si hay conflicto prevalece el más experto; también basta un experto confiable si genera confianza).\n3. Notoriedad entre eruditos que produzca confianza.\n• Si no es posible determinar el siguiente A'lam o varios son iguales, en esa cuestión precautoria puede remitirse a cualquiera de quienes puedan ser el más sabio.",
+  "alamWaysText_makarem": "1. Ser erudito uno mismo y lograr certeza.\n2. Confirmación de dos eruditos justos capaces de identificar al Mujtahid y al A'lam (siempre que otros dos eruditos justos no los contradigan).\n3. Confirmación de un grupo de eruditos capacitados cuyo testimonio genere confianza.\n• Según la Norma 7, si identificar al A'lam es difícil o hay igualdad, puede seguir al que tenga mayor probabilidad de serlo; y según la Norma 9, en precauciones obligatorias puede remitirse a otro Mujtahid calificado."
 };

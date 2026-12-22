@@ -1,4 +1,4 @@
-// Grand Ayatollah Makarem Shirazi Khums Bank — FA, AR, UR, EN, ES, HI (v6.2)
+// Grand Ayatollah Makarem Shirazi Khums Bank (37 issues + 18 ruling groups, ALL 6 LANGUAGES, v6.9)
 window.MARJA_BANKS = window.MARJA_BANKS || {};
 window.MARJA_BANKS.makarem = {
   "groups": {
@@ -14,20 +14,20 @@ window.MARJA_BANKS.makarem = {
         "hi": "फ़तवा, एहतियात-ए-वाजिब, महल्ल-ए-इश्काल और अन्य मुजतहिद की ओर रुजू"
       },
       "citation": {
-        "fa": "توضیح‌المسائل آیت‌الله مکارم شیرازی، مسائل ۴، ۹ و ۱۶ (ص ۲۰–۲۱)",
-        "ar": "توضيح المسائل لآية الله العظمى مكارم الشيرازي، المسائل ٤ و٩ و١٦ (ص ٢٠–٢١)",
-        "en": "Tawdih al-Masa'il of Grand Ayatollah Makarem Shirazi, Rulings 4, 9 & 16 (pp. 20–21)",
-        "ur": "توضیح المسائل آیت اللہ مکارم شیرازی، مسائل ۴، ۹ و ۱۶ (ص ۲۰–۲۱)",
-        "es": "Tawdih al-Masa'il del Gran Ayatolá Makarem Shirazi, Normas 4, 9 y 16 (pp. 20–21)",
-        "hi": "तौज़ीह अल-मसाइल आयतुल्लाह मकारिम शीराज़ी, नियम 4, 9 व 16 (पृ. 20–21)"
+        "fa": "توضیح‌المسائل آیت‌الله مکارم شیرازی، مسائل ۴، ۶، ۷، ۹ و ۱۶ (ص ۲۰–۲۱)",
+        "ar": "توضيح المسائل لآية الله العظمى مكارم الشيرازي، المسائل ٤ و٦ و٧ و٩ و١٦ (ص ٢٠–٢١)",
+        "en": "Tawdih al-Masa'il of Grand Ayatollah Makarem Shirazi, Rulings 4, 6, 7, 9 & 16 (pp. 20–21)",
+        "ur": "توضیح المسائل آیت اللہ مکارم شیرازی، مسائل ۴، ۶، ۷، ۹ اور ۱۶ (ص ۲۰–۲۱)",
+        "es": "Tawdih al-Masa'il del Gran Ayatolá Makarem Shirazi, Normas 4, 6, 7, 9 y 16 (pp. 20–21)",
+        "hi": "तौज़ीह अल-मसाइल आयतुल्लाह मकारिम शीराज़ी, नियम 4, 6, 7, 9 व 16 (पृ. 20–21)"
       },
       "summary": {
-        "fa": "طبق مسأله ۹ توضیح‌المسائل، در جایی که مجتهد صریحاً فتوا نداده و می‌گوید «احتیاط واجب آن است» یا «محل تأمل / محل اشکال است»، مقلّد مخیّر است یا به آن احتیاط عمل کند یا به مجتهد دیگری مراجعه نماید. اما تعبیرهای «ظاهر چنین است» یا «اقوی چنین است» فتوا محسوب می‌شود و عمل به آن لازم است.",
-        "ar": "بحسب المسألة ٩ من توضيح المسائل، في الموارد التي لم يُفتِ فيها المجتهد صراحةً بل قال «الأحوط وجوباً» أو «محل تأمل / محل إشكال»، يتخيّر المقلّد بين العمل بهذا الاحتياط أو الرجوع إلى مجتهد آخر. أما تعبير «الظاهر كذا» أو «الأقوى كذا» فيُعدّ فتوى ويجب العمل به.",
-        "en": "According to Ruling 9 of Tawdih al-Masa'il, wherever the Mujtahid does not issue an explicit fatwa and instead says 'obligatory precaution', 'requires reflection', or 'problematic', the follower may either act on that precaution or refer to another Mujtahid. Expressions like 'apparently' (al-Zahir) or 'stronger' (al-Aqwa) count as fatwas and must be followed.",
-        "ur": "توضیح المسائل مسئلہ ۹ کے مطابق جہاں مجتہد نے صریح فتویٰ نہ دیا ہو بلکہ «احتیاطِ واجب»، «محلِ تأمل» یا «محلِ اشکال» کہا ہو، مقلد کو اختیار ہے کہ یا احتیاط پر عمل کرے یا دوسرے مجتہد کی طرف رجوع کرے۔ لیکن «ظاہر» یا «اقویٰ» فتویٰ شمار ہوتا ہے اور عمل لازم ہے۔",
-        "es": "Según la Norma 9 de Tawdih al-Masa'il, donde el Mujtahid no dicta fatwa explícita e indica 'precaución obligatoria', 'requiere reflexión' o 'problemático', el seguidor puede actuar según esa precaución o recurrir a otro Mujtahid. Expresiones como 'aparentemente' o 'más fuerte' son fatwas obligatorias.",
-        "hi": "नियम 9 के अनुसार जहाँ मुजतहिद ने स्पष्ट फ़तवा न देकर 'एहतियात-ए-वाजिब', 'विचारणीय' या 'महल्ल-ए-इश्काल' कहा हो, वहाँ मुकल्लिद उस सावधानी पर अमल कर सकता है या अन्य मुजतहिद की ओर रुजू कर सकता है। 'ज़ाहिर' या 'अक़्वा' फ़तवा माना जाता है।"
+        "fa": "طبق مسأله ۹ توضیح‌المسائل، در موارد «احتیاط واجب» یا «محل تأمل / محل اشکال»، مقلّد مخیّر است یا به احتیاط عمل کند یا به فتوای مجتهد جامع‌الشرایط دیگری مراجعه نماید (اما تعبیرهای «ظاهر» و «اقوی» فتوا است). شناخت مجتهد و اعلم از سه راه است: ۱. یقین شخصی (اهل علم بودن)، ۲. تصدیق دو عالم عادل بدون مخالفت دو عالم عادل دیگر، ۳. تصدیق جمعی از اهل علم که موجب اطمینان شود؛ و در صورت دشواری تشخیص یا تساوی، از محتمل‌الاعلم تقلید می‌کند (مسائل ۶ و ۷).",
+        "ar": "وفق المسألة ٩ من توضيح المسائل، في موارد «الاحتياط الوجوبي» أو «محل التأمل/الإشكال» يتخيّر المقلّد بين العمل بالاحتياط أو الرجوع إلى مجتهد جامع للشرائط آخر (أما «الظاهر» و«الأقوى» ففتوى). ويُعرف المجتهد والأعلم بثلاث طرق: ١. اليقين الشخصي، ٢. شهادة عالمَين عادلَين بلا مخالفة عالمَين آخرين، ٣. تصديق جماعة من أهل العلم يفيد الاطمئنان؛ وعند صعوبة التشخيص أو التساوي يقلّد الأرجح أعلمية (المسألتان ٦ و٧).",
+        "ur": "توضیح المسائل م ۹ کے مطابق «احتیاطِ واجب» یا «محلِ تأمل/اشکال» میں مقلّد کو اختیار ہے کہ احتیاط پر عمل کرے یا دوسرے جامع الشرائط مجتہد کے فتویٰ کی طرف رجوع کرے (البتہ «ظاهر» اور «اقویٰ» فتویٰ ہیں)۔ مجتہد اور اعلم کی پہچان تین طریقوں سے ہے: ۱۔ ذاتی یقین، ۲۔ دو عادل عالموں کی تصدیق بغیر دو دیگر عادل عالموں کی مخالفت کے، ۳۔ اہلِ علم کی جماعت کی اطمینان بخش تصدیق؛ اور تشخیص مشکل ہونے یا تساوی کی صورت میں زیادہ محتمل الاعلم کی تقلید کرے (مسائل ۶ اور ۷)۔",
+        "en": "Per Ruling 9 of Tawdih al-Masa'il, in 'obligatory precaution' or 'problematic' matters, one may observe the precaution or refer to another qualified Mujtahid's fatwa ('apparently' and 'stronger view' are fatwas). A Mujtahid and the A'lam are identified via: 1. Personal scholarly certainty, 2. Confirmation by two just scholars without opposition by two others, or 3. Confirmation by a group of scholars yielding confidence; if difficult or equal, follow the most likely A'lam (Rulings 6 & 7).",
+        "es": "Según la Norma 9 de Tawdih al-Masa'il, en 'precaución obligatoria' o cuestiones 'problemáticas', puede cumplir la precaución o remitirse a otro Mujtahid calificado ('aparentemente' y 'más fuerte' son fatwas). El Mujtahid y el A'lam se identifican mediante: 1. Certeza personal erudita, 2. Confirmación de dos eruditos justos sin oposición de otros dos, o 3. Confirmación de un grupo de eruditos que genere confianza; si es difícil o hay igualdad, siga al más probable A'lam (Normas 6 y 7).",
+        "hi": "तौज़ीह अल-मसाइल नियम 9 के अनुसार 'एहतियात-ए-वाजिब' या 'महल्ल-ए-इश्काल' में मुक़ल्लिद एहतियात पर अमल कर सकता है या अन्य योग्य मुजतहिद के फ़तवे की ओर रुजू कर सकता है ('ज़ाहिर' व 'अक़्वा' फ़तवा हैं)। मुजतहिद व आलम की पहचान तीन तरीकों से है: 1. व्यक्तिगत निश्चितता, 2. बिना दो अन्य न्यायप्रिय विद्वानों के विरोध के दो न्यायप्रिय विद्वानों की पुष्टि, या 3. विद्वानों के समूह की विश्वास दिलाने वाली पुष्टि; कठिनाई या बराबरी पर सबसे संभावित आलम की तक़लीद करे (नियम 6 व 7)।"
       },
       "crossRef": {
         "fa": "توضیح‌المسائل، مسائل ۴، ۶، ۹، ۱۴۷۷، ۱۵۲۱، ۱۵۲۵، ۱۵۶۹.",
@@ -675,7 +675,8 @@ window.MARJA_BANKS.makarem = {
         "en": "Ruling 4: On issues where Mujtahids differ, one must follow the most knowledgeable (A'lam).\nRuling 9: Where the Mujtahid does not give an explicit fatwa and instead says precaution is to act thus, it is an 'obligatory precaution', and the follower may either act on it or refer to another Mujtahid; the same applies to 'requires reflection' or 'problematic'. Saying 'apparently' or 'stronger' counts as a fatwa.",
         "es": "Norma 4: Donde difieren los Mujtahids debe seguirse al más sabio (A'lam).\nNorma 9: Donde no hay fatwa explícita sino 'precaución', 'requiere reflexión' o 'problemático', el seguidor puede actuar según esa precaución obligatoria o recurrir a otro Mujtahid. 'Aparentemente' o 'más fuerte' cuentan como fatwa.",
         "hi": "नियम 4: मुजतहिदों के मतभेद वाले मसलों में सबसे ज्ञानी (आलम) की तक़लीद आवश्यक है।\nनियम 9: जहाँ स्पष्ट फ़तवे के बजाय 'एहतियात-ए-वाजिब', 'विचारणीय' या 'महल्ल-ए-इश्काल' हो, वहाँ अनुयायी सावधानी पर अमल करे या अन्य मुजतहिद की ओर रुजू करे। 'ज़ाहिर' या 'अक़्वा' फ़तवा माना जाता है।"
-      }
+      },
+      "group": "ihtiyat_guide"
     },
     {
       "id": "mk_00b",
@@ -699,6 +700,33 @@ window.MARJA_BANKS.makarem = {
         "en": "Ruling 16: Switching from one Mujtahid to another is impermissible by obligatory precaution unless the second is more knowledgeable.",
         "es": "Norma 16: Cambiar de Mujtahid no es lícito por precaución obligatoria salvo que el segundo sea más sabio.",
         "hi": "नियम 16: एक मुजतहिद से दूसरे की ओर बदलना एहतियात-ए-वाजिब से अनुचित है जब तक दूसरा अधिक ज्ञानी न हो।"
+      },
+      "group": "ihtiyat_guide"
+    },
+    {
+      "id": "mk_00c",
+      "group": "ihtiyat_guide",
+      "cat": "cat_ihtiyat",
+      "type": "fatwa",
+      "nums": [
+        "6",
+        "7"
+      ],
+      "num": {
+        "fa": "توضیح‌المسائل، مسائل ۶ و ۷ (راه‌های شناخت مجتهد و اعلم)",
+        "ar": "توضيح المسائل، المسألتان ٦ و٧ (طرق معرفة المجتهد والأعلم)",
+        "ur": "توضیح المسائل، مسائل ۶ اور ۷ (مجتہد اور اعلم کو پہچاننے کے طریقے)",
+        "en": "Tawdih al-Masa'il, Rulings 6 & 7 (Ways to Identify a Mujtahid & the A'lam)",
+        "es": "Tawdih al-Masa'il, Normas 6 y 7 (Formas de identificar al Mujtahid y al A'lam)",
+        "hi": "तौज़ीह अल-मसाइल, नियम 6 व 7 (मुजतहिद और आलम की पहचान के तरीके)"
+      },
+      "text": {
+        "fa": "مسأله ۶: مجتهد و اعلم را از سه راه می‌توان شناخت:\n۱. خود انسان اهل علم باشد و بتواند مجتهد و اعلم را بشناسد و یقین پیدا کند.\n۲. دو نفر عالم عادل که می‌توانند مجتهد و اعلم را تشخیص دهند، مجتهد بودن یا اعلم بودن کسی را تصدیق کنند، به شرط آنکه دو عالم عادل دیگر با گفته آنان مخالفت ننمایند.\n۳. جمعی از اهل علم که می‌توانند مجتهد و اعلم را تشخیص دهند و از گفته آنان اطمینان حاصل می‌شود، مجتهد بودن یا اعلم بودن کسی را تصدیق کنند.\nمسأله ۷: هرگاه شناخت اعلم مشکل باشد یا چند مجتهد در اعلمیت مساوی باشند، مکلف می‌تواند از هر کدام که احتمال اعلمیت او بیشتر است تقلید کند؛ و در موارد احتیاط واجب (م ۹)، مخیّر است به احتیاط عمل کند یا به فتوای مجتهد جامع‌الشرایط دیگری مراجعه نماید.",
+        "ar": "مسألة ٦: يُعرف المجتهد والأعلم بثلاث طرق:\n١. أن يكون الإنسان نفسه من أهل العلم ويتمكن من تشخيص المجتهد والأعلم فيحصل له اليقين.\n٢. تصديق عالمَين عادلَين قادرَين على تشخيص المجتهد والأعلم، بشرط عدم مخالفة عالمَين عادلَين آخرين لقولهما.\n٣. تصديق جماعة من أهل العلم القادرين على التشخيص بحيث يحصل من قولهم الاطمئنان.\nمسألة ٧: كلّما صعب تشخيص الأعلم أو تساوى عدة مجتهدين في الأعلمية، جاز للمكلف تقليد من يُحتمل أعلميته أكثر؛ وفي موارد الاحتياط الوجوبي (م ٩) يتخيّر بين العمل بالاحتياط أو الرجوع إلى فتوى مجتهد جامع للشرائط آخر.",
+        "ur": "مسئلہ ۶: مجتہد اور اعلم کو تین طریقوں سے پہچانا جا سکتا ہے:\n۱۔ انسان خود اہلِ علم ہو اور مجتہد و اعلم کو پہچان کر یقین حاصل کر سکے۔\n۲۔ دو عادل عالم جو مجتہد اور اعلم کی تشخیص کر سکتے ہوں، کسی کے مجتہد یا اعلم ہونے کی تصدیق کریں، بشرطیکہ دو دیگر عادل عالم ان کے قول کی مخالفت نہ کریں۔\n۳۔ اہلِ علم کی ایک جماعت جو مجتہد اور اعلم کی تشخیص کر سکتی ہو اور ان کے قول سے اطمینان حاصل ہو، اس کے مجتہد یا اعلم ہونے کی تصدیق کرے۔\nمسئلہ ۷: جب اعلم کو پہچاننا مشکل ہو یا کئی مجتہد اعلمیت میں برابر ہوں، تو مکلف ان میں سے جس کی اعلمیت کا احتمال زیادہ ہو اس کی تقلید کر سکتا ہے؛ اور احتیاطِ واجب (م ۹) میں احتیاط پر عمل کرنے یا دوسرے جامع الشرائط مجتہد کے فتویٰ کی طرف رجوع کرنے کا اختیار رکھتا ہے۔",
+        "en": "Ruling 6: A Mujtahid and the A'lam can be identified in three ways:\n1. Oneself is a qualified scholar capable of recognizing the Mujtahid and A'lam and attains certainty.\n2. Two just scholars capable of identifying a Mujtahid and A'lam confirm it, provided two other just scholars do not oppose their testimony.\n3. A group of scholars capable of identifying a Mujtahid and A'lam confirm it such that confidence is attained.\nRuling 7: Whenever identifying the A'lam is difficult or several Mujtahids are equal, one may follow the one most likely to be the most knowledgeable; and in obligatory precautions (Ruling 9), one may observe the precaution or refer to another qualified Mujtahid's fatwa.",
+        "es": "Norma 6: El Mujtahid y el A'lam pueden identificarse de tres formas:\n1. Ser uno mismo un erudito capacitado y alcanzar certeza.\n2. Confirmación de dos eruditos justos capaces de identificarlo, siempre que otros dos eruditos justos no los contradigan.\n3. Confirmación de un grupo de eruditos capacitados cuyo testimonio genere confianza.\nNorma 7: Cuando sea difícil identificar al A'lam o varios sean iguales, puede seguir a quien tenga mayor probabilidad de serlo; y en precauciones obligatorias (Norma 9), puede cumplir la precaución o remitirse a otro Mujtahid calificado.",
+        "hi": "नियम 6: मुजतहिद और आलम को तीन तरीकों से पहचाना जा सकता है:\n1. व्यक्ति स्वयं विद्वान हो और पहचानकर निश्चितता प्राप्त करे।\n2. दो न्यायप्रिय सक्षम विद्वान इसकी पुष्टि करें, बशर्ते दो अन्य न्यायप्रिय विद्वान इसका विरोध न करें।\n3. सक्षम विद्वानों का एक समूह पुष्टि करे जिससे विश्वास प्राप्त हो।\nनियम 7: जब आलम को पहचानना कठिन हो या कई मुजतहिद बराबर हों, तो जिसकी आलमियत की संभावना अधिक हो उसकी तक़लीद की जा सकती है; और एहतियात-ए-वाजिब (नियम 9) में एहतियात पर अमल या अन्य योग्य मुजतहिद के फ़तवे की ओर रुजू किया जा सकता है।"
       }
     },
     {

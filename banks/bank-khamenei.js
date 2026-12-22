@@ -1,4 +1,4 @@
-// Grand Ayatollah Martyr Khamenei Khums Bank — FA, AR, UR, EN, ES, HI (v6.2)
+// Grand Ayatollah Martyr Khamenei Khums Bank (31 issues + 18 ruling groups, ALL 6 LANGUAGES, v6.9)
 window.MARJA_BANKS = window.MARJA_BANKS || {};
 window.MARJA_BANKS.khamenei = {
   "groups": {
@@ -14,20 +14,20 @@ window.MARJA_BANKS.khamenei = {
         "hi": "फ़तवा, एहतियात-ए-वाजिब और अगले सबसे ज्ञानी मुजतहिद की ओर रुजू की शर्तें"
       },
       "citation": {
-        "fa": "رساله آموزشی (بخش احکام تقلید و موارد جواز رجوع به غیر اعلم) و استفتائات، س ۲، ۱۶ و ۳۱",
-        "ar": "الرسالة التعليمية (أحكام التقليد وموارد جواز الرجوع إلى غير الأعلم) والاستفتاءات، س ٢ و١٦ و٣١",
-        "en": "Educational Treatise (Taqleed & Referring to Another Mujtahid) & Istifta'at, Q. 2, 16, 31",
-        "ur": "رسالہ آموزشی (احکامِ تقلید و غیر اعلم کی طرف رجوع) اور استفتائات، س ۲، ۱۶ و ۳۱",
-        "es": "Tratado Educativo (Taqleed y Recurso a Otro Mujtahid) e Istifta'at, P. 2, 16, 31",
-        "hi": "शैक्षिक रिसाला (तक़लीद के नियम व अन्य मुजतहिद की ओर रुजू) और इस्तिफ़्ताआत, प्र. 2, 16 व 31"
+        "fa": "رساله آموزشی (احکام تقلید، راه‌های شناخت اعلم و رجوع به غیر اعلم) و استفتائات، س ۲، ۱۲، ۱۳، ۱۶، ۱۷، ۳۱ و ۳۳",
+        "ar": "الرسالة التعليمية (أحكام التقليد وطرق معرفة الأعلم والرجوع لغير الأعلم) والاستفتاءات، س ٢، ١٢، ١٣، ١٦، ١٧، ٣١ و٣٣",
+        "en": "Educational Treatise (Taqleed, Identifying A'lam & Referring to Another Mujtahid) & Istifta'at, Q. 2, 12, 13, 16, 17, 31, 33",
+        "ur": "رسالہ آموزشی (احکامِ تقلید، اعلم کی پہچان اور غیر اعلم کی طرف رجوع) اور استفتائات، س ۲، ۱۲، ۱۳، ۱۶، ۱۷، ۳۱ اور ۳۳",
+        "es": "Tratado Educativo (Taqleed, Identificar al A'lam y Recurso a Otro Mujtahid) e Istifta'at, P. 2, 12, 13, 16, 17, 31, 33",
+        "hi": "शैक्षिक रिसाला (तक़लीद, आलम की पहचान व अन्य मुजतहिद की ओर रुजू) और इस्तिफ़्ताआत, प्र. 2, 12, 13, 16, 17, 31 व 33"
       },
       "summary": {
-        "fa": "در مسائلی که مجتهد اعلم فتوای صریح نداده و «بنابر احتیاط واجب» حکم کرده است، مکلف مخیر است یا به همان احتیاط عمل کند یا در آن مسأله خاص با رعایت الاعلم فالاعلم به فتوای مجتهد جامع‌الشرایط دیگری رجوع نماید (رساله آموزشی، بخش احکام تقلید). در مواردی که فتوای صریح صادر شده، عمل به فتوا لازم است و عدول بدون تحقیق جایز نیست (استفتائات س ۳۱).",
-        "ar": "في المسائل التي لم يُصدر فيها المجتهد الأعلم فتوى صريحة بل حكم «على الأحوط وجوباً»، يتخيّر المقلّد بين العمل بهذا الاحتياط أو الرجوع في تلك المسألة الخاصة مع مراعاة الأعلم فالأعلم إلى فتوى مجتهد جامع للشرائط آخر (الرسالة التعليمية، أحكام التقليد). أما في موارد الفتوى الصريحة فيلزم العمل بها ولا يجوز العدول دون تحقيق (الاستفتاءات س ٣١).",
-        "en": "In issues where the most knowledgeable Mujtahid has not issued an explicit fatwa and instead rules 'based on obligatory precaution', the follower may either act upon that precaution or refer on that specific ruling to another qualified Mujtahid observing al-A'lam fa-l-A'lam (Educational Treatise, Taqleed). Where an explicit fatwa exists, following it is mandatory and switching without investigation is impermissible (Istifta'at Q. 31).",
-        "ur": "جن مسائل میں مجتہدِ اعلم نے صریح فتویٰ نہ دیا ہو بلکہ «بنا بر احتیاطِ واجب» حکم دیا ہو، وہاں مقلد کو اختیار ہے کہ یا اسی احتیاط پر عمل کرے یا اس خاص مسئلے میں الاعلم فالاعلم کی رعایت کرتے ہوئے دوسرے جامع الشرائط مجتہد کے فتویٰ پر عمل کرے (رسالہ آموزشی، تقلید)۔ صریح فتویٰ میں عمل واجب ہے اور بغیر تحقیق عدول جائز نہیں (استفتائات س ۳۱)۔",
-        "es": "En cuestiones donde el Mujtahid más sabio no emite fatwa explícita y dictamina 'por precaución obligatoria', el seguidor puede actuar según esa precaución o recurrir en ese asunto específico a otro Mujtahid calificado observando al-A'lam fa-l-A'lam (Tratado Educativo). Donde hay fatwa explícita, seguirla es obligatorio (Istifta'at P. 31).",
-        "hi": "जिन मसलों में सबसे ज्ञानी मुजतहिद ने स्पष्ट फ़तवा न दिया हो बल्कि 'एहतियात-ए-वाजिब के अनुसार' हुक्म दिया हो, वहाँ मुकल्लिद या तो उस सावधानी पर अमल कर सकता है या उस विशेष मसले में अल-आलम फ़ल-आलम का पालन करते हुए किसी अन्य योग्य मुजतहिद की ओर रुजू कर सकता है (शैक्षिक रिसाला)। स्पष्ट फ़तवे पर अमल अनिवार्य है (इस्तिफ़्ताआत प्र. 31)।"
+        "fa": "در مسائلی که مجتهد اعلم «بنابر احتیاط واجب» حکم کرده، مکلف مخیر است یا به همان احتیاط عمل کند یا با رعایت الاعلم فالاعلم به فتوای مجتهد دیگری رجوع نماید. شناخت مجتهد اعلم و اعلم بعدی از سه راه ممکن است: ۱. علم و یقین شخصی (اهل علم بودن)، ۲. شهادت دو عالم عادل اهل خبره بدون معارض (در صورت تعارض، قول خبره‌تر مقدم است)، ۳. شیوع مفید اطمینان در میان اهل علم؛ و در صورت عدم امکان تشخیص یا تساوی، در مسأله احتیاطی میان محتمل‌الاعلم‌ها مخیّر است (استفتائات س ۱۲، ۱۳، ۱۷ و ۳۳).",
+        "ar": "في المسائل التي يحكم فيها الأعلم «على الأحوط وجوباً»، يتخيّر المكلف بين العمل بالاحتياط أو الرجوع إلى فتوى مجتهد آخر مع مراعاة الأعلم فالأعلم. ويُعرف الأعلم والأعلم التالي بثلاث طرق: ١. العلم الشخصي، ٢. شهادة عالمَين عادلَين من أهل الخبرة بلا معارض (وعند التعارض يُقدَّم الأعرف)، ٣. الشياع المفيد للاطمئنان بين أهل العلم؛ وعند تعذّر التشخيص أو التساوي يتخيّر المكلف بين محتَملي الأعلمية (الاستفتاءات س ١٢ و١٣ و١٧ و٣٣).",
+        "ur": "جن مسائل میں اعلم مجتہد نے «احتیاطِ واجب» فرمایا ہو، مکلف کو اختیار ہے کہ احتیاط پر عمل کرے یا الاعلم فالاعلم کی رعایت سے دوسرے مجتہد کے فتویٰ کی طرف رجوع کرے۔ اعلم اور اگلے اعلم کی پہچان تین طریقوں سے ہوتی ہے: ۱۔ ذاتی علم و یقین، ۲۔ دو عادل عالم اہلِ خبرہ کی گواہی بغیر معارض (تعارض میں زیادہ ماہر کا قول مقدم ہے)، ۳۔ اہلِ علم میں اطمینان بخش شہرت و شیوع؛ اور تشخیص ممکن نہ ہونے یا تساوی کی صورت میں محتمل الاعلم مجتہدین میں اختیار ہے (استفتائات س ۱۲، ۱۳، ۱۷ اور ۳۳)۔",
+        "en": "In obligatory precaution rulings, one may either observe the precaution or refer to another Mujtahid following A'lam fa-l-A'lam. Identifying the A'lam and next A'lam occurs via: 1. Personal scholarly certainty, 2. Testimony of two just expert scholars without conflict (more expert prevails if conflicting), or 3. Widespread scholarly recognition yielding confidence; if undetermined or equal, one may choose among potential A'lams (Istifta'at Q. 12, 13, 17, 33).",
+        "es": "En normas de precaución obligatoria, puede cumplir la precaución o remitirse a otro Mujtahid siguiendo A'lam fa-l-A'lam. El A'lam y el siguiente A'lam se identifican por: 1. Certeza erudita personal, 2. Testimonio de dos eruditos justos expertos sin conflicto (prevalece el más experto si hay oposición), o 3. Notoriedad entre eruditos que genere confianza; si hay igualdad o duda, elige entre los posibles más sabios (Istifta'at P. 12, 13, 17, 33).",
+        "hi": "एहतियात-ए-वाजिब वाले मसलों में मुक़ल्लिद या तो एहतियात पर अमल करे या अल-आलम फ़ल-आलम के क्रम से दूसरे मुजतहिद के फ़तवे की ओर रुजू करे। आलम व अगले आलम की पहचान तीन तरीकों से होती है: 1. व्यक्तिगत विद्वत्तापूर्ण निश्चितता, 2. बिना विरोध दो न्यायप्रिय विशेषज्ञ विद्वानों की गवाही (विरोध में अधिक विशेषज्ञ मान्य), या 3. विद्वानों में विश्वास दिलाने वाली प्रसिद्धि; पहचान न होने या बराबरी पर संभावित आलम में से किसी एक को चुन सकता है (इस्तिफ़्ताआत प्र. 12, 13, 17 व 33)।"
       },
       "crossRef": {
         "fa": "رساله آموزشی (شرایط مرجع، تبعیض در تقلید)؛ استفتائات، س ۲، ۱۶ و ۲۹–۳۱.",
@@ -678,6 +678,35 @@ window.MARJA_BANKS.khamenei = {
         "ur": "رسالہ آموزشی: جن مسائل میں اعلم اور غیر اعلم کے فتوے مختلف ہوں وہاں بنا بر احتیاطِ واجب اعلم کی تقلید ضروری ہے۔ البتہ جہاں اعلم نے «احتیاطِ واجب» دی ہو یا فتویٰ نہ دیا ہو اور غیر اعلم کا صریح فتویٰ ہو، وہاں الاعلم فالاعلم کی رعایت سے دوسرے مجتہد کی طرف رجوع کیا جا سکتا ہے۔\nاستفتائات س ۳۱: ایک زندہ مجتہد سے دوسرے زندہ مجتہد کی طرف عدول بنا بر احتیاطِ واجب جائز نہیں مگر یہ کہ دوسرا اعلم یا محتمل الاعلمیہ ہو۔",
         "es": "Tratado Educativo: Donde difieren el más sabio (A'lam) y otros, seguir al A'lam es necesario por precaución obligatoria. Donde el A'lam dicta precaución obligatoria o no emite fatwa, el seguidor puede recurrir a otro Mujtahid observando al-A'lam fa-l-A'lam.\nIstifta'at P. 31: Cambiar de un Mujtahid vivo a otro no es lícito por precaución obligatoria salvo que el segundo sea más sabio o posiblemente más sabio.",
         "hi": "शैक्षिक रिसाला: मतभेद वाले मसलों में एहतियात-ए-वाजिब से सबसे ज्ञानी (आलम) की तक़लीद आवश्यक है। जहाँ आलम ने 'एहतियात-ए-वाजिब' दिया हो या फ़तवा न दिया हो, वहाँ अल-आलम फ़ल-आलम के क्रम से अन्य मुजतहिद की ओर रुजू किया जा सकता है।\nइस्तिफ़्ताआत प्र. 31: एक जीवित मुजतहिद से दूसरे की ओर बदलना एहतियात-ए-वाजिब से अनुचित है जब तक दूसरा अधिक ज्ञानी या संभावित अधिक ज्ञानी न हो।"
+      }
+    },
+    {
+      "id": "kh_01b",
+      "group": "ihtiyat_guide",
+      "cat": "cat_ihtiyat",
+      "type": "fatwa",
+      "vol": 2,
+      "nums": [
+        "12",
+        "13",
+        "17",
+        "33"
+      ],
+      "num": {
+        "fa": "رساله آموزشی (راه‌های شناخت مجتهد و اعلم) و استفتائات س ۱۲، ۱۳، ۱۷ و ۳۳",
+        "ar": "الرسالة التعليمية (طرق معرفة المجتهد والأعلم) والاستفتاءات س ١٢ و١٣ و١٧ و٣٣",
+        "ur": "رسالہ آموزشی (مجتہد اور اعلم کی پہچان کے طریقے) اور استفتائات س ۱۲، ۱۳، ۱۷ اور ۳۳",
+        "en": "Educational Treatise (Identifying the Mujtahid & A'lam) & Istifta'at Q. 12, 13, 17, 33",
+        "es": "Tratado Educativo (Identificar al Mujtahid y A'lam) e Istifta'at P. 12, 13, 17, 33",
+        "hi": "शैक्षिक रिसाला (मुजतहिद व आलम की पहचान) और इस्तिफ़्ताआत प्र. 12, 13, 17, 33"
+      },
+      "text": {
+        "fa": "رساله آموزشی (احکام تقلید) و استفتائات س ۱۲ و ۱۳: مجتهد جامع‌الشرایط و اعلم (و نیز اعلم بعدی برای رجوع در موارد احتیاط واجب) از سه راه شناخته می‌شود:\n۱. علم و یقین شخصی (اگر خود مکلف از اهل علم و دارای قدرت تشخیص باشد).\n۲. شهادت دو نفر عالم عادل و اهل خبره که قدرت تشخیص مجتهد و اعلم را دارند، به شرط آنکه معارض نداشته باشد (در صورت تعارض، قول اهل خبره مطلع‌تر و خبره‌تر مقدم است — س ۱۷).\n۳. شیوع و شهرت مفید علم یا اطمینان در میان اهل علم و حوزه‌های علمیه.\nاستفتائات س ۳۳: اگر پس از تحقیق، تشخیص اعلم (یا اعلم بعدی) ممکن نباشد یا چند مجتهد از نظر علمی مساوی باشند، مکلف مخیّر است در آن مسأله به فتوای هر یک از آنان که احتمال اعلمیت او می‌رود رجوع نماید.",
+        "ar": "الرسالة التعليمية (أحكام التقليد) والاستفتاءات س ١٢ و١٣: يُعرف المجتهد الجامع للشرائط والأعلم (وكذلك الأعلم التالي للرجوع في الاحتياط الوجوبي) بثلاث طرق:\n١. العلم واليقين الشخصي (إذا كان المكلف نفسه من أهل العلم وقادراً على التشخيص).\n٢. شهادة عالمَين عادلَين من أهل الخبرة القادرين على التشخيص بشرط عدم المعارض (وعند التعارض يُقدَّم قول الأكثر خبرة واطلاعاً — س ١٧).\n٣. الشياع والشهرة المفيدة للعلم أو الاطمئنان بين أهل العلم والحوزات العلمية.\nالاستفتاءات س ٣٣: إذا لم يمكن تشخيص الأعلم (أو الأعلم التالي) بعد الفحص أو تساوى عدة مجتهدين علمياً، تخيّر المكلف في الرجوع في تلك المسألة إلى فتوى أيّ منهم ممّن يُحتمل أعلميته.",
+        "ur": "رسالہ آموزشی (احکامِ تقلید) اور استفتائات س ۱۲ اور ۱۳: جامع الشرائط مجتہد اور اعلم (نیز احتیاطِ واجب میں رجوع کے لیے اگلے اعلم) کی پہچان تین طریقوں سے ہوتی ہے:\n۱۔ ذاتی علم و یقین (اگر مکلف خود اہلِ علم ہو اور تشخیص کی صلاحیت رکھتا ہو)۔\n۲۔ دو عادل عالم اہلِ خبرہ کی شہادت جو مجتہد اور اعلم کی تشخیص کر سکتے ہوں، بشرطیکہ کوئی معارض نہ ہو (تعارض کی صورت میں زیادہ ماہر اور باخبر کا قول مقدم ہے — س ۱۷)۔\n۳۔ اہلِ علم اور حوزاتِ علمیہ میں علم یا اطمینان بخش شہرت و شیوع۔\nاستفتائات س ۳۳: اگر تحقیق کے بعد اعلم (یا اگلے اعلم) کی تشخیص ممکن نہ ہو یا کئی مجتہد علم میں برابر ہوں، تو مکلف کو اختیار ہے کہ اس مسئلے میں ان میں سے کسی بھی محتمل الاعلم کے فتویٰ کی طرف رجوع کرے۔",
+        "en": "Educational Treatise (Taqleed) & Istifta'at Q. 12–13: A qualified Mujtahid and the A'lam (as well as the next A'lam for obligatory precautions) are identified in three ways:\n1. Personal knowledge and certainty (if oneself is a scholar capable of assessment).\n2. Testimony of two just expert scholars capable of identifying the Mujtahid and A'lam without contradiction (if conflicting, the more expert and better-informed opinion prevails — Q. 17).\n3. Widespread recognition yielding certainty or confidence among scholars and seminaries.\nIstifta'at Q. 33: If after inquiry identifying the A'lam (or next A'lam) is impossible or multiple Mujtahids are equal, one is free to refer in that issue to any of them who could be the most knowledgeable.",
+        "es": "Tratado Educativo (Taqleed) e Istifta'at P. 12–13: Un Mujtahid calificado y el A'lam (así como el siguiente A'lam en precauciones obligatorias) se identifican de tres formas:\n1. Conocimiento y certeza personal (si uno mismo es erudito capacitado).\n2. Testimonio de dos eruditos justos y expertos sin contradicción (en caso de conflicto prevalece el más experto e informado — P. 17).\n3. Notoriedad entre eruditos y seminarios que genere certeza o confianza.\nIstifta'at P. 33: Si tras investigar no es posible determinar al A'lam (o siguiente A'lam) o varios son iguales, puede remitirse en esa cuestión a cualquiera de los posibles más sabios.",
+        "hi": "शैक्षिक रिसाला (तक़लीद) व इस्तिफ़्ताआत प्र. 12–13: योग्य मुजतहिद और आलम (तथा एहतियात-ए-वाजिब में अगले आलम) की पहचान तीन तरीकों से होती है:\n1. व्यक्तिगत ज्ञान और निश्चितता (यदि स्वयं सक्षम विद्वान हो)।\n2. दो न्यायप्रिय विशेषज्ञ विद्वानों की गवाही, बिना विरोध के (विरोध में अधिक जानकार विशेषज्ञ की राय मान्य है — प्र. 17)।\n3. विद्वानों और हौज़ा-ए-इल्मिया में निश्चितता या विश्वास दिलाने वाली प्रसिद्धि।\nइस्तिफ़्ताआत प्र. 33: यदि जाँच के बाद आलम (या अगले आलम) की पहचान संभव न हो या कई मुजतहिद बराबर हों, तो उस मसले में उनमें से किसी भी संभावित आलम के फ़तवे की ओर रुजू किया जा सकता है।"
       }
     },
     {

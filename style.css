@@ -2362,3 +2362,25 @@ tfoot tr.tfoot-net td {
     width: 100%;
   }
 }
+
+/* Step 1 — Ways to Identify the Most Knowledgeable Mujtahid (v6.9) */
+.alam-ways-box {
+  margin: 0 0 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid rgba(180, 138, 25, 0.42);
+}
+.alam-ways-title {
+  font-size: 0.83rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+.alam-ways-text {
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.85;
+  color: var(--text);
+  white-space: pre-line;
+}

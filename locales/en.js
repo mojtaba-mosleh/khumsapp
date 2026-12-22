@@ -1,4 +1,4 @@
-// UI Translations — Language: EN (1082 keys, v6.8 6-Language Web)
+// UI Translations — Language: EN (1093 keys, v6.9 6-Language Web)
 window.I18N = window.I18N || {};
 window.I18N.en = {
   "appTitle": "Khums Calculator",
@@ -119,8 +119,8 @@ window.I18N.en = {
   "stockDelayedLabel": "Finalized stock dividends payable by the company next year (Ruling 683.2):",
   "stockDelayOptWait": "Defer until received from the company (zero now; immediate Khums upon receipt)",
   "stockDelayOptNow": "Pay Khums in cash now based on current cash value of the dividend",
-  "basicCapitalExemptLabel": "Exempt Essential Business Capital or Work Tools:",
-  "basicCapitalHint": "Enter the amount of essential capital exempt from Khums.",
+  "basicCapitalExemptLabel": "Value of essential business capital or work tools acquired from mid-year income:",
+  "basicCapitalHint": "By default, the entered amount is included in Khums; it is exempt only if you check the severe hardship box above (do not duplicate it in cash or the assets list).",
   "cryptoForexTitle": "Cryptocurrency & Forex Market",
   "cryptoForexNotice": "Religious ruling on cryptocurrency and Forex according to the active Marja'.",
   "cryptoValueLabel": "Current value of crypto holdings / net Forex profit (surplus over Ma'unah):",
@@ -671,8 +671,8 @@ window.I18N.en = {
   "bankProfitDefLabel_sistani": "Finalized Wakalah bank investment profit & received/retained stock dividends (Rulings 677a, 683.1 & 683.3):",
   "bankProfitDefLabel_khamenei": "Bank deposit profit & stock dividends received or receivable by year-end (Book of Khums, Q. 25; Istifta'at, Q. 896):",
   "bankProfitDefLabel_makarem": "Islamic bank deposit profit & stock dividends received during the year (Tawdih al-Masa'il, Rulings 2420–2421):",
-  "basicCapitalExemptLabel_sistani": "Essential business capital or work tools exempt due to severe hardship (Rulings 640a & 641):",
-  "basicCapitalHint_sistani": "If paying Khums on essential business capital causes severe hardship (Usr wa Haraj) in maintaining a dignified livelihood, that portion is exempt (Rulings 640–641).",
+  "basicCapitalExemptLabel_sistani": "Value of essential business capital or work tools acquired from mid-year income (if not entered in Step 2 cash or the assets list above — Rulings 640a & 641):",
+  "basicCapitalHint_sistani": "Per Rulings 640–641, essential business capital and work tools bought from mid-year income incur Khums by default; checking the severe hardship box above marks them exempt. To avoid double-counting, do not re-enter this amount in Step 2 cash or the assets list above.",
   "cryptoForexTitle_sistani": "Cryptocurrency & Forex Market — Tawaqquf / Suspension Ruling (Vol. 3, Rulings 272 & 274)",
   "cryptoForexNotice_sistani": "Jurisprudential Note: Grand Ayatollah Sistani has suspended judgment (Tawaqquf) on trading cryptocurrencies (such as Bitcoin — Vol. 3, Ruling 272) and operating in the Forex market (Vol. 3, Ruling 274); the follower may refer to another qualified Mujtahid observing al-A'lam fa-l-A'lam. Fictitious price-difference trades and interest/gambling contracts are void and forbidden by fatwa (Rulings 273 & 275).",
   "statusLawReview": "Excluded (Pending Legal/Sharia Review)",
@@ -889,8 +889,8 @@ window.I18N.en = {
   "fref_maunah_sold_d": "Tawdih al-Masa'il al-Jami', Vol. 2, Ruling 633: If Ma'unah is sold within its first year of use and proceeds remain unspent at year-end, Khums on the original price is due by obligatory precaution.",
   "fref_maunah_unused_t": "Ruling: Ma'unah No Longer Needed in First Year",
   "fref_maunah_unused_d": "Tawdih al-Masa'il al-Jami', Vol. 2, Ruling 634: If Ma'unah bought from mid-year income becomes completely unneeded in the first year, Khums applies by obligatory precaution.",
-  "fref_basic_capital_t": "Ruling: Exempt Essential Business Capital",
-  "fref_basic_capital_d": "Enter the portion of essential business capital or work tools exempt from Khums under your Marja's ruling.",
+  "fref_basic_capital_t": "Ruling: Essential Business Capital & Work Tools from Mid-Year Income",
+  "fref_basic_capital_d": "Enter the value of essential capital or work tools bought from mid-year income (if not listed in cash or assets). It is included in Khums by default and exempt only when the severe hardship checkbox is checked.",
   "fref_share_imam_t": "Religious Duty: Share of Imam (a.s.) — 50%",
   "fref_share_imam_d": "Half of Khums is the blessed Share of Imam (a.s.). Deliver to your Marja' or authorized representative, or spend only with permission.",
   "fref_share_sadat_t": "Religious Duty: Share of Sadat — 50%",
@@ -1060,7 +1060,7 @@ window.I18N.en = {
   "fref_prev_base_d_khamenei": "Book of Khums, Q. 26 & 235: Money already purified with Khums or acquired from exempt sources (e.g., inheritance or genuine gifts) does not incur Khums again unless it grows, and is deducted from this year's balance.",
   "fref_prev_base_d_makarem": "Tawdih al-Masa'il, Ruling 1511 & Official Istifta'at: Capital or cash already purified with Khums does not incur Khums again unless new profit accrues, and is deducted as the Khums-paid base from year-end holdings.",
   "fref_prev_base_d_sistani": "Tawdih al-Masa'il al-Jami', Vol. 2, Ruling 653: The baseline for subsequent years is the last Khums-paid amount or value; Khums-paid funds do not incur Khums again unless they increase.",
-  "fref_basic_capital_d_sistani": "Tawdih al-Masa'il al-Jami', Vol. 2, Rulings 640–641: Essential business capital or work tools are exempt only if paying their Khums (even via Dastgardan/installments) causes severe hardship in maintaining a dignified livelihood.",
+  "fref_basic_capital_d_sistani": "Tawdih al-Masa'il al-Jami', Vol. 2, Rulings 640 & 641: Essential business capital (the minimum needed to sustain a dignified livelihood), work tools, and a shop acquired from mid-year income are not Ma'unah and incur Khums by default; they are exempt only if paying their Khums (even via Dastgardan and multi-year installments) causes severe hardship in maintaining a dignified life. This field includes the amount in Khums by default and exempts it only if the severe hardship box is checked (note: do not duplicate this amount in Step 2 cash or the assets list above).",
   "fref_consumables_d_khamenei": "Book of Khums, Q. 124: Groceries and consumable supplies purchased for use after the Khums year-end are subject to Khums.",
   "fref_consumables_d_makarem": "Tawdih al-Masa'il, Ruling 1505: Surplus household provisions remaining at year-end incur Khums at their year-end market value.",
   "fref_consumables_d_sistani": "Tawdih al-Masa'il al-Jami', Vol. 2, Rulings 603–604: If leftover consumables at year-end hold financial value and less could have been bought, Khums is due at their year-end value.",
@@ -1082,5 +1082,16 @@ window.I18N.en = {
   "fref_unexpected_inherit_d_sistani": "Tawdih al-Masa'il al-Jami', Vol. 2, Ruling 588b: Unexpected inheritance from someone other than a father or child incurs Khums by obligatory precaution if surplus to annual living expenses.",
   "fref_unused_items_d_khamenei": "Book of Khums, Q. 115–118: Non-customary durable items unused by year-end incur Khums (gradual preparation of a customary dowry/trousseau is exempt).",
   "fref_unused_items_d_makarem": "Tawdih al-Masa'il, Rulings 1501 & 1522: Unnecessary items, goods exceeding one's status, and pre-purchased grave plots or shrouds that pass a Khums year incur Khums.",
-  "fref_unused_items_d_sistani": "Tawdih al-Masa'il al-Jami', Vol. 2, Ruling 605: Durable items and goods unused by the end of the Khums year incur Khums at their current market value."
+  "fref_unused_items_d_sistani": "Tawdih al-Masa'il al-Jami', Vol. 2, Ruling 605: Durable items and goods unused by the end of the Khums year incur Khums at their current market value.",
+  "basicCapitalHarajLabel": "Paying Khums on this amount causes severe hardship in maintaining a dignified livelihood (exempt from Khums)",
+  "basicCapitalHarajLabel_sistani": "Paying Khums on this amount (even via Dastgardan and multi-year installments) causes severe hardship in maintaining a dignified livelihood (exempt from Khums — Rulings 640a & 641)",
+  "rowBasicCapTaxable": "Essential Business Capital & Work Tools (Khumsable — No Severe Hardship)",
+  "alamWaysTitle": "Ways to Identify the Most Knowledgeable Mujtahid (A'lam / Next A'lam):",
+  "alamWaysTitle_khamenei": "Identifying the A'lam & Next A'lam (Educational Treatise, Taqleed; Istifta'at, Q. 12, 13, 17 & 33):",
+  "alamWaysTitle_sistani": "Identifying the A'lam & Next A'lam (Comprehensive Tawdih al-Masa'il, Vol. 1, Rulings 6, 7 & 10):",
+  "alamWaysTitle_makarem": "Ways to Identify a Mujtahid & the A'lam (Tawdih al-Masa'il, Rulings 6 & 7):",
+  "alamWaysText": "1. Personal certainty (if oneself is a scholar); 2. Testimony of two just expert scholars without contradiction; 3. Widespread scholarly recognition yielding confidence.",
+  "alamWaysText_khamenei": "1. Personal certainty (if the believer is a qualified scholar able to assess).\n2. Testimony of two just expert scholars without contradiction (if experts conflict, the more knowledgeable expert prevails).\n3. Widespread recognition in scholarly circles and seminaries yielding certainty or confidence.\n• If after inquiry the next A'lam cannot be determined or multiple Mujtahids are equal, one may refer in that precautionary ruling to any of them who could potentially be the most knowledgeable.",
+  "alamWaysText_sistani": "1. Being a qualified scholar oneself and attaining certainty or confidence.\n2. Testimony of two just expert scholars without contradiction by two other just experts (if they conflict, the more expert opinion prevails; a single trustworthy expert also suffices if it produces confidence).\n3. Widespread recognition among scholars producing confidence.\n• If identifying the next A'lam is impossible or several Mujtahids are equal, one may refer in that precautionary issue to any of them who might be the most knowledgeable.",
+  "alamWaysText_makarem": "1. Being a qualified scholar oneself and attaining certainty.\n2. Confirmation by two just scholars capable of identifying a Mujtahid and the A'lam (provided two other just scholars do not oppose them).\n3. Confirmation by a group of capable scholars whose testimony yields confidence.\n• Per Ruling 7, if identifying the A'lam is difficult or several are equal, one may follow the one most likely to be A'lam; and per Ruling 9, in obligatory precautions one may refer to another qualified Mujtahid's fatwa."
 };

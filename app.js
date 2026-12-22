@@ -14,7 +14,7 @@ const MESSENGER_CHANNELS = {
   telegram: 'https://t.me/khumsapp'
 };
 const NOTEBOOKLM_SHARIA_URL = 'https://notebooklm.link.google/KEwQnKgDPGGb';
-const APP_ASSET_VERSION = '6.8';
+const APP_ASSET_VERSION = '6.9';
 
 (function () {
   'use strict';
@@ -75,6 +75,7 @@ const APP_ASSET_VERSION = '6.8';
       stockDelayedVal: 0,
       stockDelayedMode: 'wait',
       basicCapitalExempt: 0,
+      basicCapitalHaraj: false,
       cryptoVal: 0,
       cryptoInUsd: false,
       jabrLoss: 0,
@@ -872,8 +873,16 @@ const APP_ASSET_VERSION = '6.8';
       }
     }
     if (F.basicCapitalMode !== 'none') {
-      const basEx = num(f.basicCapitalExempt);
-      if (basEx > 0) { regularDeduct += basEx; addRow(t('rowBasicCapEx'), -basEx, -basEx * 0.2, 'statusDeduct', 'exempt', 'inflation_gain'); }
+      const basVal = num(f.basicCapitalExempt);
+      if (basVal > 0) {
+        if (f.basicCapitalHaraj) {
+          addRow(t('rowBasicCapEx'), basVal, 0, 'statusExempt', 'exempt', 'inflation_gain');
+        } else {
+          regularAdd += basVal;
+          addGroup('grp_tools', basVal, basVal * 0.2);
+          addRow(t('rowBasicCapTaxable'), basVal, basVal * 0.2, 'statusIncluded', 'fatwa', 'inflation_gain');
+        }
+      }
     }
 
     // Crypto & Forex (Sistani Tawaqquf vs Khamenei Law-Based vs Makarem Prohibited)
