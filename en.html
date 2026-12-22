@@ -21,15 +21,15 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://khumsapp.ir/en.html">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://khumsapp.ir/icons/icon-512.png?v=6.9">
+<meta property="og:image" content="https://khumsapp.ir/icons/icon-512.png?v=7.0">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://khumsapp.ir/icons/icon-512.png?v=6.9">
-<link id="appManifest" rel="manifest" href="manifest-en.json?v=6.9">
-<link id="appShortcutIcon" rel="shortcut icon" type="image/png" href="icons/icon-192.png?v=6.9">
-<link id="appFavicon" rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=6.9">
-<link id="appAppleIcon" rel="apple-touch-icon" sizes="512x512" href="icons/icon-512.png?v=6.9">
+<meta name="twitter:image" content="https://khumsapp.ir/icons/icon-512.png?v=7.0">
+<link id="appManifest" rel="manifest" href="manifest-en.json?v=7.0">
+<link id="appShortcutIcon" rel="shortcut icon" type="image/png" href="icons/icon-192.png?v=7.0">
+<link id="appFavicon" rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=7.0">
+<link id="appAppleIcon" rel="apple-touch-icon" sizes="512x512" href="icons/icon-512.png?v=7.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -50,13 +50,13 @@
   "description": "محاسبه‌گر هوشمند، چندمرجعی و آفلاین خمس، بانک قابل جستجوی مسائل خمس و دفترچه سوابق سالانه مطابق فتاوای حضرات آیات عظام شهید خامنه‌ای، سیستانی و مکارم شیرازی."
 }
 </script>
-<link rel="stylesheet" href="style.css?v=6.9">
+<link rel="stylesheet" href="style.css?v=7.0">
 </head>
 <body>
 <div class="container">
   <header class="app-header">
     <div class="header-top-row">
-      <img class="header-brand-logo" src="icons/icon-192.png?v=6.9" alt="خمس‌یار" width="58" height="58">
+      <img class="header-brand-logo" src="icons/icon-192.png?v=7.0" alt="خمس‌یار" width="58" height="58">
       <div class="header-titles">
         <h1 data-i18n="appTitle">خمس‌یار — سامانه جامع محاسبه خمس و دفترچه حسابرسی سال‌های خمسی</h1>
         <p id="appSubtitleEl" data-i18n="appSubtitle">مطابق با فتاوای حضرات آیات عظام شهید خامنه‌ای، سیستانی و مکارم شیرازی</p>
@@ -172,7 +172,12 @@
             <option value="AED">AED</option>
             <option value="PKR">PKR</option>
             <option value="INR">INR</option>
+            <option value="CUSTOM">CUSTOM</option>
           </select>
+        </div>
+        <div id="customCurrencyWrap" class="custom-currency-wrap hidden">
+          <label for="customCurrencyName" data-i18n="customCurrencyLabel"></label>
+          <input type="text" id="customCurrencyName" maxlength="32" data-i18n-ph="customCurrencyPh" autocomplete="off">
         </div>
         <div id="tomanBox" class="toman-box">
           <label>
@@ -567,6 +572,7 @@
             <option value="off" data-i18n="inflationModeOff"></option>
             <option value="on" data-i18n-marja="inflationModeOn"></option>
           </select>
+          <span class="hint" data-i18n="inflationScopeNote"></span>
         </div>
         <div id="inflationDetailsWrap" class="grid-2 hidden">
           <div class="field">
@@ -762,6 +768,7 @@
             <div id="s4NonMaunahWrap" class="hidden"><span data-i18n-marja="debtSummaryNonMaunah"></span> <strong class="num-val" style="color:var(--gold);" id="s4NonMaunahTotal">0</strong></div>
           </div>
         </div>
+        <div id="step4PracticalNote" class="debt-nonmaunah-note" style="margin-top:10px;margin-bottom:0;" data-i18n-marja="step4PracticalNote"></div>
       </div>
 
       <div class="sub-card">
@@ -905,6 +912,7 @@
             <div class="num-words" data-words-for="silverMithqalPrice"></div>
           </div>
         </div>
+        <div id="sevenNisabWarn" class="banner banner-warn hidden" style="margin-top:0;margin-bottom:12px;" data-i18n="sevenNisabMissingWarn"></div>
         <div class="grid-2">
           <div class="field">
             <div class="field-label-row">
@@ -1248,10 +1256,12 @@
             <div class="field">
               <label for="goldPrevMoney" data-i18n="goldPrevMoneyLabel"></label>
               <input type="text" inputmode="decimal" id="goldPrevMoney" data-money="1" placeholder="0">
+              <div class="num-words" data-words-for="goldPrevMoney"></div>
             </div>
             <div class="field">
               <label for="goldPrevRate" data-i18n="goldPrevRateLabel"></label>
               <input type="text" inputmode="decimal" id="goldPrevRate" data-money="1" placeholder="0">
+              <div class="num-words" data-words-for="goldPrevRate"></div>
             </div>
           </div>
         </div>
@@ -1446,20 +1456,24 @@
           <div class="field">
             <label for="manBase" data-i18n="ledgerBase"></label>
             <input type="text" inputmode="decimal" id="manBase" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="manBase"></div>
           </div>
           <div class="field">
             <label for="manPaid" data-i18n="manualYearPaidLabel"></label>
             <input type="text" inputmode="decimal" id="manPaid" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="manPaid"></div>
           </div>
           <div class="field">
             <label for="manContDebt" data-i18n="manualYearContDebtLabel"></label>
             <input type="text" inputmode="decimal" id="manContDebt" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="manContDebt"></div>
           </div>
         </div>
         <div class="grid-2">
           <div class="field">
             <label for="manCryptoUsd" data-i18n="manCryptoUsdLabel"></label>
             <input type="text" inputmode="decimal" id="manCryptoUsd" data-money="1" placeholder="0">
+            <div class="num-words" data-words-for="manCryptoUsd"></div>
           </div>
           <div class="field">
             <label for="manNotes" data-i18n="saveNotesLabel"></label>
@@ -1572,7 +1586,7 @@
       <div class="messenger-grid four-col">
         <a class="messenger-card" data-channel="eitaa" href="https://eitaa.com/khumsapp" target="_blank" rel="noopener noreferrer">
           <span class="messenger-icon logo-img" aria-hidden="true">
-            <img src="icons/msg-eitaa.png?v=6.9" alt="ایتا" width="38" height="38" loading="lazy">
+            <img src="icons/msg-eitaa.png?v=7.0" alt="ایتا" width="38" height="38" loading="lazy">
           </span>
           <span class="messenger-meta">
             <span data-i18n="chEitaa"></span>
@@ -1581,7 +1595,7 @@
         </a>
         <a class="messenger-card" data-channel="bale" href="https://ble.ir/khumsapp" target="_blank" rel="noopener noreferrer">
           <span class="messenger-icon logo-img" aria-hidden="true">
-            <img src="icons/msg-bale.png?v=6.9" alt="بله" width="38" height="38" loading="lazy">
+            <img src="icons/msg-bale.png?v=7.0" alt="بله" width="38" height="38" loading="lazy">
           </span>
           <span class="messenger-meta">
             <span data-i18n="chBale"></span>
@@ -1590,7 +1604,7 @@
         </a>
         <a class="messenger-card" data-channel="rubika" href="https://rubika.ir/khumsapp" target="_blank" rel="noopener noreferrer">
           <span class="messenger-icon logo-img" aria-hidden="true">
-            <img src="icons/msg-rubika.png?v=6.9" alt="روبیکا" width="38" height="38" loading="lazy">
+            <img src="icons/msg-rubika.png?v=7.0" alt="روبیکا" width="38" height="38" loading="lazy">
           </span>
           <span class="messenger-meta">
             <span data-i18n="chRubika"></span>
@@ -1625,6 +1639,8 @@
               <option value="fiqh" data-i18n="fbCatFiqh"></option>
               <option value="feature" data-i18n="fbCatFeature"></option>
               <option value="ui" data-i18n="fbCatUI"></option>
+              <option value="payment" data-i18n="fbCatPayment"></option>
+              <option value="access_pwa" data-i18n="fbCatAccessPwa"></option>
               <option value="other" data-i18n="fbCatOther"></option>
             </select>
           </div>
@@ -1640,7 +1656,12 @@
               <option value="step6" data-i18n="fbSecStep6"></option>
               <option value="gold" data-i18n="fbSecGold"></option>
               <option value="bank" data-i18n="tabBank"></option>
+              <option value="sharia_ai" data-i18n="fbSecShariaAi"></option>
+              <option value="hadiths" data-i18n="fbSecHadiths"></option>
               <option value="ledger" data-i18n="fbSecLedger"></option>
+              <option value="faq" data-i18n="fbSecFaq"></option>
+              <option value="support" data-i18n="fbSecSupport"></option>
+              <option value="seo_pages" data-i18n="fbSecSeoPages"></option>
             </select>
           </div>
         </div>
@@ -1721,7 +1742,7 @@
       <div class="messenger-grid">
         <a class="messenger-card" data-channel="eitaa" href="https://eitaa.com/khumsapp" target="_blank" rel="noopener noreferrer">
           <span class="messenger-icon logo-img" aria-hidden="true">
-            <img src="icons/msg-eitaa.png?v=6.9" alt="ایتا" width="38" height="38" loading="lazy">
+            <img src="icons/msg-eitaa.png?v=7.0" alt="ایتا" width="38" height="38" loading="lazy">
           </span>
           <span class="messenger-meta">
             <span data-i18n="chEitaa"></span>
@@ -1730,7 +1751,7 @@
         </a>
         <a class="messenger-card" data-channel="bale" href="https://ble.ir/khumsapp" target="_blank" rel="noopener noreferrer">
           <span class="messenger-icon logo-img" aria-hidden="true">
-            <img src="icons/msg-bale.png?v=6.9" alt="بله" width="38" height="38" loading="lazy">
+            <img src="icons/msg-bale.png?v=7.0" alt="بله" width="38" height="38" loading="lazy">
           </span>
           <span class="messenger-meta">
             <span data-i18n="chBale"></span>
@@ -1739,7 +1760,7 @@
         </a>
         <a class="messenger-card" data-channel="rubika" href="https://rubika.ir/khumsapp" target="_blank" rel="noopener noreferrer">
           <span class="messenger-icon logo-img" aria-hidden="true">
-            <img src="icons/msg-rubika.png?v=6.9" alt="روبیکا" width="38" height="38" loading="lazy">
+            <img src="icons/msg-rubika.png?v=7.0" alt="روبیکا" width="38" height="38" loading="lazy">
           </span>
           <span class="messenger-meta">
             <span data-i18n="chRubika"></span>
@@ -1766,20 +1787,20 @@
 
 <div id="toast" class="toast"></div>
 
-<script src="locales/fa.js?v=6.9"></script>
-<script src="locales/ar.js?v=6.9"></script>
-<script src="locales/ur.js?v=6.9"></script>
-<script src="locales/en.js?v=6.9"></script>
-<script src="locales/es.js?v=6.9"></script>
-<script src="locales/hi.js?v=6.9"></script>
-<script src="rules/marja-config.js?v=6.9"></script>
-<script src="khums-bank.js?v=6.9"></script>
-<script src="banks/bank-khamenei.js?v=6.9"></script>
-<script src="banks/bank-makarem.js?v=6.9"></script>
+<script src="locales/fa.js?v=7.0"></script>
+<script src="locales/ar.js?v=7.0"></script>
+<script src="locales/ur.js?v=7.0"></script>
+<script src="locales/en.js?v=7.0"></script>
+<script src="locales/es.js?v=7.0"></script>
+<script src="locales/hi.js?v=7.0"></script>
+<script src="rules/marja-config.js?v=7.0"></script>
+<script src="khums-bank.js?v=7.0"></script>
+<script src="banks/bank-khamenei.js?v=7.0"></script>
+<script src="banks/bank-makarem.js?v=7.0"></script>
 <script>window.PAGE_DEFAULT_LANG = "en";</script>
-<script src="data/hadiths-data.js?v=6.9"></script>
-<script src="data/faq-data.js?v=6.9"></script>
-<script src="app.js?v=6.9"></script>
+<script src="data/hadiths-data.js?v=7.0"></script>
+<script src="data/faq-data.js?v=7.0"></script>
+<script src="app.js?v=7.0"></script>
 <script data-goatcounter="https://mojtabamosleh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -14,7 +14,7 @@ const MESSENGER_CHANNELS = {
   telegram: 'https://t.me/khumsapp'
 };
 const NOTEBOOKLM_SHARIA_URL = 'https://notebooklm.link.google/KEwQnKgDPGGb';
-const APP_ASSET_VERSION = '6.9';
+const APP_ASSET_VERSION = '7.0';
 
 (function () {
   'use strict';
@@ -135,6 +135,7 @@ const APP_ASSET_VERSION = '6.9';
       isDefaultName: !!isDefaultName,
       marja: ((window.PAGE_DEFAULT_LANG || 'fa').toLowerCase() === 'fa') ? 'khamenei' : 'sistani',
       currency: 'IRR',
+      customCurrencyName: '',
       useToman: false,
       form: defaultForm(),
       gold: defaultGold(),
@@ -155,8 +156,9 @@ const APP_ASSET_VERSION = '6.9';
             p.gold = defaultGold();
             p.ledger = Array.isArray(p.ledger) ? p.ledger : [];
             if (p.currency === 'IRT') { p.currency = 'IRR'; p.useToman = true; }
-            if (!CURRENCIES[p.currency] || p.currency === 'TOMAN') p.currency = 'IRR';
-            p.useToman = !!p.useToman;
+            if (p.currency !== 'CUSTOM' && (!CURRENCIES[p.currency] || p.currency === 'TOMAN')) p.currency = 'IRR';
+            p.customCurrencyName = String(p.customCurrencyName || '').trim();
+            p.useToman = p.currency === 'IRR' ? !!p.useToman : false;
             if (!p.marja || !['sistani', 'khamenei', 'makarem'].includes(p.marja)) p.marja = 'sistani';
           });
           if (!parsed.profiles.find(p => p.id === parsed.activeProfileId)) {
@@ -191,6 +193,7 @@ const APP_ASSET_VERSION = '6.9';
   let editingBackupForm = null;
   let editingBackupMarja = null;
   let editingBackupCurrency = null;
+  let editingBackupCustomCurrency = null;
   let editingBackupUseToman = null;
   let selectedSaveProfileId = null;
   const collapsedProfileIds = new Set();
@@ -303,14 +306,22 @@ const APP_ASSET_VERSION = '6.9';
   function effectiveCurrKey(code, useTomanFlag) {
     const p = getProfile();
     const c = code || p.currency;
+    if (c === 'CUSTOM') return 'CUSTOM';
     const ut = (useTomanFlag !== undefined) ? useTomanFlag : p.useToman;
     if (c === 'IRR' && ut) return 'TOMAN';
     if (c === 'IRT') return 'TOMAN';
     return CURRENCIES[c] ? c : 'IRR';
   }
 
-  function currLabel(code, useTomanFlag) {
+  function currLabel(code, useTomanFlag, customNameOverride) {
     const k = effectiveCurrKey(code, useTomanFlag);
+    if (k === 'CUSTOM') {
+      const p = getProfile();
+      const nm = (customNameOverride !== undefined && customNameOverride !== null)
+        ? String(customNameOverride).trim()
+        : String((p && p.customCurrencyName) || '').trim();
+      return nm || t('customCurrencyFallback');
+    }
     const c = CURRENCIES[k] || CURRENCIES.IRR;
     return c[state.lang] || c.fa;
   }
@@ -377,11 +388,11 @@ const APP_ASSET_VERSION = '6.9';
     return num(nextVal);
   }
 
-  function fmtMoney(v, code, useTomanFlag) {
+  function fmtMoney(v, code, useTomanFlag, customNameOverride) {
     const raw = isFinite(v) ? v : 0;
     const n = Math.round(raw * 100) / 100;
     const str = Number.isInteger(n) ? n.toLocaleString('en-US') : n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
-    return str + ' ' + currLabel(code, useTomanFlag);
+    return str + ' ' + currLabel(code, useTomanFlag, customNameOverride);
   }
 
   function fmtUsd(v) {
@@ -409,7 +420,7 @@ const APP_ASSET_VERSION = '6.9';
     const F = getMarjaCfg(profile).features;
     const isStock = a.cat === 'stock';
     const isMetalFund = F.metalFundCat && a.cat === 'metalFund';
-    const isUnitCalc = isAutoUnitCat(a.cat) || !!a.useUnitCalc;
+    const isUnitCalc = (a.useUnitCalc === undefined) ? isAutoUnitCat(a.cat) : !!a.useUnitCalc;
     const useStockRial = supportsRialOverride(a.cat) && profile.currency === 'IRR' && !!profile.useToman && !!a.inRial;
     const div = useStockRial ? 10 : 1;
     const qty = num(a.qty);
@@ -603,13 +614,40 @@ const APP_ASSET_VERSION = '6.9';
     return out.join(', ') + ' ' + unit;
   }
 
+  function updateDynamicInputWords(inpEl) {
+    if (!inpEl) return;
+    const fieldWrap = inpEl.closest('.field');
+    if (!fieldWrap) return;
+    const wordsEl = fieldWrap.querySelector('.num-words[data-dyn-words]');
+    if (!wordsEl) return;
+    let forceCurr = null;
+    if (wordsEl.getAttribute('data-dyn-words') === 'asset') {
+      const card = inpEl.closest('[data-asset-idx]');
+      if (card) {
+        const idx = Number(card.getAttribute('data-asset-idx'));
+        const p = getProfile();
+        const a = p.form.assets[idx];
+        if (a && supportsRialOverride(a.cat) && p.currency === 'IRR' && !!p.useToman && !!a.inRial) {
+          forceCurr = 'IRR';
+        }
+      }
+    }
+    wordsEl.textContent = numberToWords(inpEl.value, state.lang, forceCurr);
+  }
+
   function updateAllNumWords() {
-    const f = getProfile().form;
+    const p = getProfile();
+    const f = p.form;
     document.querySelectorAll('[data-words-for]').forEach(el => {
       const id = el.getAttribute('data-words-for');
       const target = document.getElementById(id);
-      const forceCurr = (id === 'cryptoVal' && f.cryptoInUsd) ? 'USD' : null;
+      const forceCurr = ((id === 'cryptoVal' && f.cryptoInUsd) || id === 'manCryptoUsd') ? 'USD' : null;
       el.textContent = target ? numberToWords(target.value, state.lang, forceCurr) : '';
+    });
+    document.querySelectorAll('.num-words[data-dyn-words]').forEach(wEl => {
+      const fieldWrap = wEl.closest('.field');
+      const inp = fieldWrap ? fieldWrap.querySelector('input[data-money="1"]') : null;
+      if (inp) updateDynamicInputWords(inp);
     });
   }
 
@@ -659,14 +697,38 @@ const APP_ASSET_VERSION = '6.9';
     let step4NonMaunahAdd = 0;
     let cryptoUsdTaxable = 0;
 
-    const isMinorExempt = (F.minorExemptTaqleed && (f.ownerType === 'minor' || f.ownerType === 'safih') && f.minorExemptTaqleed === 'yes') || (mId === 'makarem' && f.ownerType === 'minor' && ih.mkMinor === 'alam');
-    if (isMinorExempt) {
+    const isSistaniMinorExempt = F.minorExemptTaqleed && (f.ownerType === 'minor' || f.ownerType === 'safih') && f.minorExemptTaqleed === 'yes';
+    const isMakaremMinorAlam = (mId === 'makarem' && f.ownerType === 'minor' && ih.mkMinor === 'alam');
+    const mkMinorMineAmt = (isMakaremMinorAlam && f.enableSeven) ? num(f.mineVal) : 0;
+    if (isSistaniMinorExempt || (isMakaremMinorAlam && mkMinorMineAmt <= 0)) {
       return {
         exemptAll: true, totalAdd: 0, totalDeduct: 0, regularAdd: 0, regularDeduct: 0, immediateKhums: 0,
         netTaxable: 0, khums20: 0, quarter25: 0, imam: 0, sadat: 0,
         cryptoUsdTaxable: 0, cryptoUsdKhums20: 0, cryptoUsdQuarter25: 0, cryptoUsdImam: 0, cryptoUsdSadat: 0,
         extraSadaqah: 0, extraMusalahah: 0, extraTawaqquf: 0, extraTawaqqufUsd: 0,
         step4DeductTotal: 0, step4NonMaunahAdd: 0, contDebtCarry: 0, rows: [], groupedCategories: []
+      };
+    }
+    if (isMakaremMinorAlam && mkMinorMineAmt > 0) {
+      const gPriceMk = num(f.goldMithqalPrice);
+      const mkRefNisab = gPriceMk > 0 ? (15 * gPriceMk) : 0;
+      const minorRows = [{ item: t('rowMkMinorOtherExempt'), base: 0, khums: 0, statusKey: 'statusAlamExempt', badgeType: 'exempt', ref: 'owner', currencyOverride: null }];
+      let mKhums = 0;
+      let mTaxBase = 0;
+      if (ih.mkMineNoNisab === 'alam' && (mkRefNisab <= 0 || mkMinorMineAmt < mkRefNisab)) {
+        minorRows.push({ item: t('rowMine') + ' — ' + t('belowNisab'), base: mkMinorMineAmt, khums: 0, statusKey: 'statusAlamExempt', badgeType: 'exempt', ref: 'seven_cats', currencyOverride: null });
+      } else {
+        mKhums = mkMinorMineAmt * 0.2;
+        mTaxBase = mkMinorMineAmt;
+        minorRows.push({ item: t('rowMine'), base: mkMinorMineAmt, khums: mKhums, statusKey: ih.mkMineNoNisab === 'alam' ? 'statusIncluded' : 'statusIhtiyatAct', badgeType: ih.mkMineNoNisab === 'alam' ? 'fatwa' : 'ihtiyat', ref: 'seven_cats', currencyOverride: null });
+      }
+      const grpArr = mTaxBase > 0 ? [{ key: 'grp_seven', base: mTaxBase, khums: mKhums, count: 1 }] : [];
+      return {
+        exemptAll: false, totalAdd: mTaxBase, totalDeduct: 0, regularAdd: 0, regularDeduct: 0, immediateKhums: mKhums,
+        netTaxable: mTaxBase, khums20: mKhums, quarter25: 0, imam: mKhums * 0.5, sadat: mKhums * 0.5,
+        cryptoUsdTaxable: 0, cryptoUsdKhums20: 0, cryptoUsdQuarter25: 0, cryptoUsdImam: 0, cryptoUsdSadat: 0,
+        extraSadaqah: 0, extraMusalahah: 0, extraTawaqquf: 0, extraTawaqqufUsd: 0,
+        step4DeductTotal: 0, step4NonMaunahAdd: 0, contDebtCarry: 0, rows: minorRows, groupedCategories: grpArr
       };
     }
 
@@ -796,6 +858,9 @@ const APP_ASSET_VERSION = '6.9';
         ? (a.usage === 'preserveSold' ? 'nonTradeSold' : 'trade')
         : a.usage;
 
+      const effInfRate = (num(a.customInflationRate) > 0) ? num(a.customInflationRate) : infRate;
+      const missingBaseNote = (base <= 0 && curr > 0) ? (' — ' + t('assetNoBaseTag')) : '';
+
       if (a.source === 'income') {
         const taxableCurr = st.rawFee > 0 ? st.netCurrInMain : curr;
         regularAdd += taxableCurr;
@@ -804,7 +869,7 @@ const APP_ASSET_VERSION = '6.9';
       } else if (a.source === 'nonExchange') {
         if (effUsage === 'trade') {
           const gain = st.rawFee > 0 ? st.netGainInMain : Math.max(0, curr - base);
-          if (gain > 0) handleGain(label, base, gain, ref, grpKey);
+          if (gain > 0) handleGain(label + missingBaseNote, base, gain, ref, grpKey, effInfRate);
           else addRow(t('rowAssetBase') + label, curr, 0, 'statusExempt', 'exempt', ref);
         } else {
           addRow(t('rowAssetBase') + label, curr, 0, 'statusExempt', 'exempt', ref);
@@ -812,23 +877,31 @@ const APP_ASSET_VERSION = '6.9';
       } else {
         const taxableUsage = (effUsage === 'trade' || effUsage === 'preserveSold' || effUsage === 'nonTradeSold');
         if (taxableUsage) {
-          const gain = st.rawFee > 0 ? st.netGainInMain : Math.max(0, curr - base);
-          if (gain > 0) handleGain(label, base, gain, ref, grpKey);
-          else addRow(t('rowAssetBase') + label, curr, 0, 'statusExempt', 'exempt', ref);
+          if (effUsage === 'trade' && base > 0 && curr > 0 && curr < base && a.lossIsMainBusiness) {
+            const loss = base - curr;
+            regularDeduct += loss;
+            step4DeductTotal += loss;
+            addRow(t('rowAssetLossDeduct') + label, -loss, -loss * 0.2, 'statusDeduct', 'exempt', 'jabr');
+          } else {
+            const gain = st.rawFee > 0 ? st.netGainInMain : Math.max(0, curr - base);
+            if (gain > 0) handleGain(label + missingBaseNote, base, gain, ref, grpKey, effInfRate);
+            else addRow(t('rowAssetBase') + label, curr, 0, 'statusExempt', 'exempt', ref);
+          }
         } else {
           addRow(t('rowAssetBase') + label, curr, 0, 'statusExempt', 'exempt', ref);
         }
       }
     });
 
-    function handleGain(label, base, gain, ref, grpKey) {
-      if (!infOn || infRate <= 0 || base <= 0) {
+    function handleGain(label, base, gain, ref, grpKey, assetInfRate) {
+      const useRate = (assetInfRate !== undefined) ? assetInfRate : infRate;
+      if (!infOn || useRate <= 0 || base <= 0) {
         regularAdd += gain;
         addGroup(grpKey, gain, gain * 0.2);
         addRow(t('rowAssetRealGain') + label, gain, gain * 0.2, 'statusIncluded', 'fatwa', ref);
         return;
       }
-      const infCap = base * (infRate / 100);
+      const infCap = base * (useRate / 100);
       const infPart = Math.min(gain, infCap);
       const realPart = Math.max(0, gain - infCap);
       let countedItem = false;
@@ -1045,7 +1118,7 @@ const APP_ASSET_VERSION = '6.9';
       const gyp = F.mineGypsumPrecaution ? num(f.mineGypsum) : 0;
       if (gyp > 0) {
         addGroup('grp_seven', gyp, gyp * 0.2);
-        if (ih.mineGypsum === 'alam') { regularAdd += gyp; addRow(t('rowGypsum'), gyp, gyp * 0.2, 'statusAlamExempt', 'exempt', 'seven_cats'); }
+        if (ih.mineGypsum === 'alam') { regularAdd += gyp; addRow(t('rowGypsum'), gyp, gyp * 0.2, 'statusAlamAnnualIncome', 'fatwa', 'seven_cats'); }
         else if (F.mineNisabMithqal === 0 || (mineNisab > 0 && gyp >= mineNisab)) { immediateKhums += gyp * 0.2; addRow(t('rowGypsum'), gyp, gyp * 0.2, 'statusIhtiyatAct', 'ihtiyat', 'seven_cats'); }
         else { regularAdd += gyp; addRow(t('rowGypsum') + ' — ' + t('belowNisab'), gyp, gyp * 0.2, 'statusIhtiyatAct', 'ihtiyat', 'seven_cats'); }
       }
@@ -1064,7 +1137,7 @@ const APP_ASSET_VERSION = '6.9';
       const dTool = F.divingToolPrecaution ? num(f.divingTool) : 0;
       if (dTool > 0) {
         addGroup('grp_seven', dTool, dTool * 0.2);
-        if (ih.divingTool === 'alam') { regularAdd += dTool; addRow(t('rowDivingTool'), dTool, dTool * 0.2, 'statusAlamExempt', 'exempt', 'seven_cats'); }
+        if (ih.divingTool === 'alam') { regularAdd += dTool; addRow(t('rowDivingTool'), dTool, dTool * 0.2, 'statusAlamAnnualIncome', 'fatwa', 'seven_cats'); }
         else if (diveNisab > 0 && dTool >= diveNisab) { immediateKhums += dTool * 0.2; addRow(t('rowDivingTool'), dTool, dTool * 0.2, 'statusIhtiyatAct', 'ihtiyat', 'seven_cats'); }
         else { regularAdd += dTool; addRow(t('rowDivingTool') + ' — ' + t('belowNisab'), dTool, dTool * 0.2, 'statusIhtiyatAct', 'ihtiyat', 'seven_cats'); }
       }
@@ -1149,8 +1222,8 @@ const APP_ASSET_VERSION = '6.9';
 
   function renderDonutCharts(res, prof) {
     prof = prof || getProfile();
-    const fmtM = v => fmtMoney(v, prof.currency, prof.useToman);
-    const cLbl = currLabel(prof.currency, prof.useToman);
+    const fmtM = v => fmtMoney(v, prof.currency, prof.useToman, prof.customCurrencyName);
+    const cLbl = currLabel(prof.currency, prof.useToman, prof.customCurrencyName);
     const grid = document.getElementById('reportChartsGrid');
     const assetsCard = document.getElementById('reportAssetsChartCard');
     const assetsWrap = document.getElementById('reportAssetsDonutChart');
@@ -1478,6 +1551,8 @@ const APP_ASSET_VERSION = '6.9';
       if (sel.options[0]) sel.options[0].textContent = (k === 'jabrCross') ? tMarja('ihtiyatJabrOpt1', m) : tMarja('ihtiyatOpt1', m);
       if (sel.options[1]) {
         if (k === 'mkMineNoNisab') sel.options[1].textContent = t('mkMineOpt2');
+        else if (k === 'mineGypsum') sel.options[1].textContent = tMarja('ihtiyatMineOpt2', m);
+        else if (k === 'divingTool') sel.options[1].textContent = tMarja('ihtiyatDiveOpt2', m);
         else sel.options[1].textContent = (k === 'jabrCross') ? tMarja('ihtiyatJabrOpt2', m) : tMarja('ihtiyatOpt2', m);
       }
     });
@@ -1767,10 +1842,18 @@ const APP_ASSET_VERSION = '6.9';
     const curSel = document.getElementById('currencySelect');
     Array.from(curSel.options).forEach(opt => {
       const code = opt.value;
-      const lbl = (CURRENCIES[code] && CURRENCIES[code][state.lang]) || code;
-      opt.textContent = lbl + ' (' + code + ')';
+      if (code === 'CUSTOM') {
+        opt.textContent = t('currencyCustomOption');
+      } else {
+        const lbl = (CURRENCIES[code] && CURRENCIES[code][state.lang]) || code;
+        opt.textContent = lbl + ' (' + code + ')';
+      }
     });
     curSel.value = p.currency;
+    const custWrap = document.getElementById('customCurrencyWrap');
+    const custInp = document.getElementById('customCurrencyName');
+    if (custWrap) custWrap.classList.toggle('hidden', p.currency !== 'CUSTOM');
+    if (custInp && document.activeElement !== custInp) custInp.value = p.customCurrencyName || '';
     document.getElementById('tomanBox').classList.toggle('hidden', p.currency !== 'IRR');
     document.getElementById('useTomanCheck').checked = !!p.useToman;
 
@@ -1908,13 +1991,30 @@ const APP_ASSET_VERSION = '6.9';
 
   function buildAssetPreviewHtml(a, p) {
     const st = computeAssetTotals(a, p);
-    if (!st.isUnitCalc) return '';
-    if (st.qty <= 0) {
+    const m = getMarjaId(p);
+    const F = getMarjaCfg(p).features;
+    const f = p.form;
+    const effUsage = (!F.preserveUsage && (a.usage === 'preserve' || a.usage === 'preserveSold'))
+      ? (a.usage === 'preserveSold' ? 'nonTradeSold' : 'trade')
+      : a.usage;
+    const taxableUsage = (a.source === 'nonExchange')
+      ? (effUsage === 'trade')
+      : (effUsage === 'trade' || effUsage === 'preserveSold' || effUsage === 'nonTradeSold');
+
+    if (st.isUnitCalc && st.qty <= 0) {
+      if (num(a.currVal) > 0 || num(a.baseVal) > 0) {
+        return `<div class="asset-warn-box" style="margin-top:0;">${escHtml(t('assetQtyMissingWarn'))}</div>`;
+      }
       return `<span style="color:var(--text-muted);">${escHtml(st.isStock ? t('stockQtyHint') : t('unitQtyHint'))}</span>`;
     }
-    const fmtUnit = val => st.useStockRial ? fmtMoney(val, 'IRR', false) : fmtMoney(val);
-    const tomanEquiv = val => st.useStockRial ? (` <span style="color:var(--text-muted);font-weight:600;">(${fmtMoney(val)})</span>`) : '';
-    const titleKey = st.isStock ? 'stockAutoTitle' : 'unitAutoTitle';
+
+    if (!st.isUnitCalc && st.currInMain <= 0 && st.baseInMain <= 0) {
+      return '';
+    }
+
+    const fmtUnit = val => st.useStockRial ? fmtMoney(val, 'IRR', false) : fmtMoney(val, p.currency, p.useToman, p.customCurrencyName);
+    const tomanEquiv = val => st.useStockRial ? (` <span style="color:var(--text-muted);font-weight:600;">(${fmtMoney(val, p.currency, p.useToman, p.customCurrencyName)})</span>`) : '';
+    const titleKey = st.isUnitCalc ? (st.isStock ? 'stockAutoTitle' : 'unitAutoTitle') : 'assetSummaryTitle';
     const baseKey = st.isStock ? 'stockTotalBase' : 'unitTotalBase';
     const currKey = st.isStock ? 'stockTotalCurr' : 'unitTotalCurr';
     const gainKey = st.isStock ? 'stockTotalGain' : 'unitTotalGain';
@@ -1926,8 +2026,44 @@ const APP_ASSET_VERSION = '6.9';
       const netRaw = isIncomeSrc ? st.rawNetCurr : st.rawNetGain;
       const netMain = isIncomeSrc ? st.netCurrInMain : st.netGainInMain;
       feeCards = `
-        <div><span style="color:var(--text-muted);display:block;font-size:0.76rem;">${escHtml(tMarja('stockFeeDeducted', getMarjaId(p)))} (${st.feeRate}%)</span><strong class="num-val" style="color:var(--danger);">− ${fmtUnit(st.rawFee)}</strong>${tomanEquiv(st.feeInMain)}</div>
+        <div><span style="color:var(--text-muted);display:block;font-size:0.76rem;">${escHtml(tMarja('stockFeeDeducted', m))} (${st.feeRate}%)</span><strong class="num-val" style="color:var(--danger);">− ${fmtUnit(st.rawFee)}</strong>${tomanEquiv(st.feeInMain)}</div>
         <div><span style="color:var(--text-muted);display:block;font-size:0.76rem;">${escHtml(netLbl)}</span><strong class="num-val" style="color:var(--primary);">${fmtUnit(netRaw)}</strong>${tomanEquiv(netMain)}</div>`;
+    }
+
+    let infCards = '';
+    const infOn = F.inflationMode !== 'none' && f.inflationMode === 'on';
+    const effInfRate = (num(a.customInflationRate) > 0) ? num(a.customInflationRate) : num(f.inflationRate);
+    const gainMain = st.rawFee > 0 ? st.netGainInMain : Math.max(0, st.currInMain - st.baseInMain);
+    if (infOn && effInfRate > 0 && a.source !== 'income' && taxableUsage && st.baseInMain > 0 && gainMain > 0) {
+      const infCap = st.baseInMain * (effInfRate / 100);
+      const infPart = Math.min(gainMain, infCap);
+      const realPart = Math.max(0, gainMain - infCap);
+      const infIsExempt = (F.inflationMode === 'fatwa_deduct') || ((f.ihtiyat || {}).inflation === 'alam');
+      const infBadgeTxt = infIsExempt ? t('assetPreviewInfExempt') : t('assetPreviewInfIhtiyat');
+      const infColor = infIsExempt ? 'var(--primary)' : 'var(--gold)';
+      infCards = `
+        <div><span style="color:var(--text-muted);display:block;font-size:0.76rem;">${escHtml(t('assetPreviewInfPart'))} (${effInfRate}% — ${escHtml(infBadgeTxt)})</span><strong class="num-val" style="color:${infColor};">${fmtMoney(infPart, p.currency, p.useToman, p.customCurrencyName)}</strong></div>
+        <div><span style="color:var(--text-muted);display:block;font-size:0.76rem;">${escHtml(t('assetPreviewRealPart'))}</span><strong class="num-val" style="color:var(--primary);">${fmtMoney(realPart, p.currency, p.useToman, p.customCurrencyName)}</strong></div>`;
+    }
+
+    let alertsHtml = '';
+    if (a.source !== 'income' && taxableUsage && st.currInMain > 0 && st.baseInMain <= 0) {
+      alertsHtml += `<div class="asset-warn-box">${escHtml(t('assetNoBaseWarn'))}</div>`;
+    }
+    if (a.source === 'income' && st.baseInMain > 0 && st.currInMain > 0 && st.currInMain < st.baseInMain) {
+      alertsHtml += `<div class="debt-nonmaunah-note" style="margin-top:8px;margin-bottom:0;">${escHtml(t('assetIncomeLossNote'))}</div>`;
+    }
+    if (a.source === 'khumsBought' && effUsage === 'trade' && st.baseInMain > 0 && st.currInMain > 0 && st.currInMain < st.baseInMain) {
+      const lossAmt = st.baseInMain - st.currInMain;
+      alertsHtml += `
+        <div class="asset-loss-box">
+          <div class="asset-loss-title">${escHtml(t('assetLossBoxTitle'))} − ${fmtMoney(lossAmt, p.currency, p.useToman, p.customCurrencyName)}</div>
+          <label class="inline-check-box" style="margin-bottom:0;">
+            <input type="checkbox" class="asset-check" data-field="lossIsMainBusiness" ${a.lossIsMainBusiness ? 'checked' : ''}>
+            <span>${escHtml(t('assetLossDeductCheck'))}</span>
+          </label>
+          <div class="asset-loss-note">${escHtml(tMarja('assetLossSeparateNote', m))}</div>
+        </div>`;
     }
 
     return `
@@ -1935,9 +2071,11 @@ const APP_ASSET_VERSION = '6.9';
       <div class="stock-calc-grid">
         <div><span style="color:var(--text-muted);display:block;font-size:0.76rem;">${escHtml(t(baseKey))}</span><strong class="num-val">${fmtUnit(st.rawBase)}</strong>${tomanEquiv(st.baseInMain)}</div>
         <div><span style="color:var(--text-muted);display:block;font-size:0.76rem;">${escHtml(t(currKey))}</span><strong class="num-val" style="color:var(--primary);">${fmtUnit(st.rawCurr)}</strong>${tomanEquiv(st.currInMain)}</div>
-        <div><span style="color:var(--text-muted);display:block;font-size:0.76rem;">${escHtml(t(gainKey))}</span><strong class="num-val" style="color:var(--gold);">${st.rawGain >= 0 ? '' : '− '}${fmtUnit(Math.abs(st.rawGain))}</strong>${tomanEquiv(Math.abs(st.gainInMain))}</div>
+        <div><span style="color:var(--text-muted);display:block;font-size:0.76rem;">${escHtml(t(gainKey))}</span><strong class="num-val" style="color:${st.rawGain < 0 ? 'var(--danger)' : 'var(--gold)'};">${st.rawGain >= 0 ? '' : '− '}${fmtUnit(Math.abs(st.rawGain))}</strong>${tomanEquiv(Math.abs(st.gainInMain))}</div>
         ${feeCards}
-      </div>`;
+        ${infCards}
+      </div>
+      ${alertsHtml}`;
   }
 
   function updateAssetCardPreview(idx) {
@@ -1945,8 +2083,15 @@ const APP_ASSET_VERSION = '6.9';
     const a = p.form.assets[idx];
     const el = document.getElementById('assetCalc_' + idx);
     if (a && el) {
-      el.innerHTML = buildAssetPreviewHtml(a, p);
+      const html = buildAssetPreviewHtml(a, p);
+      el.innerHTML = html;
+      el.classList.toggle('hidden', !html);
     }
+  }
+
+  function updateAllAssetPreviews() {
+    const p = getProfile();
+    (p.form.assets || []).forEach((_, idx) => updateAssetCardPreview(idx));
   }
 
   function buildDebtPreviewHtml(d) {
@@ -1993,41 +2138,46 @@ const APP_ASSET_VERSION = '6.9';
       const isMetalFund = a.cat === 'metalFund';
       const isGold = a.cat === 'gold';
       const autoUnit = isAutoUnitCat(a.cat);
-      const isUnitCalc = autoUnit || !!a.useUnitCalc;
+      const isUnitCalc = (a.useUnitCalc === undefined) ? autoUnit : !!a.useUnitCalc;
       const canRial = supportsRialOverride(a.cat) && isTomanMode;
       const useStockRial = canRial && !!a.inRial;
       const unitTag = useStockRial ? currLabel('IRR', false) : currLabel();
 
       let qtyLbl = t('assetQtyLabel');
-      let baseLbl = tMarja('assetBaseValLabel', m);
-      let currLbl = tMarja('assetCurrValLabel', m);
+      let baseLbl = tMarja('assetBaseValLabel', m) + ' (' + unitTag + ')';
+      let currLbl = tMarja('assetCurrValLabel', m) + ' (' + unitTag + ')';
       let qtyPh = '';
 
-      if (isStock) {
-        qtyLbl = t('stockQtyLabel');
-        baseLbl = t('stockBasePerShareLabel') + ' (' + unitTag + ')';
-        currLbl = t('stockCurrPerShareLabel') + ' (' + unitTag + ')';
-        qtyPh = '100';
-      } else if (isMetalFund) {
-        qtyLbl = t('metalFundQtyLabel');
-        baseLbl = t('metalFundBasePerUnitLabel') + ' (' + unitTag + ')';
-        currLbl = t('metalFundCurrPerUnitLabel') + ' (' + unitTag + ')';
-        qtyPh = '50';
-      } else if (isGold) {
-        qtyLbl = t('goldQtyLabel');
-        baseLbl = t('goldBasePerUnitLabel') + ' (' + unitTag + ')';
-        currLbl = t('goldCurrPerUnitLabel') + ' (' + unitTag + ')';
-        qtyPh = '10';
-      } else if (a.cat === 'fx') {
-        qtyLbl = t('fxQtyLabel');
-        baseLbl = t('fxBasePerUnitLabel') + ' (' + unitTag + ')';
-        currLbl = t('fxCurrPerUnitLabel') + ' (' + unitTag + ')';
-        qtyPh = '1000';
-      } else if (isUnitCalc) {
-        qtyLbl = t('unitQtyGenericLabel');
-        baseLbl = t('unitBaseGenericLabel') + ' (' + unitTag + ')';
-        currLbl = t('unitCurrGenericLabel') + ' (' + unitTag + ')';
-        qtyPh = '10';
+      if (isUnitCalc) {
+        if (isStock) {
+          qtyLbl = t('stockQtyLabel');
+          baseLbl = t('stockBasePerShareLabel') + ' (' + unitTag + ')';
+          currLbl = t('stockCurrPerShareLabel') + ' (' + unitTag + ')';
+          qtyPh = '100';
+        } else if (isMetalFund) {
+          qtyLbl = t('metalFundQtyLabel');
+          baseLbl = t('metalFundBasePerUnitLabel') + ' (' + unitTag + ')';
+          currLbl = t('metalFundCurrPerUnitLabel') + ' (' + unitTag + ')';
+          qtyPh = '50';
+        } else if (isGold) {
+          qtyLbl = t('goldQtyLabel');
+          baseLbl = t('goldBasePerUnitLabel') + ' (' + unitTag + ')';
+          currLbl = t('goldCurrPerUnitLabel') + ' (' + unitTag + ')';
+          qtyPh = '10';
+        } else if (a.cat === 'fx') {
+          qtyLbl = t('fxQtyLabel');
+          baseLbl = t('fxBasePerUnitLabel') + ' (' + unitTag + ')';
+          currLbl = t('fxCurrPerUnitLabel') + ' (' + unitTag + ')';
+          qtyPh = '1000';
+        } else {
+          qtyLbl = t('unitQtyGenericLabel');
+          baseLbl = t('unitBaseGenericLabel') + ' (' + unitTag + ')';
+          currLbl = t('unitCurrGenericLabel') + ' (' + unitTag + ')';
+          qtyPh = '10';
+        }
+      }
+      if (a.source === 'income') {
+        baseLbl += ' — ' + t('assetBaseOptionalTag');
       }
 
       const rialCheck = canRial
@@ -2037,11 +2187,19 @@ const APP_ASSET_VERSION = '6.9';
            </label>`
         : '';
 
-      const unitCalcCheck = !autoUnit
-        ? `<label class="inline-check-box" style="margin-bottom:8px;">
-            <input type="checkbox" class="asset-check" data-field="useUnitCalc" ${a.useUnitCalc ? 'checked' : ''}>
+      const unitCalcCheck = `<label class="inline-check-box" style="margin-bottom:8px;">
+            <input type="checkbox" class="asset-check" data-field="useUnitCalc" ${isUnitCalc ? 'checked' : ''}>
             <span>${escHtml(t('assetUseUnitCalcLabel'))}</span>
-           </label>`
+           </label>`;
+
+      const showAssetInf = F.inflationMode !== 'none' && p.form.inflationMode === 'on' && a.source !== 'income';
+      const customInfBlock = showAssetInf
+        ? `<div class="asset-inf-inline">
+            <div class="field" style="margin-bottom:0;">
+              <label style="font-size:0.78rem;">${escHtml(t('assetCustomInfLabel'))}</label>
+              <input type="text" inputmode="decimal" class="asset-inp" data-field="customInflationRate" value="${a.customInflationRate ? escHtml(a.customInflationRate) : ''}" placeholder="${escHtml(t('assetCustomInfPh'))}">
+            </div>
+           </div>`
         : '';
 
       const metalFundNote = isMetalFund
@@ -2084,9 +2242,8 @@ const APP_ASSET_VERSION = '6.9';
             <input type="text" class="asset-inp" data-field="qty" value="${escHtml(a.qty)}">
            </div>`;
 
-      const autoBox = isUnitCalc
-        ? `<div class="stock-calc-box" id="assetCalc_${i}">${buildAssetPreviewHtml(a, p)}</div>`
-        : '';
+      const prevHtml = buildAssetPreviewHtml(a, p);
+      const autoBox = `<div class="stock-calc-box${prevHtml ? '' : ' hidden'}" id="assetCalc_${i}">${prevHtml}</div>`;
 
       return `
       <div class="item-card" data-asset-idx="${i}">
@@ -2136,12 +2293,15 @@ const APP_ASSET_VERSION = '6.9';
           <div class="field">
             <label>${escHtml(baseLbl)}</label>
             <input type="text" inputmode="decimal" class="asset-inp" data-field="baseVal" data-money="1" value="${escHtml(fmtInputMoney(a.baseVal))}" placeholder="0">
+            <div class="num-words" data-dyn-words="asset">${escHtml(numberToWords(a.baseVal, state.lang, useStockRial ? 'IRR' : null))}</div>
           </div>
           <div class="field">
             <label>${escHtml(currLbl)}</label>
             <input type="text" inputmode="decimal" class="asset-inp" data-field="currVal" data-money="1" value="${escHtml(fmtInputMoney(a.currVal))}" placeholder="0">
+            <div class="num-words" data-dyn-words="asset">${escHtml(numberToWords(a.currVal, state.lang, useStockRial ? 'IRR' : null))}</div>
           </div>
         </div>
+        ${customInfBlock}
         ${feeBlock}
         ${autoBox}
       </div>`;
@@ -2164,20 +2324,20 @@ const APP_ASSET_VERSION = '6.9';
       if (d.type === 'goldFx') {
         extra = `<div class="grid-2">
           <div class="field"><label>${escHtml(t('debtGoldQtyLabel'))}</label><input type="text" inputmode="decimal" class="debt-inp" data-field="goldQty" value="${d.goldQty||''}" placeholder="0"></div>
-          <div class="field"><label>${escHtml(t('debtGoldRateLabel'))}</label><input type="text" inputmode="decimal" class="debt-inp" data-field="goldRate" data-money="1" value="${escHtml(fmtInputMoney(d.goldRate))}" placeholder="0"></div>
+          <div class="field"><label>${escHtml(t('debtGoldRateLabel'))}</label><input type="text" inputmode="decimal" class="debt-inp" data-field="goldRate" data-money="1" value="${escHtml(fmtInputMoney(d.goldRate))}" placeholder="0"><div class="num-words" data-dyn-words="debt">${escHtml(numberToWords(d.goldRate, state.lang))}</div></div>
         </div>
         <div class="debt-calc-box" id="debtCalc_${i}">${buildDebtPreviewHtml(d)}</div>`;
       } else if (d.type === 'nonMaunah') {
         extra = `
         <div class="debt-nonmaunah-note">${escHtml(tMarja('debtNonMaunahNotice', m))}</div>
         <div class="grid-3">
-          <div class="field"><label>${escHtml(t('debtAssetCurrLabel'))}</label><input type="text" inputmode="decimal" class="debt-inp" data-field="assetCurr" data-money="1" value="${escHtml(fmtInputMoney(d.assetCurr))}" placeholder="0"></div>
-          <div class="field"><label>${escHtml(t('debtTotalOrigLabel'))}</label><input type="text" inputmode="decimal" class="debt-inp" data-field="totalOrig" data-money="1" value="${escHtml(fmtInputMoney(d.totalOrig))}" placeholder="0"></div>
-          <div class="field"><label>${escHtml(t('debtPaidThisYearLabel'))}</label><input type="text" inputmode="decimal" class="debt-inp" data-field="paidThisYear" data-money="1" value="${escHtml(fmtInputMoney(d.paidThisYear))}" placeholder="0"></div>
+          <div class="field"><label>${escHtml(t('debtAssetCurrLabel'))}</label><input type="text" inputmode="decimal" class="debt-inp" data-field="assetCurr" data-money="1" value="${escHtml(fmtInputMoney(d.assetCurr))}" placeholder="0"><div class="num-words" data-dyn-words="debt">${escHtml(numberToWords(d.assetCurr, state.lang))}</div></div>
+          <div class="field"><label>${escHtml(t('debtTotalOrigLabel'))}</label><input type="text" inputmode="decimal" class="debt-inp" data-field="totalOrig" data-money="1" value="${escHtml(fmtInputMoney(d.totalOrig))}" placeholder="0"><div class="num-words" data-dyn-words="debt">${escHtml(numberToWords(d.totalOrig, state.lang))}</div></div>
+          <div class="field"><label>${escHtml(t('debtPaidThisYearLabel'))}</label><input type="text" inputmode="decimal" class="debt-inp" data-field="paidThisYear" data-money="1" value="${escHtml(fmtInputMoney(d.paidThisYear))}" placeholder="0"><div class="num-words" data-dyn-words="debt">${escHtml(numberToWords(d.paidThisYear, state.lang))}</div></div>
         </div>
         <div class="debt-calc-box" id="debtCalc_${i}">${buildDebtPreviewHtml(d)}</div>`;
       } else {
-        extra = `<div class="field"><label>${escHtml(t('debtAmountLabel'))}</label><input type="text" inputmode="decimal" class="debt-inp" data-field="amount" data-money="1" value="${escHtml(fmtInputMoney(d.amount))}" placeholder="0"></div>`;
+        extra = `<div class="field"><label>${escHtml(t('debtAmountLabel'))}</label><input type="text" inputmode="decimal" class="debt-inp" data-field="amount" data-money="1" value="${escHtml(fmtInputMoney(d.amount))}" placeholder="0"><div class="num-words" data-dyn-words="debt">${escHtml(numberToWords(d.amount, state.lang))}</div></div>`;
       }
       return `
       <div class="item-card" data-debt-idx="${i}">
@@ -2216,8 +2376,8 @@ const APP_ASSET_VERSION = '6.9';
           <button type="button" class="btn btn-sm btn-danger" data-del-susp="${i}">${escHtml(t('btnRemove'))}</button>
         </div>
         <div class="grid-2">
-          <div class="field"><label>${escHtml(t('suspBuyPrice'))}</label><input type="text" inputmode="decimal" class="susp-inp" data-field="buyPrice" data-money="1" value="${escHtml(fmtInputMoney(s.buyPrice))}" placeholder="0"></div>
-          <div class="field"><label>${escHtml(t('suspCurrPrice'))}</label><input type="text" inputmode="decimal" class="susp-inp" data-field="currPrice" data-money="1" value="${escHtml(fmtInputMoney(s.currPrice))}" placeholder="0"></div>
+          <div class="field"><label>${escHtml(t('suspBuyPrice'))}</label><input type="text" inputmode="decimal" class="susp-inp" data-field="buyPrice" data-money="1" value="${escHtml(fmtInputMoney(s.buyPrice))}" placeholder="0"><div class="num-words" data-dyn-words="susp">${escHtml(numberToWords(s.buyPrice, state.lang))}</div></div>
+          <div class="field"><label>${escHtml(t('suspCurrPrice'))}</label><input type="text" inputmode="decimal" class="susp-inp" data-field="currPrice" data-money="1" value="${escHtml(fmtInputMoney(s.currPrice))}" placeholder="0"><div class="num-words" data-dyn-words="susp">${escHtml(numberToWords(s.currPrice, state.lang))}</div></div>
         </div>
         <div class="field">
           <label>${escHtml(t('suspSimpleNoteLbl'))}</label>
@@ -2230,15 +2390,15 @@ const APP_ASSET_VERSION = '6.9';
       const isDual = (s.type === '740' || s.type === '742');
       const fields = isDual
         ? `<div class="grid-2">
-            <div class="field"><label>${escHtml(t('suspBuyPrice'))}</label><input type="text" inputmode="decimal" class="susp-inp" data-field="buyPrice" data-money="1" value="${escHtml(fmtInputMoney(s.buyPrice))}" placeholder="0"></div>
-            <div class="field"><label>${escHtml(t('suspCurrPrice'))}</label><input type="text" inputmode="decimal" class="susp-inp" data-field="currPrice" data-money="1" value="${escHtml(fmtInputMoney(s.currPrice))}" placeholder="0"></div>
+            <div class="field"><label>${escHtml(t('suspBuyPrice'))}</label><input type="text" inputmode="decimal" class="susp-inp" data-field="buyPrice" data-money="1" value="${escHtml(fmtInputMoney(s.buyPrice))}" placeholder="0"><div class="num-words" data-dyn-words="susp">${escHtml(numberToWords(s.buyPrice, state.lang))}</div></div>
+            <div class="field"><label>${escHtml(t('suspCurrPrice'))}</label><input type="text" inputmode="decimal" class="susp-inp" data-field="currPrice" data-money="1" value="${escHtml(fmtInputMoney(s.currPrice))}" placeholder="0"><div class="num-words" data-dyn-words="susp">${escHtml(numberToWords(s.currPrice, state.lang))}</div></div>
            </div>
            <div class="grid-2">
             <div class="field"><label>${escHtml(t('suspProbSalgasht'))}</label><input type="text" inputmode="decimal" class="susp-inp" data-field="probSalgasht" value="${s.probSalgasht??50}"></div>
             <div class="field"><label>${escHtml(t('suspProbPersonal'))}</label><input type="text" inputmode="decimal" class="susp-inp" data-field="probPersonal" value="${s.probPersonal??20}"></div>
            </div>`
         : `<div class="grid-2">
-            <div class="field"><label>${escHtml(t('suspCurrPrice'))}</label><input type="text" inputmode="decimal" class="susp-inp" data-field="currPrice" data-money="1" value="${escHtml(fmtInputMoney(s.currPrice))}" placeholder="0"></div>
+            <div class="field"><label>${escHtml(t('suspCurrPrice'))}</label><input type="text" inputmode="decimal" class="susp-inp" data-field="currPrice" data-money="1" value="${escHtml(fmtInputMoney(s.currPrice))}" placeholder="0"><div class="num-words" data-dyn-words="susp">${escHtml(numberToWords(s.currPrice, state.lang))}</div></div>
             <div class="field"><label>${escHtml(t('suspProbTaxable'))}</label><input type="text" inputmode="decimal" class="susp-inp" data-field="probTaxable" value="${s.probTaxable??50}"></div>
            </div>`;
       return `
@@ -2265,8 +2425,23 @@ const APP_ASSET_VERSION = '6.9';
     const prof = profileOverride || getProfile();
     const mId = getMarjaId(prof);
     const F = getMarjaCfg(prof).features;
-    const fmtM = v => fmtMoney(v, prof.currency, prof.useToman);
+    const fmtM = v => fmtMoney(v, prof.currency, prof.useToman, prof.customCurrencyName);
     const res = calculateKhums(prof);
+    const nisabWarnEl = document.getElementById('sevenNisabWarn');
+    if (nisabWarnEl) {
+      const f7 = prof.form || {};
+      const ih7 = f7.ihtiyat || {};
+      const gP = num(f7.goldMithqalPrice), sP = num(f7.silverMithqalPrice);
+      const needsGoldNisab = !!f7.enableSeven && (
+        (num(f7.mineVal) > 0 && (F.mineNisabMithqal > 0 || ih7.mkMineNoNisab === 'alam')) ||
+        (F.mineGypsumPrecaution && num(f7.mineGypsum) > 0 && ih7.mineGypsum !== 'alam') ||
+        num(f7.divingVal) > 0 ||
+        (F.divingToolPrecaution && num(f7.divingTool) > 0 && ih7.divingTool !== 'alam')
+      );
+      const needsTreasNisab = !!f7.enableSeven && num(f7.treasureVal) > 0;
+      const missingNisab = (needsGoldNisab && gP <= 0) || (needsTreasNisab && gP <= 0 && sP <= 0);
+      nisabWarnEl.classList.toggle('hidden', !missingNisab);
+    }
     document.getElementById('liveNetVal').textContent = res.exemptAll ? t('liveExemptBadge') : fmtM(res.netTaxable);
     document.getElementById('liveKhumsVal').textContent = fmtM(res.khums20);
 
@@ -2476,11 +2651,11 @@ const APP_ASSET_VERSION = '6.9';
               </div>
               <div class="ledger-meta">
                 <span><strong>${escHtml(t('ledgerDate'))}:</strong> ${escHtml(rec.khumsDate || '—')}</span>
-                <span><strong>${escHtml(t('ledgerBase'))}:</strong> ${fmtMoney(rec.newBase, rec.currency, rec.useToman)}</span>
-                <span><strong>${escHtml(t('ledgerKhumsPaid'))}:</strong> ${fmtMoney(rec.khumsPaid, rec.currency, rec.useToman)}</span>
+                <span><strong>${escHtml(t('ledgerBase'))}:</strong> ${fmtMoney(rec.newBase, rec.currency, rec.useToman, rec.customCurrencyName)}</span>
+                <span><strong>${escHtml(t('ledgerKhumsPaid'))}:</strong> ${fmtMoney(rec.khumsPaid, rec.currency, rec.useToman, rec.customCurrencyName)}</span>
                 <span><strong>${escHtml(t('ledgerPayMethod'))}:</strong> ${escHtml(pmLabel(rec.payMethod, rec.marja || 'sistani'))}</span>
                 <span><strong>${escHtml(t('ledgerAssetsCount'))}:</strong> ${(rec.assets || []).length}</span>
-                <span><strong>${escHtml(t('ledgerDebtsCarry'))}:</strong> ${fmtMoney(rec.contDebtCarry || 0, rec.currency, rec.useToman)}</span>
+                <span><strong>${escHtml(t('ledgerDebtsCarry'))}:</strong> ${fmtMoney(rec.contDebtCarry || 0, rec.currency, rec.useToman, rec.customCurrencyName)}</span>
                 ${rec.cryptoUsdKhums > 0 ? `<span><strong>${escHtml(t('ledgerCryptoUsd'))}:</strong> ${fmtUsd(rec.cryptoUsdKhums)}</span>` : ''}
               </div>
               ${rec.notes ? `<p style="font-size:0.82rem;color:var(--text-muted);"><strong>${escHtml(t('ledgerNotes'))}:</strong> ${escHtml(rec.notes)}</p>` : ''}
@@ -2555,6 +2730,7 @@ const APP_ASSET_VERSION = '6.9';
       isDefaultName: baseProf.isDefaultName,
       marja: recMarja,
       currency: rec.currency || baseProf.currency || 'IRR',
+      customCurrencyName: rec.customCurrencyName !== undefined ? rec.customCurrencyName : (baseProf.customCurrencyName || ''),
       useToman: rec.useToman !== undefined ? !!rec.useToman : !!baseProf.useToman,
       form: formObj
     };
@@ -2650,6 +2826,7 @@ const APP_ASSET_VERSION = '6.9';
       khumsDate: f.khumsDate || '',
       calType: f.calType || 'shamsi',
       currency: p.currency,
+      customCurrencyName: p.currency === 'CUSTOM' ? (p.customCurrencyName || '') : '',
       useToman: !!p.useToman,
       payMethod: f.payMethod || 'cash20',
       totalAdd: res.totalAdd,
@@ -2717,8 +2894,9 @@ const APP_ASSET_VERSION = '6.9';
     selectedSaveProfileId = ownerProf.id;
 
     if (rec.marja && ['sistani', 'khamenei', 'makarem'].includes(rec.marja)) activeP.marja = rec.marja;
-    if (rec.currency && CURRENCIES[rec.currency]) activeP.currency = rec.currency;
-    if (rec.useToman !== undefined) activeP.useToman = !!rec.useToman;
+    if (rec.currency && (rec.currency === 'CUSTOM' || CURRENCIES[rec.currency])) activeP.currency = rec.currency;
+    if (rec.customCurrencyName !== undefined) activeP.customCurrencyName = rec.customCurrencyName || '';
+    if (rec.useToman !== undefined) activeP.useToman = activeP.currency === 'IRR' ? !!rec.useToman : false;
     const fresh = defaultForm();
     fresh.fullName = rec.fullName || activeP.form.fullName || '';
     fresh.ownerType = activeP.form.ownerType;
@@ -2895,15 +3073,23 @@ const APP_ASSET_VERSION = '6.9';
     const list = document.getElementById('fbHistoryList');
     if (!state.feedback.length) { wrap.classList.add('hidden'); return; }
     wrap.classList.remove('hidden');
-    list.innerHTML = state.feedback.map(fb => `
+    const fbCatKeys = { bug: 'fbCatBug', fiqh: 'fbCatFiqh', feature: 'fbCatFeature', ui: 'fbCatUI', payment: 'fbCatPayment', access_pwa: 'fbCatAccessPwa', other: 'fbCatOther' };
+    const fbSecKeys = { general: 'fbSecGeneral', step1: 'fbSecStep1', step2: 'fbSecStep2', step3: 'fbSecStep3', step4: 'fbSecStep4', step5: 'fbSecStep5', step6: 'fbSecStep6', gold: 'fbSecGold', bank: 'tabBank', sharia_ai: 'fbSecShariaAi', hadiths: 'fbSecHadiths', ledger: 'fbSecLedger', faq: 'fbSecFaq', support: 'fbSecSupport', seo_pages: 'fbSecSeoPages' };
+    list.innerHTML = state.feedback.map(fb => {
+      const cLbl = fbCatKeys[fb.cat] ? t(fbCatKeys[fb.cat]) : (fb.cat || '');
+      const sLbl = fbSecKeys[fb.sec] ? t(fbSecKeys[fb.sec]) : (fb.sec || '');
+      return `
       <div class="item-card" style="padding:10px 12px;">
-        <div class="item-card-top" style="margin-bottom:4px;">
+        <div class="item-card-top" style="margin-bottom:6px;flex-wrap:wrap;gap:6px;">
           <span class="badge ${fb.status === 'sent' ? 'badge-fatwa' : 'badge-ihtiyat'}">${escHtml(fb.status === 'sent' ? t('fbStatusSent') : t('fbStatusPending'))}</span>
+          ${cLbl ? `<span class="badge badge-exempt">${escHtml(cLbl)}</span>` : ''}
+          ${sLbl ? `<span class="badge badge-exempt">${escHtml(sLbl)}</span>` : ''}
           <span style="font-size:0.78rem;color:var(--text-muted);">${escHtml(fb.date)}</span>
           ${fb.status !== 'sent' ? `<button type="button" class="btn btn-sm btn-primary" data-retry-fb="${fb.id}">${escHtml(t('fbRetryBtn'))}</button>` : ''}
         </div>
         <p style="font-size:0.84rem;">${escHtml(fb.msg)}</p>
-      </div>`).join('');
+      </div>`;
+    }).join('');
   }
 
   async function sendFeedbackRecord(rec) {
@@ -3008,13 +3194,31 @@ const APP_ASSET_VERSION = '6.9';
     });
     document.addEventListener('click', () => setLangMenuOpen(false));
 
-    // Currency dropdown (IRR + international + PKR + INR)
+    // Currency dropdown (IRR + international + PKR + INR + CUSTOM)
     document.getElementById('currencySelect').addEventListener('change', e => {
       const p = getProfile();
       p.currency = e.target.value;
       if (p.currency !== 'IRR') p.useToman = false;
       saveState(); applyLangThemeMode();
+      if (p.currency === 'CUSTOM') {
+        const ci = document.getElementById('customCurrencyName');
+        if (ci) ci.focus();
+      }
     });
+    const custCurrInp = document.getElementById('customCurrencyName');
+    if (custCurrInp) {
+      custCurrInp.addEventListener('input', e => {
+        const p = getProfile();
+        p.customCurrencyName = e.target.value.trim();
+        saveState();
+        updateAllAssetPreviews();
+        (p.form.debts || []).forEach((_, idx) => updateDebtCardPreview(idx));
+        renderGoldModule();
+        renderLedger();
+        refreshCalculations();
+        updateAllNumWords();
+      });
+    }
 
     // Global Rial <-> Toman checkbox in Step 1
     document.getElementById('useTomanCheck').addEventListener('change', e => {
@@ -3128,7 +3332,7 @@ const APP_ASSET_VERSION = '6.9';
     });
     document.getElementById('btnResetAllIhtiyat').addEventListener('click', () => {
       getProfile().form.ihtiyat = defaultForm().ihtiyat;
-      saveState(); syncFormFromProfile(); refreshCalculations(); showToast(tMarja('toastIhtiyatReset', getMarjaId()));
+      saveState(); syncFormFromProfile(); updateAllAssetPreviews(); refreshCalculations(); showToast(tMarja('toastIhtiyatReset', getMarjaId()));
     });
 
     // Issues Bank search & filter listeners
@@ -3146,8 +3350,11 @@ const APP_ASSET_VERSION = '6.9';
       const parsedVal = isMoney ? formatLiveMoneyInput(el) : (el.getAttribute('inputmode') === 'decimal' ? num(el.value) : el.value);
 
       if (el.hasAttribute('data-bind')) {
-        getProfile().form[el.getAttribute('data-bind')] = parsedVal;
-        saveState(); refreshCalculations(); updateAllNumWords();
+        const bKey = el.getAttribute('data-bind');
+        getProfile().form[bKey] = parsedVal;
+        saveState();
+        if (bKey === 'inflationRate') updateAllAssetPreviews();
+        refreshCalculations(); updateAllNumWords();
       } else if (el.hasAttribute('data-gold-bind')) {
         getProfile().gold[el.getAttribute('data-gold-bind')] = parsedVal;
         saveState(); renderGoldModule(); updateAllNumWords();
@@ -3160,32 +3367,41 @@ const APP_ASSET_VERSION = '6.9';
           document.getElementById('goldPrevUnits').value = derived;
           saveState(); renderGoldModule();
         }
+        updateAllNumWords();
+      } else if (el.id === 'manBase' || el.id === 'manPaid' || el.id === 'manContDebt' || el.id === 'manCryptoUsd') {
+        updateAllNumWords();
       } else if (el.classList.contains('asset-inp')) {
         const idx = Number(el.closest('[data-asset-idx]').getAttribute('data-asset-idx'));
         getProfile().form.assets[idx][el.getAttribute('data-field')] = parsedVal;
-        saveState(); updateAssetCardPreview(idx); refreshCalculations();
+        saveState(); updateAssetCardPreview(idx); updateDynamicInputWords(el); refreshCalculations();
       } else if (el.classList.contains('debt-inp')) {
         const idx = Number(el.closest('[data-debt-idx]').getAttribute('data-debt-idx'));
         getProfile().form.debts[idx][el.getAttribute('data-field')] = parsedVal;
-        saveState(); updateDebtCardPreview(idx); refreshCalculations();
+        saveState(); updateDebtCardPreview(idx); updateDynamicInputWords(el); refreshCalculations();
       } else if (el.classList.contains('susp-inp')) {
         const idx = Number(el.closest('[data-susp-idx]').getAttribute('data-susp-idx'));
         getProfile().form.suspicious[idx][el.getAttribute('data-field')] = parsedVal;
-        saveState(); refreshCalculations();
+        saveState(); updateDynamicInputWords(el); refreshCalculations();
       }
     });
 
     document.addEventListener('change', e => {
       const el = e.target;
       if (el.hasAttribute('data-bind') && el.tagName === 'SELECT') {
-        getProfile().form[el.getAttribute('data-bind')] = el.value;
-        saveState(); updateConditionalVisibility(); refreshCalculations();
+        const bKey = el.getAttribute('data-bind');
+        getProfile().form[bKey] = el.value;
+        saveState(); updateConditionalVisibility();
+        if (bKey === 'inflationMode') renderAssets();
+        refreshCalculations();
       } else if (el.hasAttribute('data-bind-check')) {
         getProfile().form[el.getAttribute('data-bind-check')] = !!el.checked;
         saveState(); updateConditionalVisibility(); refreshCalculations(); updateAllNumWords();
       } else if (el.hasAttribute('data-ihtiyat')) {
-        getProfile().form.ihtiyat[el.getAttribute('data-ihtiyat')] = el.value;
-        saveState(); refreshCalculations();
+        const ihKey = el.getAttribute('data-ihtiyat');
+        getProfile().form.ihtiyat[ihKey] = el.value;
+        saveState();
+        if (ihKey === 'inflation') updateAllAssetPreviews();
+        refreshCalculations();
       } else if (el.hasAttribute('data-gold-bind') && el.tagName === 'SELECT') {
         getProfile().gold[el.getAttribute('data-gold-bind')] = el.value;
         saveState(); renderGoldModule();
@@ -3198,13 +3414,16 @@ const APP_ASSET_VERSION = '6.9';
         const fKey = el.getAttribute('data-field');
         const assetObj = getProfile().form.assets[idx];
         assetObj[fKey] = el.value;
-        if (fKey === 'cat' && !assetObj.useFee) {
-          if (el.value === 'stock') assetObj.feeRate = 1.25;
-          else if (el.value === 'metalFund') assetObj.feeRate = 0.24;
-          else if (el.value === 'gold') assetObj.feeRate = 1;
+        if (fKey === 'cat') {
+          assetObj.useUnitCalc = isAutoUnitCat(el.value);
+          if (!assetObj.useFee) {
+            if (el.value === 'stock') assetObj.feeRate = 1.25;
+            else if (el.value === 'metalFund') assetObj.feeRate = 0.24;
+            else if (el.value === 'gold') assetObj.feeRate = 1;
+          }
         }
         saveState();
-        if (fKey === 'cat') renderAssets();
+        if (fKey === 'cat' || fKey === 'source') renderAssets();
         else updateAssetCardPreview(idx);
         refreshCalculations();
       } else if (el.classList.contains('debt-inp') && el.getAttribute('data-field') === 'type') {
@@ -3333,14 +3552,16 @@ const APP_ASSET_VERSION = '6.9';
           editingBackupForm = JSON.parse(JSON.stringify(p.form));
           editingBackupMarja = p.marja;
           editingBackupCurrency = p.currency;
+          editingBackupCustomCurrency = p.customCurrencyName || '';
           editingBackupUseToman = !!p.useToman;
         }
         editingLedgerId = rec.id;
         editingLedgerSourceProfileId = ownerProf.id;
         selectedSaveProfileId = ownerProf.id;
         if (rec.marja && ['sistani', 'khamenei', 'makarem'].includes(rec.marja)) p.marja = rec.marja;
-        if (rec.currency && CURRENCIES[rec.currency]) p.currency = rec.currency;
-        if (rec.useToman !== undefined) p.useToman = !!rec.useToman;
+        if (rec.currency && (rec.currency === 'CUSTOM' || CURRENCIES[rec.currency])) p.currency = rec.currency;
+        if (rec.customCurrencyName !== undefined) p.customCurrencyName = rec.customCurrencyName || '';
+        if (rec.useToman !== undefined) p.useToman = p.currency === 'IRR' ? !!rec.useToman : false;
 
         const snap = JSON.parse(JSON.stringify(rec.formSnapshot));
         p.form = Object.assign(defaultForm(), snap);
@@ -3394,7 +3615,7 @@ const APP_ASSET_VERSION = '6.9';
     document.getElementById('btnAddAsset').addEventListener('click', () => {
       const p = getProfile();
       const defaultInRial = (p.currency === 'IRR' && !!p.useToman);
-      p.form.assets.unshift({ name: '', cat: 'stock', qty: '', useUnitCalc: false, inRial: defaultInRial, useFee: false, feeRate: 1.25, source: 'khumsBought', usage: 'trade', baseVal: 0, currVal: 0 });
+      p.form.assets.unshift({ name: '', cat: 'stock', qty: '', useUnitCalc: true, inRial: defaultInRial, useFee: false, feeRate: 1.25, source: 'khumsBought', usage: 'trade', baseVal: 0, currVal: 0, lossIsMainBusiness: false, customInflationRate: '' });
       saveState(); renderAssets(); focusFirstCardInput('assetsContainer');
     });
     document.getElementById('btnAddDebt').addEventListener('click', () => {
@@ -3410,15 +3631,15 @@ const APP_ASSET_VERSION = '6.9';
       const p = getProfile();
       if (editingBackupForm) p.form = editingBackupForm;
       if (editingBackupMarja) p.marja = editingBackupMarja;
-      if (editingBackupCurrency && CURRENCIES[editingBackupCurrency]) p.currency = editingBackupCurrency;
-      if (editingBackupUseToman !== null) p.useToman = !!editingBackupUseToman;
+      if (editingBackupCurrency && (editingBackupCurrency === 'CUSTOM' || CURRENCIES[editingBackupCurrency])) p.currency = editingBackupCurrency;
+      if (editingBackupCustomCurrency !== null) p.customCurrencyName = editingBackupCustomCurrency;
+      if (editingBackupUseToman !== null) p.useToman = p.currency === 'IRR' ? !!editingBackupUseToman : false;
       editingLedgerId = null;
       editingLedgerSourceProfileId = null;
       editingBackupForm = null;
       editingBackupMarja = null;
       editingBackupCurrency = null;
-      editingBackupUseToman = null;
-      editingBackupCurrency = null;
+      editingBackupCustomCurrency = null;
       editingBackupUseToman = null;
       selectedSaveProfileId = p.id;
       saveState();
@@ -3455,6 +3676,7 @@ const APP_ASSET_VERSION = '6.9';
         khumsDate: p.form.khumsDate || formatTodayByCalType(p.form.calType, state.lang),
         calType: p.form.calType || 'shamsi',
         currency: p.currency,
+        customCurrencyName: p.currency === 'CUSTOM' ? (p.customCurrencyName || '') : '',
         useToman: !!p.useToman,
         payMethod: 'cash20',
         totalAdd: growth * rate,
@@ -3817,7 +4039,7 @@ const APP_ASSET_VERSION = '6.9';
       const f = p.form;
       const res = calculateKhums(p);
       const pmLabel = (pm, marjaId) => pm === 'quarter25' ? tMarja('payQuarter25', marjaId || getMarjaId()) : (pm === 'dast20' ? tMarja('payDast20', marjaId || getMarjaId()) : t('payCash20'));
-      const mainCurr = currLabel(p.currency, p.useToman);
+      const mainCurr = currLabel(p.currency, p.useToman, p.customCurrencyName);
       const usdCurr = currLabel('USD', false);
       const todayStr = formatTodayByCalType(f.calType, state.lang);
 
@@ -4058,7 +4280,7 @@ const APP_ASSET_VERSION = '6.9';
           const netVal = r.netTaxable !== undefined ? num(r.netTaxable) : (kh * 5);
           const grossVal = r.totalAdd !== undefined ? num(r.totalAdd) : netVal;
           const deductVal = r.totalDeduct !== undefined ? num(r.totalDeduct) : 0;
-          const unitStr = currLabel(r.currency, r.useToman);
+          const unitStr = currLabel(r.currency, r.useToman, r.customCurrencyName);
           rows.push({
             cells: [
               { v: profName, s: txtS },
@@ -4155,6 +4377,7 @@ const APP_ASSET_VERSION = '6.9';
         yearName,
         khumsDate,
         currency: p.currency,
+        customCurrencyName: p.currency === 'CUSTOM' ? (p.customCurrencyName || '') : '',
         useToman: !!p.useToman,
         payMethod,
         netTaxable: payMethod === 'quarter25' ? (khumsPaid * 4) : (khumsPaid * 5),

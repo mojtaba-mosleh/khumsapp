@@ -2384,3 +2384,75 @@ tfoot tr.tfoot-net td {
   color: var(--text);
   white-space: pre-line;
 }
+
+/* Custom Currency Input & Step 3 Loss / Warning Boxes (v7.0) */
+.custom-currency-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 220px;
+}
+.custom-currency-wrap label {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 0;
+  white-space: nowrap;
+}
+.custom-currency-wrap input {
+  flex: 1;
+  min-width: 165px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--gold);
+  border-radius: 9px;
+  padding: 7px 11px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.asset-warn-box {
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: var(--amber-bg);
+  border: 1.5px solid var(--amber-border);
+  color: var(--amber-text);
+  font-size: 0.8rem;
+  line-height: 1.75;
+  font-weight: 600;
+}
+.asset-loss-box {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(220, 38, 38, 0.07);
+  border: 1.5px solid rgba(220, 38, 38, 0.35);
+  color: var(--text);
+  font-size: 0.81rem;
+  line-height: 1.75;
+}
+[data-theme="dark"] .asset-loss-box {
+  background: rgba(220, 38, 38, 0.14);
+  border-color: rgba(248, 113, 113, 0.45);
+}
+.asset-loss-title {
+  color: var(--danger);
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.asset-loss-note {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+.asset-inf-inline {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+}
